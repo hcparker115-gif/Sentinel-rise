@@ -1,5 +1,7 @@
 # Pending for main
 
+Public website (2026-11-16, not deployed yet). New `site/` landing page (hero, how a run works, Sentinel Rise, four champions, five zones with real screenshots, lore quote) and `deploy/site.py`, which writes `dist/` with the landing page at `/` and the main game at `/play/`. `netlify.toml` and `site/_headers` set up Netlify or Cloudflare Pages. `deploy/stage.py` gained `--out DIR`. The game itself is unchanged. Checked: the game loads from `/play/` with no errors and no 404s; the page fits phones from 320 px wide.
+
 Promoted to main 2026-11-12 as v1794519291-ff81: v80 QA fixes, Library, painted villagers, Beaconward oaks, optimization pass.
 Held back (test build only): third-person 3D view (main builds with NO3D=1).
 

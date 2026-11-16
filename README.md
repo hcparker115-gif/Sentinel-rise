@@ -18,7 +18,8 @@ Serve the page over HTTP; opening it as a file won't load the art and music.
 ```
 src/            game source; build.py joins it into one page
 assets/         art, sprites, atlases and music the game loads, plus raw frames kept for re-packing
-deploy/         files.txt (the 375 files the live game ships) and stage.py
+deploy/         files.txt (the 375 files the live game ships), stage.py, and site.py (builds the website)
+site/           the website's landing page and its images
 tools/qa/       Playwright test scripts
 tools/difficulty/  difficulty-tuning simulations
 tools/pipeline/ original art-cutting and atlas-packing scripts (reference only)
@@ -26,6 +27,17 @@ mp_test.html    runs several copies of the game side by side for party testing
 PENDING.md      changelog: what's on the test build and what's been pushed live
 CLAUDE.md       working notes and rules for Claude Code
 ```
+
+## Website
+
+`site/` is the public landing page. `python3 deploy/site.py` builds the game and writes the whole website to `dist/`: the landing page at `/` and the main game at `/play/`.
+
+Hosting on Netlify or Cloudflare Pages (both free and both work with this private repo):
+
+- **Netlify:** Add new site → Import from GitHub → pick this repo. `netlify.toml` fills in the settings.
+- **Cloudflare Pages:** Workers & Pages → Create → Pages → Connect to Git → pick this repo. Build command `python3 deploy/site.py`, output directory `dist`.
+
+After that, every push to `main` redeploys the site.
 
 ## Shipping
 

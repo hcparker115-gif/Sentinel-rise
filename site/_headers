@@ -1,0 +1,13 @@
+# Netlify and Cloudflare Pages both read this file.
+# Art and music never change in place, so browsers may keep them a week.
+/play/assets/*
+  Cache-Control: public, max-age=604800
+/img/*
+  Cache-Control: public, max-age=604800
+# Pages always revalidate, so a new deploy shows up right away.
+/*.html
+  Cache-Control: public, max-age=0, must-revalidate
+/
+  Cache-Control: public, max-age=0, must-revalidate
+/play/
+  Cache-Control: public, max-age=0, must-revalidate

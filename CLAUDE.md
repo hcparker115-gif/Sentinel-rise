@@ -79,6 +79,12 @@ The game is hosted as two Claude artifacts (multi-file: `index.html` plus `asset
 - Publishing uses the Claude artifact tools (`get_artifact` for the live `base_version`, then `publish_files`). Those tools exist in Claude chat sessions; they may not be in every Claude Code setup.
 - Without them, the owner can publish from a Claude chat. Or use `python3 deploy/stage.py` to make a `dist/` folder with exactly the shipped files, for any static host.
 
+## Public website
+
+- `site/` holds the landing page (`index.html`, `img/`, `_headers`). `python3 deploy/site.py` builds the game and writes `dist/`: landing page at `/`, the **main** build (NO3D=1) at `/play/`.
+- The owner hosts it on Netlify or Cloudflare Pages, connected to this repo, so **a push to `main` redeploys the public site**. Only push to `main` when the owner says so.
+- The landing page copy (zones, champions, mission types, lore quote) is taken from the game. If those change, update `site/index.html` to match. Its screenshots are real captures from the main build.
+
 ## Host-dependent features
 
 - **Party mode** (`55_party.js`) and the **admin panel** (`59a_admin.js`) use the artifact runtime: `window.claude.use('room')` and `claude.use('user')`.

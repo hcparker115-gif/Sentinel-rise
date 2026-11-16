@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hollowroot — Sword &amp; Sorcery Extraction</title>
+<meta name="description" content="A free browser game. Lead a champion of the Sentinels through five zones, cut down the Hollow, extract with your loot and build Sentinel Rise between runs.">
+<meta property="og:title" content="Hollowroot — Sword & Sorcery Extraction">
+<meta property="og:description" content="Fight through five zones, extract with loot, and build your base between runs. Free to play in your browser.">
+<meta property="og:image" content="img/og.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b1220">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 4 54 12v18c0 15-10 25-22 30C20 55 10 45 10 30V12z' fill='%23142540' stroke='%23e2c170' stroke-width='4'/%3E%3Cpath d='M32 16v30M24 24h16' stroke='%23e2c170' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+ --bg:#0b1220;--bg2:#101a2c;--panel:#14203a;--line:#2a3a5c;
+ --gold:#e2c170;--gold2:#f3dc9c;--ink:#ece5d3;--muted:#a8a08e;--blue:#4f7fe0;
+ --head:'Cinzel',Georgia,serif;--body:'EB Garamond',Georgia,serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 19px/1.6 var(--body);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:var(--gold2)}
+.wrap{width:min(1120px,100% - 32px);margin-inline:auto}
+h1,h2,h3{font-family:var(--head);font-weight:700;letter-spacing:.04em;line-height:1.15;margin:0}
+h2{font-size:clamp(28px,4vw,40px);color:var(--gold)}
+h3{font-size:21px}
+.eyebrow{font:600 13px/1 var(--head);letter-spacing:.28em;text-transform:uppercase;color:var(--gold);opacity:.85}
+.lede{color:var(--muted);max-width:640px;margin:14px 0 0}
+section{padding:96px 0}
+.rule{height:1px;background:linear-gradient(90deg,transparent,var(--line) 20%,var(--line) 80%,transparent)}
+
+/* nav */
+nav{position:fixed;inset:0 0 auto;z-index:20;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+nav.solid{background:rgba(11,18,32,.92);backdrop-filter:blur(8px);border-color:var(--line)}
+nav .wrap{display:flex;align-items:center;gap:28px;height:64px}
+.brand{font:700 18px var(--head);letter-spacing:.12em;color:var(--gold);text-decoration:none;margin-right:auto}
+nav .links a{color:var(--ink);text-decoration:none;font:600 13px var(--head);letter-spacing:.16em;text-transform:uppercase;opacity:.8}
+nav .links a:hover{opacity:1;color:var(--gold2)}
+nav .links{display:flex;gap:24px}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:10px;font:700 16px var(--head);letter-spacing:.14em;text-transform:uppercase;text-decoration:none;
+ color:#fff;padding:16px 34px;border-radius:6px;border:1px solid #9bb8ff;
+ background:linear-gradient(180deg,#3d6fd6,#1d3f93);box-shadow:0 0 0 3px rgba(226,193,112,.35),0 10px 30px rgba(40,90,220,.35);transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 0 0 3px rgba(243,220,156,.6),0 14px 36px rgba(40,90,220,.5)}
+.btn.sm{padding:9px 18px;font-size:13px;box-shadow:0 0 0 2px rgba(226,193,112,.3)}
+.ghost{color:var(--ink);font:600 15px var(--head);letter-spacing:.12em;text-transform:uppercase;text-decoration:none;opacity:.85}
+.ghost:hover{opacity:1;color:var(--gold2)}
+
+/* hero */
+.hero{position:relative;min-height:100svh;display:grid;place-items:center;text-align:center;overflow:hidden;padding:120px 0 80px}
+.hero .bg{position:absolute;inset:0;background:url(img/hero.webp) center/cover;transform:scale(1.04);filter:saturate(.9)}
+.hero::after{content:"";position:absolute;inset:0;background:
+ radial-gradient(ellipse at center,rgba(11,18,32,.35) 0%,rgba(11,18,32,.82) 70%),
+ linear-gradient(180deg,rgba(11,18,32,.6),rgba(11,18,32,.15) 40%,var(--bg) 100%)}
+.hero .inner{position:relative;z-index:1}
+.hero h1{font-size:clamp(34px,10.5vw,124px);color:var(--gold2);letter-spacing:.06em;
+ text-shadow:0 2px 0 #6b5220,0 0 40px rgba(226,193,112,.35),0 6px 30px rgba(0,0,0,.8)}
+.hero .tag{font:600 clamp(14px,2vw,18px) var(--head);letter-spacing:.4em;text-transform:uppercase;color:var(--ink);margin:10px 0 26px}
+.hero p{max-width:600px;margin:0 auto 38px;font-size:21px;color:#ddd5c2;text-shadow:0 2px 12px rgba(0,0,0,.8)}
+.hero .ctas{display:flex;gap:26px;justify-content:center;align-items:center;flex-wrap:wrap}
+.hero .note{margin-top:26px;font-size:15px;color:var(--muted)}
+
+/* loop */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:48px;counter-reset:s}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:26px 22px;position:relative}
+.step::before{counter-increment:s;content:counter(s);position:absolute;top:-16px;left:22px;width:32px;height:32px;border-radius:50%;
+ display:grid;place-items:center;font:700 15px var(--head);color:#1a1305;background:var(--gold)}
+.step h3{color:var(--gold2);margin:6px 0 8px}
+.step p{margin:0;color:var(--muted);font-size:17px}
+.modes{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.mode{border:1px solid var(--line);border-radius:999px;padding:8px 18px;font-size:16px;background:var(--bg2)}
+.mode b{font-family:var(--head);font-size:14px;letter-spacing:.06em;color:var(--gold2);margin-right:6px}
+
+/* showcase */
+.show{display:grid;grid-template-columns:1.35fr 1fr;gap:44px;align-items:center;margin-top:48px}
+.frame{border:1px solid #3a4c72;border-radius:8px;overflow:hidden;box-shadow:0 0 0 4px var(--bg2),0 0 0 5px #6b5a33,0 24px 60px rgba(0,0,0,.6)}
+.show ul{list-style:none;padding:0;margin:22px 0 0}
+.show li{padding:10px 0 10px 28px;border-bottom:1px solid var(--line);position:relative;color:#d8d0bd}
+.show li::before{content:"◆";position:absolute;left:4px;top:11px;color:var(--gold);font-size:13px}
+
+/* champions */
+.champs{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:48px}
+.champ{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden;transition:transform .2s,border-color .2s}
+.champ:hover{transform:translateY(-4px);border-color:var(--c)}
+.champ .pic{background:radial-gradient(circle at 50% 70%,color-mix(in srgb,var(--c) 35%,transparent),transparent 70%),#0a0f1a;aspect-ratio:344/384}
+.champ .pic img{width:100%;height:100%;object-fit:cover}
+.champ .txt{padding:16px 18px 20px;border-top:2px solid var(--c)}
+.champ h3{color:var(--ink)}
+.champ .ttl{font-style:italic;color:var(--c);font-size:16px}
+.champ p{margin:8px 0 0;font-size:16px;color:var(--muted);line-height:1.45}
+.more{margin-top:22px;color:var(--muted);font-style:italic}
+
+/* zones */
+.zones{display:grid;gap:28px;margin-top:48px}
+.zone{display:grid;grid-template-columns:1.2fr 1fr;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.zone:nth-child(even){grid-template-columns:1fr 1.2fr}
+.zone:nth-child(even) .zimg{order:2}
+.zimg{position:relative;min-height:260px}
+.zimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ztxt{padding:34px 36px;display:flex;flex-direction:column;justify-content:center;border-left:3px solid var(--c)}
+.zone:nth-child(even) .ztxt{border-left:0;border-right:3px solid var(--c)}
+.zn{font:600 12px var(--head);letter-spacing:.26em;color:var(--c);text-transform:uppercase}
+.ztxt h3{font-size:clamp(22px,3vw,28px);margin:8px 0 12px;color:var(--ink)}
+.ztxt p{margin:0;color:#cfc7b4}
+
+/* lore */
+.lore{position:relative;text-align:center;overflow:hidden}
+.lore .bg{position:absolute;inset:0;background:url(img/map.webp) center/cover;opacity:.1;filter:saturate(.6)}
+.lore .wrap{position:relative}
+.lore blockquote{font-size:clamp(22px,3vw,30px);font-style:italic;max-width:780px;margin:26px auto;color:var(--ink);line-height:1.45}
+.lore blockquote b{font-style:normal;font-family:var(--head);color:var(--gold2);letter-spacing:.06em}
+.lore p{max-width:680px;margin:0 auto;color:var(--muted)}
+
+/* final cta */
+.final{text-align:center}
+.final p{color:var(--muted);margin:14px auto 34px;max-width:560px}
+footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-size:15px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+@media (max-width:900px){
+ section{padding:72px 0}
+ .steps,.champs{grid-template-columns:repeat(2,1fr)}
+ .show{grid-template-columns:1fr}
+ .zone,.zone:nth-child(even){grid-template-columns:1fr}
+ .zone:nth-child(even) .zimg{order:0}
+ .zimg{min-height:0;aspect-ratio:16/9}
+ .ztxt,.zone:nth-child(even) .ztxt{border:0;border-top:3px solid var(--c);padding:24px}
+ nav .links{display:none}
+}
+@media (max-width:520px){
+ body{font-size:18px}
+ .steps{grid-template-columns:1fr;gap:30px}
+ .champs{gap:14px}
+ .champ .txt{padding:12px 12px 16px}
+ .champ p{display:none}
+ .btn{padding:15px 26px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<nav id="nav"><div class="wrap">
+ <a class="brand" href="#top">HOLLOWROOT</a>
+ <div class="links"><a href="#how">How it plays</a><a href="#champions">Champions</a><a href="#zones">Zones</a><a href="#lore">Lore</a></div>
+ <a class="btn sm" href="play/">Play</a>
+</div></nav>
+
+<header class="hero" id="top">
+ <div class="bg" role="img" aria-label="Aldric marching down a road in Beaconward Fields"></div>
+ <div class="inner wrap">
+  <h1>Hollowroot</h1>
+  <div class="tag">Sword &amp; Sorcery Extraction</div>
+  <p>The temporal faults have opened and the Hollow walk the beacon roads. Lead a Sentinel champion into the field, take what you can carry, and get out alive.</p>
+  <div class="ctas">
+   <a class="btn" href="play/">▶ Play free</a>
+   <a class="ghost" href="#how">How it plays ↓</a>
+  </div>
+  <div class="note">Runs in your browser on desktop or phone · No download, no account · Your progress saves on this device</div>
+ </div>
+</header>
+
+<section id="how"><div class="wrap">
+ <div class="eyebrow">The run</div>
+ <h2>Go in. Get loot. Get out.</h2>
+ <p class="lede">Every expedition is a gamble against the clock. Push deeper for better spoils, or head for the Recall Anchor while you still can.</p>
+ <div class="steps">
+  <div class="step"><h3>Enter the Hollow</h3><p>Pick a champion, a squad and a destination, then march out from Sentinel Rise.</p></div>
+  <div class="step"><h3>Fight and grow</h3><p>Your weapons fire on their own. You move, dodge and pick a new ability or upgrade every level.</p></div>
+  <div class="step"><h3>Extract</h3><p>Clear delves and camps, fill your backpack, and reach a Recall Anchor before the zone overwhelms you.</p></div>
+  <div class="step"><h3>Build the Rise</h3><p>Spend what you bring home on buildings, research, recruits and the Shard Forge.</p></div>
+ </div>
+ <div class="modes">
+  <span class="mode"><b>Expedition</b>explore, delve, extract</span>
+  <span class="mode"><b>Horde</b>hold through 8 waves</span>
+  <span class="mode"><b>Search &amp; Destroy</b>hunt the warlords</span>
+  <span class="mode"><b>Tower Defense</b>protect the Beacon</span>
+ </div>
+
+ <div class="show">
+  <div class="frame"><img src="img/hub.webp" width="1280" height="720" loading="lazy" alt="The Sentinel Rise hub: choosing a champion before an expedition"></div>
+  <div>
+   <div class="eyebrow">Between runs</div>
+   <h2 style="margin-top:10px">Sentinel Rise</h2>
+   <ul>
+    <li>Raise a Smithy, Barracks, Siege Workshop and Arcanum</li>
+    <li>Recruit and rank up a squad that fights beside you</li>
+    <li>Fuse memory-glass shards into 63 new abilities at the Shard Forge</li>
+    <li>Take command mid-run: order troops and raise towers like an RTS</li>
+    <li>Unlock the Library: lore and field notes on every foe you face</li>
+   </ul>
+  </div>
+ </div>
+</div></section>
+
+<div class="rule"></div>
+
+<section id="champions"><div class="wrap">
+ <div class="eyebrow">Champions</div>
+ <h2>Choose who leads the march</h2>
+ <p class="lede">Each champion has a signature weapon, an ability and a talent path that grows with every expedition they lead.</p>
+ <div class="champs">
+  <article class="champ" style="--c:#7fa6ff"><div class="pic"><img src="img/knight.webp" width="344" height="384" loading="lazy" alt="Aldric"></div>
+   <div class="txt"><h3>Aldric</h3><div class="ttl">Bastion Knight</div><p>A tower-and-wings crusader. Sweeps foes aside with his blade.</p></div></article>
+  <article class="champ" style="--c:#9be07a"><div class="pic"><img src="img/druid.webp" width="344" height="384" loading="lazy" alt="Sylra"></div>
+   <div class="txt"><h3>Sylra</h3><div class="ttl">Thornwarden</div><p>A moonlit druid. Her thorns seek out the living.</p></div></article>
+  <article class="champ" style="--c:#ffd878"><div class="pic"><img src="img/paladin.webp" width="344" height="384" loading="lazy" alt="Solenne"></div>
+   <div class="txt"><h3>Solenne</h3><div class="ttl">Sunblade</div><p>A sun-sworn elf whose blade casts crescents of light.</p></div></article>
+  <article class="champ" style="--c:#69c4ff"><div class="pic"><img src="img/gem.webp" width="344" height="384" loading="lazy" alt="Corvin"></div>
+   <div class="txt"><h3>Corvin</h3><div class="ttl">Gemguard Battlemage</div><p>An armored arcanist drawing power from the crystal on his chest.</p></div></article>
+ </div>
+ <p class="more">…and thirteen more to recruit, from orc warchiefs to hill trolls.</p>
+</div></section>
+
+<div class="rule"></div>
+
+<section id="zones"><div class="wrap">
+ <div class="eyebrow">The march</div>
+ <h2>Five zones to the Last Gate</h2>
+ <p class="lede">Each zone has its own foes, camps, delves, bosses and music. The closer you get to the Concord, the older and stronger the Hollow become.</p>
+ <div class="zones">
+  <article class="zone" style="--c:#9ab860"><div class="zimg"><img src="img/z0.webp" width="1280" height="720" loading="lazy" alt="Beaconward Fields"></div>
+   <div class="ztxt"><div class="zn">Zone I</div><h3>Beaconward Fields</h3><p>Sunlit farmland around the old beacon road. The first temporal faults have opened here, and the Hollow raid the hamlets.</p></div></article>
+  <article class="zone" style="--c:#4e8a86"><div class="zimg"><img src="img/z1.webp" width="1280" height="720" loading="lazy" alt="Veilfen Mire"></div>
+   <div class="ztxt"><div class="zn">Zone II</div><h3>Veilfen Mire</h3><p>Drowned watchtowers and lantern-lit boardwalks. Something breathes under the water.</p></div></article>
+  <article class="zone" style="--c:#4f8a5a"><div class="zimg"><img src="img/z2.webp" width="1280" height="720" loading="lazy" alt="Hollowroot Wilds"></div>
+   <div class="ztxt"><div class="zn">Zone III</div><h3>Hollowroot Wilds</h3><p>An ancient wood where the roots move. Elven waystations stand abandoned among the giants.</p></div></article>
+  <article class="zone" style="--c:#c07a42"><div class="zimg"><img src="img/z3.webp" width="1280" height="720" loading="lazy" alt="Cinderforge Approach"></div>
+   <div class="ztxt"><div class="zn">Zone IV</div><h3>Cinderforge Approach</h3><p>Basalt slopes and slag-fields below the great crucible. The forge-clans have turned on the realm.</p></div></article>
+  <article class="zone" style="--c:#9a80c8"><div class="zimg"><img src="img/z4.webp" width="1280" height="720" loading="lazy" alt="Shattered Concord"></div>
+   <div class="ztxt"><div class="zn">Zone V</div><h3>Shattered Concord</h3><p>The broken seat of the old Concord, where the temporal faults converge in violet rifts. The Last Gate is the end of the march.</p></div></article>
+ </div>
+</div></section>
+
+<section class="lore" id="lore"><div class="bg"></div><div class="wrap">
+ <div class="eyebrow">The age before the Sundering</div>
+ <blockquote>“Stand firm. Bring them home.”<br><b>We stand. Others may live.</b></blockquote>
+ <p>The Beacon fires still burn on the hilltops, and the Sentinels still march on foot and horseback. Every Hollow was once one of them, given back wrong by the faults. Every Beacon they relight buys the world a little more time.</p>
+</div></section>
+
+<section class="final"><div class="wrap">
+ <h2>The Beacon still burns</h2>
+ <p>Free to play, right now, in your browser.</p>
+ <a class="btn" href="play/">▶ Enter the Hollow</a>
+</div></section>
+
+<footer><div class="wrap">
+ <span>Hollowroot · Sword &amp; Sorcery Extraction</span>
+ <span>Best with sound on · Progress saves in this browser</span>
+</div></footer>
+
+<script>
+const nav=document.getElementById('nav');
+const onScroll=()=>nav.classList.toggle('solid',scrollY>40);
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+</script>
+</body>
+</html>

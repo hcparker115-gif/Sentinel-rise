@@ -1,0 +1,4 @@
+# Netlify: connect the GitHub repo and these settings are picked up automatically.
+[build]
+  command = "python3 deploy/site.py"
+  publish = "dist"
