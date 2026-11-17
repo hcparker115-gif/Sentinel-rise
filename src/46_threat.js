@@ -72,7 +72,7 @@ const Threat={
    const ang=Math.atan2(tg.y-e.y,tg.x-e.x),opts=bd<230?['ring','ring','charge']:['fan','fan','mortar','charge'];const k=pick(opts);
    e.wkT=(3.6+Math.random()*2.2)*(e.def.boss?.8:1);
    if(k==='fan')e.wkA={k,t:0,T:.7,ang};else if(k==='ring')e.wkA={k,t:0,T:.95,R:240};else if(k==='charge')e.wkA={k,t:0,T:.75,ang,L:Math.min(460,bd+120)};
-   else{const pts=this.targets().filter(q=>Math.hypot(q.x-e.x,q.y-e.y)<800).slice(0,3).map(q=>({x:q.x,y:q.y}));e.wkA={k,t:0,T:1.15,pts};}}},
+   else{const pts=this.targets().filter(q=>Math.hypot(q.x-e.x,q.y-e.y)<800).slice(0,3).map(q=>({x:q.x,y:q.y}));e.wkA={k,t:0,T:1.15,pts};}if(e.wkA&&typeof Lag!=='undefined')e.wkA.T*=Lag.mul();}},
  drawKit(c){c.save();for(const e of G.enemies){const A=e.wkA;if(!A||e.dead)continue;const f=Math.min(1,A.t/A.T);c.globalAlpha=.25+.35*f;c.strokeStyle='#ff5a3a';c.fillStyle='rgba(255,70,40,.3)';c.lineWidth=2.5;
    if(A.k==='fan'){c.beginPath();c.moveTo(e.x,e.y);c.arc(e.x,e.y,440,A.ang-.52,A.ang+.52);c.closePath();c.fill();c.stroke();}
    else if(A.k==='ring'){c.beginPath();c.ellipse(e.x,e.y,A.R,A.R/1.3,0,0,TAU);c.stroke();c.beginPath();c.ellipse(e.x,e.y,A.R*f,A.R*f/1.3,0,0,TAU);c.fill();}

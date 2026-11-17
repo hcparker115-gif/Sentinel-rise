@@ -1,10 +1,10 @@
 /* ============================ render setup ============================ */
 const cv=$('#c'),ctx=cv.getContext('2d');
 let W=innerWidth,H=innerHeight,DPR=1,Z=1,vig=null,lightC=null,lightX=null;
-/* Low-spec graphics (Settings): enemies drawn as still images, fewer particles and glows, standard resolution */
+/* Low-spec graphics (Settings): enemies drawn as still images, fewer particles and glows, no mood layers, 0.8x resolution */
 const LowFx={on:()=>!!(typeof save!=='undefined'&&save&&save.lowfx)};
 function resize(){
- W=innerWidth;H=innerHeight;DPR=LowFx.on()?1:Math.min(2,window.devicePixelRatio||1);
+ W=innerWidth;H=innerHeight;DPR=LowFx.on()?.8:Math.min(2,window.devicePixelRatio||1); // low-spec draws 0.8x the pixels and lets the browser scale up
  cv.width=Math.floor(W*DPR);cv.height=Math.floor(H*DPR);
  Z=clamp(Math.min(W,H)/700,.72,1.3);
  vig=document.createElement('canvas');vig.width=W;vig.height=H;
@@ -539,8 +539,7 @@ function updatePortals(dt){
  }
  G.portals=G.portals.filter(pt=>pt.life>0);
  // dungeon doors in the wild
- for(const en of WRLD.entr){
-  if(en.cleared){continue;}
+ for(const en of WRLD.entr){ // cleared delves stay enterable, and stay empty
   if(Math.hypot(p.x-en.x,(p.y-en.y)*1.3)<62){en.prog+=dt/1.1;if(en.prog>=1){en.prog=0;enterDungeon(en);return;}}
   else en.prog=Math.max(0,en.prog-dt*1.2);
  }
@@ -570,9 +569,12 @@ function enterDungeon(entr){
   G.zone='dg';G.dg=D;D.exits=[{x:D.exit.x,y:D.exit.y,r:70,prog:0,label:'Leave the dungeon'}];
   const zk='d'+WRLD.entr.indexOf(entr),fol=Party.role(zk,Date.now())==='fol';
   G.fol=fol;Party.prox.clear();Party.lastZk='';
-  populateDungeon(D,fol);G.chests=D.chests;
+  const again=!!entr.cleared;populateDungeon(D,fol||again);
+  if(again){D.chests=[];D.traps=[];D.boss=null;D.cleared=true;D.bossDead=true;D.revisit=true;}
+  G.chests=D.chests;
   p.x=D.start.x;p.y=D.start.y;p.vx=p.vy=0;G.cam.x=p.x-W/2/Z;G.cam.y=p.y-22-H/2/Z;G.curRoom=0;Squad.intoDelve();Squad.regroup();G.corpses=[];
-  banner(Threat.name(entr),3.2);toast(entr.kind?DKIND[entr.kind].d+(D.traps&&D.traps.length?' — watch for traps':''):D.def.desc);
+  if(Party.rescueSpawn)Party.rescueSpawn(D,zk); // a teammate is down in here: start beside them
+  if(D.revisit){banner(Threat.name(entr)+' — conquered',3.2);toast('The halls are empty now. Teammates who went down here can still be revived.');}else{banner(Threat.name(entr),3.2);toast(entr.kind?DKIND[entr.kind].d+(D.traps&&D.traps.length?' — watch for traps':''):D.def.desc);}
   for(const w of G.weapons)w.t=Math.min(w.t,.4);
   if(dgPatCache)dgPatCache=null;
  });
@@ -588,7 +590,7 @@ function leaveDungeon(){
   if(D.cleared){S.entr.cleared=true;}
   p.x=dest.x;p.y=dest.y;p.vx=p.vy=0;S.entr.prog=0;
   G.cam.x=p.x-W/2/Z;G.cam.y=p.y-22-H/2/Z;
-  banner(D.cleared?D.def.name+' conquered':'You slip back out…',3);
+  banner(D.cleared&&!D.revisit?D.def.name+' conquered':'You slip back out…',3);
   G.dg=null;G.stash=null;G.curRoom=-1;const party=G.allies.slice();Squad.outOfDelve();{const D0=null;let i=0;for(const a of party){if(a.dead)continue;a.stuck=0;Squad.placeNear(a,G.p,i++,D0);}}G.corpses=[];
   {const f=Party.role('w',Date.now())==='fol';G.fol=f;Party.prox.clear();Party.lastZk='';if(f){G.enemies=[];G.boss=null;}}
  });
@@ -631,6 +633,7 @@ function update(dt){
  if(G.state!=='play'){ix=iy=0;p.inv=Math.max(p.inv,.5);} // a menu is open: the shared world keeps running, you are safe
  const m=Math.hypot(ix,iy);if(m>1){ix/=m;iy/=m;}
  {const rk=(p.rootT||0)>G.clk?0:(p.slowT||0)>G.clk?.6:1;p.vx=ix*S.speed*rk;p.vy=iy*S.speed*rk;}
+ if(G.dodge&&G.state==='play')Dodge.move(p,dt); // dodge dash (47b_dodge.js)
  {const sp0=Math.hypot(p.vx,p.vy);if(sp0>5){const o=p.walk||0;p.walk=o+sp0*dt*.05*moveProf(G.hero).cad;if(Math.floor(p.walk/Math.PI)!==Math.floor(o/Math.PI)&&G.fx.length<300)spark(p.x,p.y-1,G.zone==='dg'?'#6a6258':'#8a7a58',2,34);}}
  const nx=p.x+p.vx*dt,ny=p.y+p.vy*dt;
  if(D){if(dgWalk(D,nx,p.y,13,7))p.x=nx;if(dgWalk(D,p.x,ny,13,7))p.y=ny;}else{p.x=nx;p.y=ny;Terrain.collide(p,13,false,dt);}

@@ -40,9 +40,10 @@ Object.assign(Party,{
   o.tl=!G.fol&&this.telB.length?this.telB.map(b=>[b[0],b[1],b[2]]):null;
   if(!G.fol)return;
   for(const m of mates){const tl=m.pr.tl;if(!tl)continue;const last=this.telSeen[m.id]||0;let mx=last;
+   const late=typeof Lag!=='undefined'?(Lag.rttM[this.mateKey(m)]||0)/2000:0; // it reached us this late: end the copy when the hit lands
    for(const b of tl){if(b[0]<=last||b[1]!==zk)continue;mx=Math.max(mx,b[0]);
     for(const t of b[2]){if((G.wtel||[]).length>80)break;
-     (G.wtel=G.wtel||[]).push({k:TEL_K[t[0]],x:t[1],y:t[2],r:t[3],a:t[4]/100,w:t[5]/100,len:t[6],at:Math.max(.12,t[7]/100),col:t[8]||undefined,q:t[9]?t[9]/100:undefined,t:0});}}
+     (G.wtel=G.wtel||[]).push({k:TEL_K[t[0]],x:t[1],y:t[2],r:t[3],a:t[4]/100,w:t[5]/100,len:t[6],at:Math.max(.12,t[7]/100-late),col:t[8]||undefined,q:t[9]?t[9]/100:undefined,t:0});}}
    this.telSeen[m.id]=mx;}
  },
 });

@@ -33,11 +33,11 @@ python3 -m http.server 8765     # then open http://localhost:8765/index_test.htm
 | `41_fusion.js`, `41b_shards.js`, `41c_forge.js` | Weapon fusions, Shard Forge pair fusions (15) and the Grand Forge (48). Lesser and Greater both level to 6. |
 | `45_levelup.js` | Level-up cards (`genOptions`, `optInfo`) and rolled upgrades past the level cap |
 | `46*.js` | Enemies and zones: threat/traps, Bulwark shields, Hollow AI, `Wilds` rosters and AI, Beaconward camps (`BCAMP`) and delves (`BDT`/`BDelve`), Veilfen Mire (`46h`), Cinderforge (`46i`), Shattered Concord (`46j`, the final zone) |
-| `47_abilities.js`, `48_champ.js`, `48b_melee.js` | Hero abilities (`aoeHit`), champion talents, melee rework (`Melee`: close-hit life steal, Frontline damage resist) |
+| `47_abilities.js`, `47b_dodge.js`, `48_champ.js`, `48b_melee.js` | Hero abilities (`aoeHit`), dodge (Shift / 💨 button), champion talents, melee rework (`Melee`: close-hit life steal, Frontline damage resist) |
 | `50_draw.js` | All 2D drawing: delve lighting and landmarks |
 | `51_r3d.js` | Third-person 3D view (test build only) |
 | `52–54*.js` | Ops, missions/towers, squad, economy, base building, ages, units, research |
-| `55_party.js`, `57_netsim.js`, `57b_partyxp.js`, `57c_sharedtel.js` | Multiplayer party and its shared simulation (the test harness lives at the end of `57_netsim.js`), shared party XP and synchronized level-ups, shared attack warnings |
+| `55_party.js`, `57_netsim.js`, `57b_partyxp.js`, `57c_sharedtel.js`, `57d_rescue.js`, `57e_assist.js` | Multiplayer party and its shared simulation (the test harness lives at the end of `57_netsim.js`), shared party XP and synchronized level-ups, shared attack warnings, finding downed teammates in other delves, warning-time assist (`Lag`) |
 | `56_roster.js` | Squad roster, ranks and perks |
 | `58_hub.js` | The hub (Sentinel Rise) UI, including the Shard Forge |
 | `58b_audio.js` | Music: per-zone and boss playlists, skip, "play all music everywhere", single-tab playback through a BroadcastChannel |
@@ -63,7 +63,9 @@ python3 -m http.server 8765     # then open http://localhost:8765/index_test.htm
 - **Audio:** only one track may play at a time. The current track pauses all others every tick. Boss themes can't be skipped. Default volume is 50%.
 - **Asset loading:** use `Load.get(key, src, cb, now)`. `ok(im)` checks `complete && naturalWidth`.
 - **Party levels together:** in a party run, XP goes through `Party.addXp` into one shared pool (`57b_partyxp.js`), and the level-up pause holds until every teammate has picked. Don't level a party player with `G.level++` directly; use `addXp`.
-- **Low-spec graphics:** `LowFx.on()` (`save.lowfx`) means enemies draw as one still frame with no glows or cast shadows, fewer particles, and 1× pixel density. New enemy art paths should respect it.
+- **Low-spec graphics:** `LowFx.on()` (`save.lowfx`) means enemies draw as one still frame with no glows or cast shadows, fewer particles, no full-screen mood layers, and 0.8× pixel density. New enemy art paths should respect it.
+- **Warning-time assist:** `Lag.mul()` (1 to 1.5) lengthens enemy attack wind-ups when the frame rate is low or a teammate's round trip is high. New enemy attacks should time their wind-ups through `Wilds.tel` (scaled automatically) or multiply by `Lag.mul()`.
+- **Cleared delves stay enterable and empty:** a revisit has `D.revisit` set, with no enemies, chests, traps or boss.
 
 ## Workflow the owner uses
 

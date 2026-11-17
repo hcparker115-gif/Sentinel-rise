@@ -346,6 +346,7 @@ function drawMireMood(c){const t=G.clk,cam=G.cam;
  c.save();c.globalCompositeOperation='lighter';for(let i=0;i<9;i++){const wx=Math.floor(cam.x/600)*600+((i*389)%1800)-300,wy=Math.floor(cam.y/600)*600+((i*613)%1400)-200,sx=(wx-cam.x+Math.sin(t*.4+i)*40)*Z,sy=(wy-cam.y+Math.cos(t*.3+i*2)*24)*Z;if(sx<-40||sx>W+40||sy<-40||sy>H+40)continue;const a=.25+.2*Math.sin(t*2+i*1.7),g=c.createRadialGradient(sx,sy,1,sx,sy,18);g.addColorStop(0,`rgba(170,255,200,${a})`);g.addColorStop(1,'rgba(120,220,170,0)');c.fillStyle=g;c.fillRect(sx-18,sy-18,36,36);}c.restore();
  c.drawImage(moodTex(),0,0);}
 function drawWorldTone(c){
+ if(LowFx.on()){if(G.t>540){const k=clamp((G.t-540)/500,0,1);c.fillStyle=`rgba(70,0,30,${.22*k})`;c.fillRect(0,0,W,H);}return;} // low-spec: no full-screen mood layers, keep the danger tint
  if(WRLD&&WRLD.zone===1&&G.zone==='world'){drawMireMood(c);if(G.t>540){const k=clamp((G.t-540)/500,0,1);c.fillStyle=`rgba(70,0,30,${.22*k})`;c.fillRect(0,0,W,H);}return;}
  const bi=biomeAt(G.p.x,G.p.y);
  // gentle biome mood (baked per screen size and biome: it was a full-screen fill plus a full-screen gradient every frame)
@@ -488,7 +489,8 @@ function drawHUD(c){
  if(!D){
   edgeArrow.lbl=[];for(const pt of G.portals)if(pt.life>0)edgeArrow(c,pt.x,pt.y,'#6fc3ff','Anchor');
   for(const o of G.watch||[])if(!o.cap&&Math.hypot(o.x-G.p.x,o.y-G.p.y)<2600)edgeArrow(c,o.x,o.y,'#ffe9a0','Watchtower');
-  for(const en of WRLD.entr)if(!en.cleared&&(!en.small||Math.hypot(en.x-G.p.x,en.y-G.p.y)<1700))edgeArrow(c,en.x,en.y,DUNGEONS[en.type].torch,Threat.name(en));
+  {const dn=Net.room&&Party.downMates?new Set(Party.downMates().map(m=>Party.entrOf(m.pr.z))):null; // a red rescue arrow replaces the usual one
+ for(const en of WRLD.entr)if(!en.cleared&&!(dn&&dn.has(en))&&(!en.small||Math.hypot(en.x-G.p.x,en.y-G.p.y)<1700))edgeArrow(c,en.x,en.y,DUNGEONS[en.type].torch,Threat.name(en));}
  }else drawMinimap(c);
  if(joy){c.strokeStyle='#ffffff55';c.lineWidth=2;c.beginPath();c.arc(joy.ox,joy.oy,50,0,TAU);c.stroke();const dx=joy.x-joy.ox,dy=joy.y-joy.oy,m=Math.hypot(dx,dy)||1,k=Math.min(m,50)/m;c.fillStyle='#ffffff55';c.beginPath();c.arc(joy.ox+dx*k,joy.oy+dy*k,20,0,TAU);c.fill();}
  if(p.hp/S.maxhp<.3){c.fillStyle=`rgba(160,0,0,${.12+.08*Math.sin(G.clk*6)})`;c.fillRect(0,0,W,H);}

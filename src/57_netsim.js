@@ -46,7 +46,7 @@ Object.assign(Party,{
     if(m.dormant&&!D){let bc=null,bd=300;for(const c of WRLD.camps){const dd=Math.hypot(c.x-m.x,c.y-m.y);if(dd<bd){bd=dd;bc=c;}}if(bc)m.camp=bc;else m.dormant=false;}
     G.enemies.push(m);if(m.isDgBoss&&D)D.boss=m;
    }
-   if(!D)for(const c of WRLD.camps){if(c.cleared)continue;const has=G.enemies.some(e=>e.camp===c);if(!has)spawnCampEnemies(c);else{const l=G.enemies.find(e=>e.camp===c&&e.def.elite);if(l)c.leader=l;}}
+   if(!D)for(const c of WRLD.camps){if(c.cleared)continue;const has=G.enemies.some(e=>e.camp===c);if(!has){if(c.bc&&typeof BCamps!=='undefined'&&BCamps.on())BCamps.spawn(c);else spawnCampEnemies(c);}else{const l=G.enemies.find(e=>e.camp===c&&e.def.elite);if(l)c.leader=l;}}
    this.prox.clear();
   }
  },
