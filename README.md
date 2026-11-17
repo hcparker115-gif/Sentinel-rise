@@ -19,7 +19,7 @@ Serve the page over HTTP; opening it as a file won't load the art and music.
 src/            game source; build.py joins it into one page
 assets/         art, sprites, atlases and music the game loads, plus raw frames kept for re-packing
 deploy/         files.txt (the 375 files the live game ships), stage.py, and site.py (builds the website)
-site/           the website's landing page and its images
+site/           the website: Sentinel Verse home page, Hollowroot page (hollowroot/), images
 tools/qa/       Playwright test scripts
 tools/difficulty/  difficulty-tuning simulations
 tools/pipeline/ original art-cutting and atlas-packing scripts (reference only)
@@ -30,7 +30,7 @@ CLAUDE.md       working notes and rules for Claude Code
 
 ## Website
 
-`site/` is the public landing page. `python3 deploy/site.py` builds the game and writes the whole website to `dist/`: the landing page at `/` and the main game at `/play/`.
+`site/` is the public website: the Sentinel Verse home page at `/`, the Hollowroot game page at `/hollowroot/`, and shared `style.css` and `site.js`. `python3 deploy/site.py` builds the game and writes the whole website to `dist/`, with the main game at `/play/`. The character, zone and bestiary images in `site/img/` are cut from the game's assets by `python3 tools/site/make_img.py` (needs Pillow).
 
 Hosting on Netlify or Cloudflare Pages (both free and both work with this private repo):
 

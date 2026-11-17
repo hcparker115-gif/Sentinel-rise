@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en" data-img="../img/">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hollowroot — Sentinel Verse</title>
+<meta name="description" content="Hollowroot is a free sword-and-sorcery extraction game in your browser. Lead a Sentinel champion through five zones, cut down the Hollow, extract with your loot and build Sentinel Rise between runs.">
+<meta property="og:title" content="Hollowroot — Sword &amp; Sorcery Extraction">
+<meta property="og:description" content="Fight through five zones, extract with loot, and build your fortress between runs. Free to play in your browser.">
+<meta property="og:image" content="../img/og.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#081022">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 4 54 12v18c0 15-10 25-22 30C20 55 10 45 10 30V12z' fill='%23142540' stroke='%23e2c170' stroke-width='4'/%3E%3Cpath d='M32 16v30M24 24h16' stroke='%23e2c170' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<style>
+.crumb{font-size:15px;color:var(--muted);padding:12px 0}
+.crumb a{color:var(--muted);text-decoration:none}.crumb a:hover{color:var(--gold2)}
+.crumb span{margin:0 8px;opacity:.6}
+
+/* hero banner */
+.banner{position:relative;overflow:hidden;height:clamp(420px,52vw,560px);border-radius:6px}
+.banner .l,.banner .r{position:absolute;inset:-10px;background-size:cover;filter:blur(2.5px) saturate(1.1)}
+.banner .l{background-image:url(../img/zs/z1.webp);background-position:30% 50%;-webkit-mask:linear-gradient(90deg,#000 30%,transparent 62%);mask:linear-gradient(90deg,#000 30%,transparent 62%)}
+.banner .r{background-image:url(../img/zs/z4.webp);background-position:100% 50%}
+.banner .sh0{position:absolute;inset:0;background:
+ radial-gradient(ellipse at 85% 40%,rgba(154,128,200,.45),transparent 50%),
+ radial-gradient(ellipse at 60% 55%,rgba(255,120,50,.18),transparent 40%),
+ linear-gradient(180deg,rgba(8,16,34,.75),rgba(8,16,34,.15) 45%,rgba(8,16,34,.85))}
+.banner .ttl{position:absolute;top:0;left:0;right:0;z-index:2;text-align:center;padding:30px 16px 0}
+.banner h1{font-size:clamp(40px,8vw,84px);color:var(--gold2);letter-spacing:.06em;text-shadow:0 2px 0 #6b5220,0 0 40px rgba(226,193,112,.35),0 6px 30px rgba(0,0,0,.85)}
+.banner .tag{margin:2px 0 0;font-size:clamp(18px,2.2vw,23px);text-shadow:0 2px 10px #000}
+.banner .orn{margin:8px auto}
+.party{position:absolute;left:0;right:0;bottom:0;height:68%;z-index:1}
+.party img{position:absolute;bottom:-8%;height:100%;width:auto;filter:drop-shadow(0 10px 16px rgba(0,0,0,.75))}
+.banner .cta{position:absolute;right:26px;bottom:26px;z-index:3}
+
+/* sticky tab bar */
+.tabs{position:sticky;top:68px;z-index:20;background:rgba(8,16,34,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);margin-top:-1px}
+.tabs .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.tabs a:first-child{margin-left:auto}.tabs a:last-child{margin-right:auto}
+.tabs .wrap::-webkit-scrollbar{display:none}
+.tabs a{flex:none;padding:14px 18px 12px;color:var(--ink);text-decoration:none;font-size:18px;opacity:.8;border-bottom:2px solid transparent}
+.tabs a:hover,.tabs a.on{opacity:1;color:var(--gold2);border-bottom-color:var(--gold)}
+
+/* overview */
+.feat{display:grid;grid-template-columns:repeat(3,1fr);margin-top:34px}
+.feat>div{display:flex;gap:16px;padding:6px 26px}
+.feat>div+div{border-left:1px solid var(--line)}
+.feat svg{flex:none;width:46px;height:46px;color:var(--gold)}
+.feat h3{color:var(--gold2);font-size:20px;margin-bottom:4px}
+.feat p{margin:0;color:var(--muted);font-size:16px;line-height:1.45}
+
+/* zones strip */
+.strip{display:flex;padding:8px;gap:0;overflow:hidden}
+.zt{position:relative;flex:1;height:200px;border:0;padding:0;margin:0 -14px;cursor:pointer;background:var(--bg) center/cover;
+ clip-path:polygon(28px 0,100% 0,calc(100% - 28px) 100%,0 100%);transition:flex .3s,filter .2s;filter:saturate(.75) brightness(.8);color:var(--ink)}
+.zt:first-child{margin-left:0;clip-path:polygon(0 0,100% 0,calc(100% - 28px) 100%,0 100%)}
+.zt:last-child{margin-right:0;clip-path:polygon(28px 0,100% 0,100% 100%,0 100%)}
+.zt::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(8,16,34,.9))}
+.zt span{position:absolute;left:0;right:0;bottom:12px;z-index:1;font:600 17px var(--head);letter-spacing:.03em;text-shadow:0 2px 6px #000;padding:0 30px}
+.zt:hover,.zt.on{filter:none}.zt.on{flex:1.5}
+.zt.on span{color:var(--gold2)}
+.zt:focus-visible{outline:2px solid var(--gold);outline-offset:-4px}
+.zd{display:grid;grid-template-columns:1.3fr 1fr;margin-top:22px;overflow:hidden}
+.zd img{width:100%;height:100%;object-fit:cover;aspect-ratio:16/9}
+.zd .t{padding:30px 32px;border-left:3px solid var(--c);display:flex;flex-direction:column;justify-content:center}
+.zd .n{font:600 12px var(--head);letter-spacing:.26em;color:var(--c);text-transform:uppercase}
+.zd h3{font-size:clamp(24px,3vw,30px);margin:8px 0 10px}
+.zd p{margin:0;color:#cfc7b4}
+
+/* characters */
+.chars{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.hc{overflow:hidden;display:flex;flex-direction:column}
+.hc .im{position:relative;aspect-ratio:3/4;background:radial-gradient(ellipse at 50% 85%,color-mix(in srgb,var(--c) 45%,transparent),transparent 65%),linear-gradient(180deg,#0b1428,#14244a)}
+.hc .im img{position:absolute;left:50%;bottom:0;height:96%;width:auto;max-width:none;transform:translateX(-50%);filter:drop-shadow(0 8px 12px rgba(0,0,0,.6));transition:transform .3s}
+.hc:hover .im img{transform:translateX(-50%) scale(1.03)}
+.hc .t{padding:14px 16px 18px;text-align:center;border-top:1px solid var(--edge)}
+.hc h3{font-size:22px}
+.hc .ttl{font-style:italic;color:var(--c);font-size:16px}
+.hc p{margin:8px 0 0;font-size:16px;color:var(--muted);line-height:1.45}
+.sub{font:600 15px var(--head);letter-spacing:.2em;text-transform:uppercase;color:var(--gold);text-align:center;margin:46px 0 18px}
+
+/* how to play */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;counter-reset:s}
+.step{padding:28px 22px 22px;position:relative}
+.step::before{counter-increment:s;content:counter(s);position:absolute;top:-16px;left:22px;width:32px;height:32px;border-radius:50%;z-index:4;
+ display:grid;place-items:center;font:700 15px var(--head);color:#1a1305;background:var(--gold)}
+.step h3{color:var(--gold2);margin:4px 0 8px}
+.step p{margin:0;color:var(--muted);font-size:17px}
+.modes{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px;justify-content:center}
+.mode{border:1px solid var(--line);border-radius:999px;padding:8px 18px;font-size:16px;background:var(--bg2)}
+.mode b{font-family:var(--head);font-size:14px;letter-spacing:.06em;color:var(--gold2);margin-right:6px}
+.show{display:grid;grid-template-columns:1.35fr 1fr;gap:40px;align-items:center;margin-top:56px}
+.show .frame{overflow:hidden}
+.show h3{font-size:clamp(26px,3vw,34px);color:var(--gold2)}
+.show ul{list-style:none;padding:0;margin:16px 0 0}
+.show li{padding:10px 0 10px 28px;border-bottom:1px solid var(--line);position:relative;color:#d8d0bd}
+.show li::before{content:"◆";position:absolute;left:4px;top:11px;color:var(--gold);font-size:13px}
+
+/* lore */
+.lore{position:relative;text-align:center;overflow:hidden}
+.lore .bg{position:absolute;inset:0;background:url(../img/map.webp) center/cover;opacity:.1;filter:saturate(.6)}
+.lore .wrap{position:relative}
+.lore blockquote{font-size:clamp(22px,3vw,30px);font-style:italic;max-width:780px;margin:0 auto 24px;line-height:1.45}
+.lore blockquote b{font-style:normal;font-family:var(--head);color:var(--gold2);letter-spacing:.06em}
+.lore p{max-width:700px;margin:0 auto 14px;color:#cfc7b4}
+
+.final{text-align:center;padding-top:30px}
+.final p{color:var(--muted);margin:10px auto 28px}
+
+@media (max-width:960px){
+ .chars,.steps{grid-template-columns:repeat(2,1fr)}
+ .steps{row-gap:34px}
+ .feat{grid-template-columns:1fr;gap:20px}
+ .feat>div+div{border-left:0;border-top:1px solid var(--line);padding-top:20px}
+ .show,.zd{grid-template-columns:1fr}
+ .zd .t{border-left:0;border-top:3px solid var(--c);padding:22px}
+}
+@media (max-width:700px){
+ .strip{flex-wrap:wrap;gap:6px}
+ .zt,.zt:first-child,.zt:last-child{flex:1 1 30%;margin:0;height:110px;clip-path:none;border-radius:3px}
+ .zt.on{flex:1 1 30%}
+ .zt span{font-size:14px;padding:0 8px;bottom:8px}
+ .banner .cta{left:0;right:0;bottom:18px;text-align:center}
+ .party{height:58%}
+}
+@media (max-width:520px){
+ .chars{gap:12px}
+ .hc p{display:none}
+ .hc h3{font-size:18px}.hc .ttl{font-size:14px}
+ .steps{grid-template-columns:1fr}
+ .tabs a{padding:12px 12px 10px;font-size:16px}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<nav class="nav" aria-label="Main"><div class="wrap">
+ <a class="brand" href="../"><svg viewBox="0 0 34 40" aria-hidden="true"><path d="M17 2 31 7v12c0 9-6 15-14 19C9 34 3 28 3 19V7z" fill="#142a52" stroke="#e2c170" stroke-width="2"/><path d="M17 9v22M12 14h10" stroke="#f6e0a0" stroke-width="2.4" stroke-linecap="round"/><path d="M9 19c2 3 5 4 8 4s6-1 8-4" fill="none" stroke="#e2c170" stroke-width="1.6"/></svg>SENTINEL VERSE</a>
+ <button class="burger" aria-label="Menu" aria-expanded="false">☰</button>
+ <div class="links">
+  <a href="../#universe">Universe</a><a href="../#characters">Characters</a><a href="../#lore">Art &amp; Lore</a>
+  <div class="dd on"><button aria-expanded="false" aria-haspopup="true">Games</button>
+   <div class="menu frame"><a href="./"><span>Hollowroot<small>Sword &amp; sorcery extraction</small></span><span aria-hidden="true">›</span></a></div></div>
+ </div>
+</div></nav>
+
+<main id="main">
+<div class="wrap">
+ <div class="crumb"><a href="../" aria-label="Home">⌂ Home</a><span>/</span><a href="../#games">Games</a><span>/</span>Hollowroot</div>
+ <header class="banner frame" id="overview-top">
+  <div class="r"></div><div class="l"></div><div class="sh0"></div>
+  <div class="ttl"><h1>Hollowroot</h1><p class="tag">Lead your company. Close the faults.</p><div class="orn"><i></i></div></div>
+  <div class="party" aria-hidden="true">
+   <img src="../img/ch/druid.webp" alt="" style="left:12%">
+   <img src="../img/ch/knight.webp" alt="" style="left:31%;z-index:1">
+   <img src="../img/ch/paladin.webp" alt="" style="left:50%">
+   <img src="../img/ch/gem.webp" alt="" style="left:67%;z-index:1">
+  </div>
+  <div class="cta"><a class="btn play" href="../play/">▶ Play free</a></div>
+ </header>
+</div>
+
+<nav class="tabs" aria-label="Hollowroot"><div class="wrap" data-spy>
+ <a href="#overview">Overview</a><a href="#characters">Characters</a><a href="#zones">Zones</a><a href="#how">How to Play</a><a href="#lore">Lore</a><a href="#gallery">Gallery</a>
+</div></nav>
+
+<section id="overview" style="padding-top:48px"><div class="wrap">
+ <div class="lined">A sword-and-sorcery extraction game across five zones.</div>
+ <div class="feat">
+  <div><svg viewBox="0 0 48 48" fill="currentColor" aria-hidden="true"><circle cx="24" cy="13" r="7"/><circle cx="10" cy="17" r="5"/><circle cx="38" cy="17" r="5"/><path d="M12 42c0-8 5-14 12-14s12 6 12 14zM1 40c0-6 4-11 9-11 2 0 3 .4 4 1-2 3-3 6-3 10zM47 40c0-6-4-11-9-11-2 0-3 .4-4 1 2 3 3 6 3 10z"/></svg>
+   <div><h3>Lead your squad</h3><p>Pick a champion, recruit a squad that fights beside you, and rank them up across expeditions.</p></div></div>
+  <div><svg viewBox="0 0 48 48" fill="currentColor" aria-hidden="true"><path d="M6 44V18h6v5h5v-9h-3V8h4v3h4V8h4v3h4V8h4v6h-3v9h5v-5h6v26H28v-9a4 4 0 0 0-8 0v9z"/></svg>
+   <div><h3>Build Sentinel Rise</h3><p>Spend what you bring home on a Smithy, Barracks, Siege Workshop, Arcanum and the Shard Forge.</p></div></div>
+  <div><svg viewBox="0 0 48 48" fill="currentColor" aria-hidden="true"><path d="M24 2l4 16 16 6-16 6-4 16-4-16-16-6 16-6z"/><circle cx="24" cy="24" r="4" fill="#081022"/></svg>
+   <div><h3>Extract with the loot</h3><p>Clear delves and camps, fill your pack, then reach a Recall Anchor before the zone overwhelms you.</p></div></div>
+ </div>
+</div></section>
+
+<section id="characters" style="padding-top:20px"><div class="wrap">
+ <div class="sh"><div class="ey">Characters</div><h2>Choose who leads the march</h2><div class="orn"><i></i></div>
+  <p>Each champion has a signature weapon, an ability and a talent path that grows with every expedition they lead.</p></div>
+ <div class="chars">
+  <article class="hc frame" style="--c:#7fa6ff"><div class="im"><img src="../img/ch/knight.webp" loading="lazy" alt="Aldric, full figure"></div><div class="t"><h3>Aldric</h3><div class="ttl">Bastion Knight</div><p>A tower-and-wings crusader. Sweeps foes aside with his blade.</p></div></article>
+  <article class="hc frame" style="--c:#9be07a"><div class="im"><img src="../img/ch/druid.webp" loading="lazy" alt="Sylra, full figure"></div><div class="t"><h3>Sylra</h3><div class="ttl">Thornwarden</div><p>A moonlit druid. Her thorns seek out the living.</p></div></article>
+  <article class="hc frame" style="--c:#ffd878"><div class="im"><img src="../img/ch/paladin.webp" loading="lazy" alt="Solenne, full figure"></div><div class="t"><h3>Solenne</h3><div class="ttl">Sunblade</div><p>A sun-sworn elf whose blade casts crescents of light.</p></div></article>
+  <article class="hc frame" style="--c:#69c4ff"><div class="im"><img src="../img/ch/gem.webp" loading="lazy" alt="Corvin, full figure"></div><div class="t"><h3>Corvin</h3><div class="ttl">Gemguard Battlemage</div><p>An armored arcanist drawing power from the crystal on his chest.</p></div></article>
+ </div>
+ <div class="sub">Thirteen more to recruit</div>
+ <div class="roster" data-roster="recruit" style="--cols:7"></div>
+</div></section>
+
+<section id="zones" style="padding-top:20px"><div class="wrap">
+ <div class="sh"><div class="ey">Zones</div><h2>Five zones to the Last Gate</h2><div class="orn"><i></i></div>
+  <p>Each zone has its own foes, camps, delves, bosses and music. The closer you get to the Concord, the older and stronger the Hollow become.</p></div>
+ <div class="strip frame" role="tablist" aria-label="Zones">
+  <button class="zt on" role="tab" aria-selected="true" data-z="0" style="background-image:url(../img/zs/z0.webp);background-position:92% 50%"><span>Beaconward Fields</span></button>
+  <button class="zt" role="tab" aria-selected="false" data-z="1" style="background-image:url(../img/zs/z1.webp);background-position:60% 50%"><span>Veilfen Mire</span></button>
+  <button class="zt" role="tab" aria-selected="false" data-z="2" style="background-image:url(../img/zs/z2.webp);background-position:4% 50%"><span>Hollowroot Wilds</span></button>
+  <button class="zt" role="tab" aria-selected="false" data-z="3" style="background-image:url(../img/zs/z3.webp);background-position:96% 50%"><span>Cinderforge Approach</span></button>
+  <button class="zt" role="tab" aria-selected="false" data-z="4" style="background-image:url(../img/zs/z4.webp);background-position:94% 50%"><span>Shattered Concord</span></button>
+ </div>
+ <article class="zd frame" id="zd" role="tabpanel" style="--c:#9ab860">
+  <img src="../img/z0.webp" width="1280" height="720" loading="lazy" alt="Gameplay in Beaconward Fields">
+  <div class="t"><div class="n">Zone I</div><h3>Beaconward Fields</h3><p></p></div>
+ </article>
+</div></section>
+
+<section id="how" style="padding-top:20px"><div class="wrap">
+ <div class="sh"><div class="ey">How to Play</div><h2>Go in. Get loot. Get out.</h2><div class="orn"><i></i></div>
+  <p>Every expedition is a gamble against the clock. Push deeper for better spoils, or head for the Recall Anchor while you still can.</p></div>
+ <div class="steps">
+  <div class="step frame"><h3>Enter the Hollow</h3><p>Pick a champion, a squad and a destination, then march out from Sentinel Rise.</p></div>
+  <div class="step frame"><h3>Fight and grow</h3><p>Your weapons fire on their own. You move, dodge and pick a new ability or upgrade every level.</p></div>
+  <div class="step frame"><h3>Extract</h3><p>Clear delves and camps, fill your backpack, and reach a Recall Anchor before the zone overwhelms you.</p></div>
+  <div class="step frame"><h3>Build the Rise</h3><p>Spend what you bring home on buildings, research, recruits and the Shard Forge.</p></div>
+ </div>
+ <div class="modes">
+  <span class="mode"><b>Expedition</b>explore, delve, extract</span>
+  <span class="mode"><b>Horde</b>hold through 8 waves</span>
+  <span class="mode"><b>Search &amp; Destroy</b>hunt the warlords</span>
+  <span class="mode"><b>Tower Defense</b>protect the Beacon</span>
+ </div>
+ <div class="show">
+  <div class="frame"><img src="../img/hub.webp" width="1280" height="720" loading="lazy" alt="The Sentinel Rise hub: choosing a champion before an expedition"></div>
+  <div>
+   <h3>Between runs: Sentinel Rise</h3>
+   <ul>
+    <li>Raise a Smithy, Barracks, Siege Workshop and Arcanum</li>
+    <li>Recruit and rank up a squad that fights beside you</li>
+    <li>Fuse memory-glass shards into 63 new abilities at the Shard Forge</li>
+    <li>Take command mid-run: order troops and raise towers like an RTS</li>
+    <li>Unlock the Library: lore and field notes on every foe you face</li>
+   </ul>
+  </div>
+ </div>
+</div></section>
+
+<section class="lore" id="lore"><div class="bg"></div><div class="wrap">
+ <div class="sh"><div class="ey">Lore</div><h2>The age before the Sundering</h2><div class="orn"><i></i></div></div>
+ <blockquote>“Stand firm. Bring them home.”<br><b>We stand. Others may live.</b></blockquote>
+ <p>The Beacon fires still burn on the hilltops, and the Sentinels still march on foot and horseback. The temporal faults are new, and no one yet knows what they will become.</p>
+ <p>Every Hollow was once one of them, given back wrong by the faults. Every Beacon they relight buys the world a little more time.</p>
+</div></section>
+
+<section id="gallery" style="padding-top:20px"><div class="wrap">
+ <div class="sh"><div class="ey">Gallery</div><h2>From the field and the Library</h2><div class="orn"><i></i></div></div>
+ <div class="gal">
+  <figure class="gi frame"><div class="im cover"><img src="../img/map.webp" width="1280" height="797" loading="lazy" alt="The campaign map"></div><figcaption>The campaign map<small>Five zones, region by region</small></figcaption></figure>
+  <figure class="gi frame"><div class="im cover"><img src="../img/hero.webp" width="1280" height="720" loading="lazy" alt="Aldric on the beacon road"></div><figcaption>The beacon road<small>Beaconward Fields, in game</small></figcaption></figure>
+  <figure class="gi frame"><div class="im cover"><img src="../img/z4.webp" width="1280" height="720" loading="lazy" alt="Violet rifts in the Shattered Concord"></div><figcaption>Where the faults converge<small>Shattered Concord, in game</small></figcaption></figure>
+  <figure class="gi frame"><div class="im"><img src="../img/gal/tusk.webp" width="420" height="364" loading="lazy" alt="Old Tusk of Barrow Hill"></div><figcaption>Old Tusk of Barrow Hill<small>Boss · Beaconward Fields</small></figcaption></figure>
+  <figure class="gi frame"><div class="im"><img src="../img/gal/mother.webp" width="420" height="251" loading="lazy" alt="Mother of the Mire"></div><figcaption>Mother of the Mire<small>Boss · Veilfen Mire</small></figcaption></figure>
+  <figure class="gi frame"><div class="im"><img src="../img/gal/mag.webp" width="373" height="346" loading="lazy" alt="The Unfinished Magistrate"></div><figcaption>The Unfinished Magistrate<small>Boss · Cinderforge Approach</small></figcaption></figure>
+ </div>
+</div></section>
+
+<section class="final"><div class="wrap">
+ <h2 style="font-size:clamp(28px,4vw,40px);color:var(--gold2)">The Beacon still burns</h2>
+ <p>Free to play, right now, in your browser. No download, no account.</p>
+ <a class="btn play" href="../play/">▶ Enter the Hollow</a>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+ <div class="lined">Hollowroot · Free in your browser</div>
+ <p>Runs on desktop and phone · Best with sound on · Progress saves in this browser</p>
+</div></footer>
+
+<script src="../site.js"></script>
+<script>
+const Z=[
+ ['#9ab860','Beaconward Fields','Sunlit farmland around the old beacon road. The first temporal faults have opened here, and the Hollow raid the hamlets.'],
+ ['#4e8a86','Veilfen Mire','Drowned watchtowers and lantern-lit boardwalks. Something breathes under the water.'],
+ ['#4f8a5a','Hollowroot Wilds','An ancient wood where the roots move. Elven waystations stand abandoned among the giants.'],
+ ['#c07a42','Cinderforge Approach','Basalt slopes and slag-fields below the great crucible. The forge-clans have turned on the realm.'],
+ ['#9a80c8','Shattered Concord','The broken seat of the old Concord, where the temporal faults converge in violet rifts. The Last Gate is the end of the march.'],
+];
+const zd=document.getElementById('zd'),zts=[...document.querySelectorAll('.zt')];
+function pick(i){
+ const [c,n,p]=Z[i];zd.style.setProperty('--c',c);
+ zd.querySelector('img').src=`../img/z${i}.webp`;zd.querySelector('img').alt='Gameplay in '+n;
+ zd.querySelector('.n').textContent='Zone '+['I','II','III','IV','V'][i];zd.querySelector('h3').textContent=n;zd.querySelector('p').textContent=p;
+ zts.forEach((b,k)=>{b.classList.toggle('on',k===i);b.setAttribute('aria-selected',k===i);});
+}
+zts.forEach((b,i)=>b.onclick=()=>pick(i));pick(0);
+</script>
+</body>
+</html>
