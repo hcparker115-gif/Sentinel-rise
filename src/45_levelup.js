@@ -45,7 +45,7 @@ function showLevelUp(){
 }
 function chooseOption(i){
  if(G&&G.state==='levelup'&&G.pendOpts){Gear.pickPendant(i);return;}
- if(!G||G.state!=='levelup'||!G.opts[i])return;
+ if(!G||G.state!=='levelup'||G.luWait||!G.opts[i])return;
  const o=G.opts[i];
  if(o.type==='wup'){const w=G.weapons.find(w=>w.id===o.id);if(w){if(o.up)applyUp(w,o.up);w.lvl++;}}
  else if(o.type==='wnew')G.weapons.push({id:o.id,lvl:1,t:.2,a:0});
@@ -54,6 +54,7 @@ function chooseOption(i){
  else G.gold+=Math.round(30*(1+G.t/120));
  refreshStats();
  G.state='play';$('#levelup').classList.remove('show');
+ if(Party.xpShared&&Party.xpShared()){Party.afterPick();return;}
  if(G.xp>=G.xpNeed){G.xp-=G.xpNeed;G.level++;G.xpNeed=xpNeed(G.level);showLevelUp();}
 }
 $('#lvcards').addEventListener('click',e=>{const c=e.target.closest('.card');if(c)chooseOption(+c.dataset.i);});

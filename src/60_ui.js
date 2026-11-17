@@ -47,7 +47,7 @@ function frame(ts){
  requestAnimationFrame(frame);
  const dt=Math.min(.05,(ts-last)/1000||0);last=ts;
  if(G&&window.__mpbot&&G.state!=='ended')botDecide({god:window.__mpgod,extract:false,dungeon:window.__mpdg!=null?+window.__mpdg:undefined},0);
- if(G){if(G.state==='play'||(Party.active()&&(G.state==='levelup'||G.state==='paused')))update(dt);render();}
+ if(G){if(Party.lvPause&&Party.lvPause())Party.tick(dt);else if(G.state==='play'||(Party.active()&&(G.state==='levelup'||G.state==='paused')))update(dt);render();}
 }
 requestAnimationFrame(frame);
 renderHub();

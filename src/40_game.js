@@ -1,8 +1,10 @@
 /* ============================ render setup ============================ */
 const cv=$('#c'),ctx=cv.getContext('2d');
 let W=innerWidth,H=innerHeight,DPR=1,Z=1,vig=null,lightC=null,lightX=null;
+/* Low-spec graphics (Settings): enemies drawn as still images, fewer particles and glows, standard resolution */
+const LowFx={on:()=>!!(typeof save!=='undefined'&&save&&save.lowfx)};
 function resize(){
- W=innerWidth;H=innerHeight;DPR=Math.min(2,window.devicePixelRatio||1);
+ W=innerWidth;H=innerHeight;DPR=LowFx.on()?1:Math.min(2,window.devicePixelRatio||1);
  cv.width=Math.floor(W*DPR);cv.height=Math.floor(H*DPR);
  Z=clamp(Math.min(W,H)/700,.72,1.3);
  vig=document.createElement('canvas');vig.width=W;vig.height=H;
@@ -74,7 +76,7 @@ const effT=()=>G.t+(G.zone==='dg'?G.dg.tier:0)+((G.pm&&G.pm.tAdd)||0);
 function nearest(x,y,maxD,excl){let b=null,bd=maxD*maxD;const dgz=G.zone==='dg';for(const e of G.enemies){if(e.dead||(excl&&excl.has(e)))continue;if(dgz&&e.room!==undefined&&e.room!==G.curRoom)continue;const d=(e.x-x)**2+(e.y-y)**2;if(d<bd){bd=d;b=e;}}return b;}
 function wcap(w){return 6;}
 function wstat(w){const def=WEAPONS[w.id],S=G.S,rg=G.buf&&G.buf.rage>G.clk,L=Math.min(w.lvl,wcap(w)),U=w.up||WUP0;return {dmg:def.dmg*(1+.2*(L-1))*U.dm*S.dmg*(MAGIC_W.has(w.id)?(1+.06*fr('intel'))*(S.magM||1):(S.physM||1))*(rg?1.3:1),cd:def.cd*Math.pow(.92,L-1)*Math.max(.4,U.cd)/S.haste/(rg?1.2:1),lvl:L,rl:w.lvl,ec:U.ec};}
-function spark(x,y,col,n,sp){if(G.fx.length>220)n=Math.ceil(n/3);for(let i=0;i<n;i++){if(G.fx.length>360)break;const a=Math.random()*TAU,s=rand(.3,1)*(sp||120);G.fx.push({k:'p',x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,t:rand(.25,.5),max:.5,col,r:rand(1.5,3)});}}
+function spark(x,y,col,n,sp){if(G.fx.length>220)n=Math.ceil(n/3);if(LowFx.on())n=Math.ceil(n*.3);for(let i=0;i<n;i++){if(G.fx.length>360)break;const a=Math.random()*TAU,s=rand(.3,1)*(sp||120);G.fx.push({k:'p',x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,t:rand(.25,.5),max:.5,col,r:rand(1.5,3)});}}
 function text(x,y,txt,col,big,src){
  if(src&&typeof txt==='number'){const o=src._tx;if(o&&o.t>.35&&o.col===(col||'#fff')&&G.texts.includes(o)){o.v+=txt;o.txt=Math.round(o.v);o.t=Math.max(o.t,.6);o.big=o.big||big;return;}}
  if(G.texts.length>(G.lod?36:60)){if(!big&&G.lod)return;G.texts.shift();}
@@ -83,7 +85,7 @@ function wakeGroup(e){e.dormant=false;if(e.camp){for(const o of G.enemies)if(o.c
 /* gear effects: roll what a hit does. Statuses are plain [kind,value] pairs so they can travel to the simulation host. */
 function rollHitFx(e,d){
  const X=G.S.efx;if(!X||!Object.keys(X).length)return null;
- if(X.vamp&&!G.p.down){G.p.hp=Math.min(G.S.maxhp,G.p.hp+Math.min(d*.03*X.vamp,G.S.maxhp*.02));}
+ if(X.vamp&&!G.p.down){const vm=G._melHit?2:1;G.p.hp=Math.min(G.S.maxhp,G.p.hp+Math.min(d*.03*X.vamp*vm,G.S.maxhp*.02*vm));} // melee champions: twice as much on close hits (48b_melee.js)
  const st=[];
  if(X.steam&&Math.random()<Math.min(.5,.15*X.steam)&&!G.steamD){G.steamD=1;spark(e.x,e.y-12,'#e8f2f8',10,150);for(const o of G.enemies){if(o.dead||o.dormant||o===e)continue;if(Math.hypot(o.x-e.x,(o.y-e.y)*1.3)<80)hitEnemy(o,d*.5,(o.x-e.x)*1.5,(o.y-e.y)*1.5,true,true);}G.steamD=0;}
  if(X.burn&&Math.random()<Math.min(.9,.3+.15*X.burn))st.push(['b',Math.round(d*(window.__old?.45:.3)*X.burn*Research.m('fire',.12))]);
@@ -149,7 +151,7 @@ function rewardKill(k){
  const def=ENEMIES[k.id],dg=!!k.dg;
  blastAt(k.x,k.y,k.mh);
  spark(k.x,k.y-k.h*.4,def.col,def.boss?30:8,def.boss?260:130);
- G.orbs.push({x:k.x,y:k.y,v:def.xp*k.xpM*(dg?1.5:1)*((G.pm&&G.pm.xp)||1),t:0,col:def.elite||def.boss?'#7fe8ff':'#4aa3ff'});
+ G.orbs.push({x:k.x,y:k.y,v:def.xp*k.xpM*(dg?1.5:1)*((G.pm&&G.pm.xp)||1),t:0,col:def.elite||def.boss?'#7fe8ff':'#4aa3ff',kn:k.nid==null?null:k.nid&4095,zk:Party.zoneKey()});
  const gc=def.gold*k.goldM*(1+G.S.luck*.4)*(dg?1.8:1);
  if(Math.random()<Math.min(.95,gc)||def.gold>=1){const v=Math.max(1,Math.round((def.gold>=1?def.gold:1)*k.goldM*rand(.8,1.5)*G.S.gold*(1+effT()/300)*(dg?1.6:1)));G.coins.push({x:k.x+rand(-10,10),y:k.y+rand(-10,10),v,t:0});}
  if(k.db&&!def.boss)onDgBossDown({x:k.x,y:k.y,def});
@@ -215,7 +217,7 @@ function aimAt(t,ox,oy){return Math.atan2(t.y-t.h*.4-oy,t.x-ox);}
 const FIRE={
  blade(w){
   const s=wstat(w),p=G.p,t=nearest(p.x,p.y-12,300),a=t?Math.atan2(t.y-(p.y-12),t.x-p.x):(p.face>0?0:Math.PI);
-  const rad=(86+8*s.lvl)*AREA(),arc=(2.2+(s.lvl>=5?.5:0));
+  const rad=(104+10*s.lvl)*AREA(),arc=(2.6+(s.lvl>=5?.5:0)); // melee rework: about 20% longer and wider than before
   if(t)p.face=Math.cos(a)>=0?1:-1;
   slash(w,a,rad,arc,s.dmg,0);
   if(s.lvl>=3)slash(w,a+Math.PI,rad*.9,s.lvl>=6?TAU:arc,s.dmg*.8,.18);
@@ -269,7 +271,7 @@ const FIRE={
   return any;
  },
  slam(w){
-  const s=wstat(w),p=G.p,rad=(92+9*s.lvl)*(s.lvl>=6?1.35:s.lvl>=3?1.15:1)*AREA();
+  const s=wstat(w),p=G.p,rad=(108+11*s.lvl)*(s.lvl>=6?1.35:s.lvl>=3?1.15:1)*AREA(); // melee rework: +18%
   if(!nearest(p.x,p.y-12,rad+80))return false;
   const px=p.x,py=p.y;
   const hit=(rr,dm)=>{G.fx.push({k:'slam',x:px,y:py-4,r:rr,t:.38,max:.38});G.shake=Math.max(G.shake,.16);
@@ -279,7 +281,7 @@ const FIRE={
  },
  lance(w){
   const s=wstat(w),p=G.p,t=nearest(p.x,p.y-17,360);if(!t)return false;
-  const a=aimAt(t,p.x,p.y-12),len=(150+12*s.lvl+(s.lvl>=5?40:0))*AREA(),wd=(32+(s.lvl>=5?16:0))*AREA();
+  const a=aimAt(t,p.x,p.y-12),len=(176+14*s.lvl+(s.lvl>=5?40:0))*AREA(),wd=(40+(s.lvl>=5?16:0))*AREA(); // melee rework: longer and wider thrust
   p.face=Math.cos(a)>=0?1:-1;
   const thrust=aa=>{const ox=p.x,oy=p.y-12;G.fx.push({k:'lance',x:ox,y:oy,a:aa,len,wd,t:.24,max:.24});const c=Math.cos(aa),sn=Math.sin(aa);
    for(const e of G.enemies){if(e.dead)continue;const dx=e.x-ox,dy=e.y-e.h*.4-oy,al=dx*c+dy*sn,pp=-dx*sn+dy*c;if(al>-14&&al<len+e.r&&Math.abs(pp)<wd/2+e.r*.8)hitEnemy(e,s.dmg,c*180,sn*180);}};
@@ -497,7 +499,7 @@ function updatePickups(dt){
  for(const o of G.orbs){
   const d=Math.hypot(p.x-o.x,py-o.y);
   if(d<mr||o.mag){o.mag=true;const sp=260+o.t*400;o.t+=dt;o.x+=(p.x-o.x)/d*sp*dt;o.y+=(py-o.y)/d*sp*dt;}
-  if(d<16){o.dead=true;addXp(o.v*S.xp);}
+  if(d<16&&!o.dead){o.dead=true;Party.orbTaken(o);addXp(o.v*S.xp);}
  }
  G.orbs=G.orbs.filter(o=>!o.dead);
  if(G.orbs.length>320){const rest=G.orbs.splice(0,G.orbs.length-260);const v=rest.reduce((a,b)=>a+b.v,0);G.orbs.push({x:p.x+rand(-200,200),y:p.y+rand(-200,200),v,t:0,col:'#9ad8ff',big:true});}
@@ -515,6 +517,7 @@ function updatePickups(dt){
  G.chests=G.chests.filter(c=>!c.open||(c.t-=dt)>0);
 }
 function addXp(v){if(Admin.on('xp'))v*=3;
+ if(Party.xpShared&&Party.xpShared()){Party.addXp(v);return;}
  G.xp+=v;
  if(G.xp>=G.xpNeed&&G.state==='play'){G.xp-=G.xpNeed;G.level++;G.xpNeed=xpNeed(G.level);showLevelUp();}
 }
@@ -655,7 +658,7 @@ function update(dt){
  const tx=(G.cmd?G.ccx:p.x)-W/2/Z,ty=(G.cmd?G.ccy:p.y-22)-H/2/Z;G.cam.x+=(tx-G.cam.x)*Math.min(1,dt*8);G.cam.y+=(ty-G.cam.y)*Math.min(1,dt*8);
  updateAmbient(dt);Tut.update();
 }
-function updateAmbient(dt){
+function updateAmbient(dt){if(LowFx.on()){if(G.amb)G.amb.length=0;return;}
  const a=G.amb,vw=W/Z,vh=H/Z;
  const bi=G.zone==='dg'?-1:biomeAt(G.p.x,G.p.y);
  const want=G.zone==='dg'?26:bi===1?34:bi===2?38:bi===0?22:20;

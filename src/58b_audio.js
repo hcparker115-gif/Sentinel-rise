@@ -52,3 +52,13 @@ if(!new URLSearchParams(location.search).get('sim'))Music.init();
 /* in a run: N skips to the next track; the pause screen has a button too */
 addEventListener('keydown',e=>{if(typeof G==='undefined'||!G||(G.state!=='play'&&G.state!=='paused'))return;if(/INPUT|TEXTAREA|SELECT/.test((document.activeElement||{}).tagName||''))return;if(e.key.toLowerCase()==='n'&&!e.repeat)Music.skip();});
 {const r=document.getElementById('resume');if(r&&!document.getElementById('musSkipP')){const b=document.createElement('button');b.className='sm';b.id='musSkipP';b.textContent='Skip track ⏭';b.onclick=()=>Music.skip();r.parentNode.appendChild(b);}}
+/* Pause menu (in a run): the same Music volume, so it can be changed without leaving the run */
+{const box=document.querySelector('#pause .box');if(box&&!document.getElementById('pMusicVol')){const row=document.createElement('div');
+  row.style.cssText='margin:4px 0 16px;text-align:left';
+  row.innerHTML='<div style="display:flex;align-items:center;gap:10px"><b style="flex:1">Music volume</b><span id="pMusicVolV" style="color:#ffd98a;min-width:42px;text-align:right"></span></div><input type="range" id="pMusicVol" min="0" max="100" step="1" aria-label="Music volume" style="width:100%;margin-top:6px;accent-color:#d9b46a">';
+  box.insertBefore(row,box.querySelector('div'));
+  const s=document.getElementById('pMusicVol'),v=document.getElementById('pMusicVolV');
+  const show=()=>{const p=Math.round(Music.vol()*100);s.value=p;v.textContent=p+'%';const h=document.getElementById('musicVol'),hv=document.getElementById('musicVolV');if(h){h.value=p;}if(hv)hv.textContent=p+'%';};show();
+  s.oninput=()=>{save.musicVol=s.value/100;Music.cur=Math.min(Music.cur,save.musicVol);Music.tick();show();};s.onchange=()=>writeSave();
+  s.addEventListener('keydown',e=>{if(e.key!=='Escape')e.stopPropagation();}); // arrow keys adjust the slider instead of moving the hero
+  new MutationObserver(()=>{if($('#pause').classList.contains('show'))show();}).observe($('#pause'),{attributes:true,attributeFilter:['class']});}}

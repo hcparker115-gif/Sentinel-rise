@@ -176,7 +176,7 @@ Object.assign(Party,{
   // re-evaluate who owns this zone
   this.syncRole();
   const o={st:1,x:Math.round(p.x),y:Math.round(p.y),z:zk,ze:this.ze,f:p.face,d:p.dir,hp:Math.round(p.hp),mh:Math.round(G.S.maxhp),lv:G.level,dn:p.down?1:0,rv:Math.round((p.rvp||0)*100),fr:this.fire,n:this.name(),hr:G.hero.id,gs:gearScore(),t:Math.round(G.t*10)/10};
-  const cl=this.myCleared();o.cl=cl.length?cl:null;o.rl=G.role==='strat'?'st':null;o.bq=this.bq||null;o.dep=Party.dep||null;o.ea=this.ea||null;
+  const cl=this.myCleared();o.cl=cl.length?cl:null;o.rl=G.role==='strat'?'st':null;o.bq=this.bq||null;o.dep=Party.dep||null;o.ea=this.ea||null;if(this.xpPres)this.xpPres(o);if(this.telPres)this.telPres(o);
   if(!G.fol&&G.zone==='world'){o.sq=this.encSquad();o.tw=this.encStructs();o.ms=this.encMission();}else{o.sq=o.tw=o.ms=null;}
   const now=performance.now();
   // follower: hits

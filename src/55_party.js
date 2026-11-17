@@ -83,7 +83,9 @@ function partyScale(){
  const others=Party.live(),n=1+others.length;
  let gs=gearScore(),cnt=1;for(const m of others){gs+=m.pr.gs||0;cnt++;}
  const gf=clamp((gs/cnt)/40,0,1.5);
- return {n,gf,hp:(1+.6*(n-1))*(1+.3*gf),dmg:(1+.12*(n-1))*(1+.1*gf),spawn:1+.5*(n-1),xp:1+.12*(n-1),boost:.05*(n-1)+.07*gf,tAdd:40*(n-1)};
+ // party size ramps up to the full bonus at 4 players: foes +20% health, +10% damage, spawns +30%, XP +30%
+ const f=clamp((n-1)/3,0,1);
+ return {n,gf,f,hp:(1+.2*f)*(1+.3*gf),dmg:(1+.1*f)*(1+.1*gf),spawn:1+.3*f,xp:1+.3*f,boost:.05*(n-1)+.07*gf,tAdd:0};
 }
 /* downed / revive */
 function partyDown(){
@@ -120,6 +122,6 @@ function drawPartyHUD(c){
   const f=pr.mh?clamp((pr.hp||0)/pr.mh,0,1):0;c.fillStyle='#000c';c.fillRect(x+10,y+17,150,6);c.fillStyle=pr.dn?'#777':'#5ad06a';c.fillRect(x+10,y+17,150*f,6);
   y+=34;});
  for(const g of Party.ghosts.values()){if(g.pr&&g.pr.st&&!g.pr.ex&&g.pr.z===Party.zoneKey())edgeArrow(c,g.x,g.y,g.col,g.pr.n||'Ally');}
- const pm=G.pm;if(pm&&pm.n>1){c.fillStyle='#e2b857';c.font='bold 11px Georgia,serif';c.textAlign='left';c.fillText(`Party of ${pm.n} · foes ×${pm.hp.toFixed(1)} HP, loot +${Math.round(pm.boost*100)}%`,14,H-8);}
+ const pm=G.pm;if(pm&&pm.n>1){c.fillStyle='#e2b857';c.font='bold 11px Georgia,serif';c.textAlign='left';c.fillText(`Party of ${pm.n} · foes +${Math.round(pm.f*20)}% HP, +${Math.round(pm.f*10)}% dmg, +${Math.round(pm.f*30)}% spawns · XP +${Math.round(pm.f*30)}% · loot +${Math.round(pm.boost*100)}%`,14,H-8);}
  if(G.p.down){c.fillStyle='rgba(120,0,0,.28)';c.fillRect(0,0,W,H);c.fillStyle='#ffd0c0';c.font='bold 22px Georgia,serif';c.textAlign='center';c.fillText('You are down',W/2,H*.3);c.font='14px Georgia,serif';c.fillText('Stay put — a teammate can revive you ('+Math.round((G.p.rvp||0)*100)+'%)',W/2,H*.3+26);}
 }

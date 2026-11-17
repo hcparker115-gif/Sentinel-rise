@@ -70,6 +70,7 @@ const Bulwark={
   if(b.t-(A.wind)<.02)G.shake=Math.max(G.shake||0,b.s==='mace'?.18:.1);},
  /* ---------- art ---------- */
  frame(e){const b=this.st(e),F=EFRAMES.h_bulwark,mv=Math.hypot(e.vx||0,e.vy||0)>6;
+  if(LowFx.on())return 8; // low-spec: one still image
   if(b.s==='stag')return 20;
   if(b.s==='bash'){const A=BW.A.bash,t=b.t;return t<.35?12:t<A.wind?13:t<A.wind+A.act+.3?14:15;}
   if(b.s==='mace'){const A=BW.A.mace,t=b.t;return t<.3?16:t<A.wind?17:t<A.wind+A.act+.4?18:t<A.wind+A.act+.9?19:16;}

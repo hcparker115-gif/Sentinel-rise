@@ -463,13 +463,14 @@ $('#hubBody').addEventListener('click',e=>{
 });
 /* settings */
 function applyCalm(){document.body.classList.toggle('calm',!!save.calm);}
-$('#cfg').onclick=()=>{$('#calm').checked=!!save.calm;$('#resetRow').innerHTML='<button class="sm" id="reset1">Reset all progress…</button>';$('#settings').classList.add('show');};
+$('#cfg').onclick=()=>{$('#calm').checked=!!save.calm;$('#lowfx').checked=!!save.lowfx;$('#resetRow').innerHTML='<button class="sm" id="reset1">Reset all progress…</button>';$('#settings').classList.add('show');};
 $('#cfgClose').onclick=()=>$('#settings').classList.remove('show');
 $('#gdBtn').onclick=()=>$('#guide').classList.add('show');$('#guideClose').onclick=()=>$('#guide').classList.remove('show');$('#pGuide').onclick=()=>$('#guide').classList.add('show');
 $('#guide').addEventListener('click',e=>{if(e.target.id==='guide')$('#guide').classList.remove('show');});
 forgeMigrate();{const g=Gear.migrate();if(g){save.gearMigNote='Your old gear was melted down for '+g+' gold — gear is now forged in the field during each run.';writeSave();setTimeout(()=>toast('Old gear converted to '+g+' gold'),800);}}
 if(!save.tourDone){setTimeout(()=>{const q=new URLSearchParams(location.search);if(!$('#hub').classList.contains('show')||q.get('sim')||q.get('noguide'))return;if(!save.introDone&&!(save.tutDone&&save.tutDone.first))Tut.intro();else Tour.start();},700);}
 $('#calm').onchange=e=>{save.calm=e.target.checked;writeSave();applyCalm();};
+$('#lowfx').onchange=e=>{save.lowfx=e.target.checked;writeSave();resize();};
 $('#settings').addEventListener('click',e=>{
  if(e.target.id==='settings')$('#settings').classList.remove('show');
  if(e.target.id==='reset1')$('#resetRow').innerHTML='<span style="font-size:14px">Really erase everything?</span> <button class="sm" id="reset2" style="border-color:#c0584a">Yes, erase</button> <button class="sm" id="reset0">Cancel</button>';

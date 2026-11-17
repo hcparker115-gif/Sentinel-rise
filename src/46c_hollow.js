@@ -82,6 +82,7 @@ const Hollow={
   const a=Math.atan2(b.aim.y-sy,b.aim.x-sx);G.eshots.push({x:sx,y:sy,vx:Math.cos(a)*S.speed,vy:Math.sin(a)*S.speed,r:4,dmg:e.dmg,life:Math.min(S.life,S.range/S.speed),pj:'arrow',cls:eCls(e.def),sw:1,src:e});},
  /* ---------- art ---------- */
  frame(e){const F=EFRAMES[e.def.efr],b=this.st(e),mv=Math.hypot(e.vx||0,e.vy||0)>6,wk=()=>{const up=Math.sin(b.fa)<-.55,down=Math.sin(b.fa)>.55,W=(up&&F.walk.b)||(down&&F.walk.f)||F.walk.s;return W[Math.floor(G.clk*5+(e.ph||0)*3)%W.length];};
+  if(LowFx.on())return F.idle; // low-spec: one still image
   if(b.s==='stag'){const H=HOLLOW[e.id],u=b.t/H.stagger;return F.stag[Math.min(3,1+Math.floor(u*3))];}
   if(e.id==='h_drifter'){const A=HOLLOW.h_drifter.atk;if(b.s==='atk'){const t=b.t;return F.atk[t<.25?0:t<A.wind?1:t<A.wind+A.act+.25?2:3];}return mv?wk():F.idle;}
   const S=HOLLOW.h_thornbow.shot;
@@ -95,7 +96,7 @@ const Hollow={
   if(typeof R3D==='undefined'||R3D.pass!=='sprite')this.tele(c,e,eh/dscale(e.y));
   c.save();c.translate(e.x,e.y+1);if(face<0)c.scale(-1,1);drawFB(c,F.img[i],im,-m[2]*S,-m[1]*S,m[0]*S,m[1]*S,{f:e.flash>0});c.restore();
   // the Drifter's chest core pulses as the sweep begins
-  if(e.id==='h_drifter'&&b.s==='atk'&&b.t<.3){const k=1-b.t/.3;c.save();c.globalCompositeOperation='lighter';const g=c.createRadialGradient(e.x,e.y-eh*.62,0,e.x,e.y-eh*.62,eh*.22);g.addColorStop(0,`rgba(200,140,255,${.85*k})`);g.addColorStop(1,'rgba(140,80,220,0)');c.fillStyle=g;c.beginPath();c.arc(e.x,e.y-eh*.62,eh*.22,0,TAU);c.fill();c.restore();}
+  if(e.id==='h_drifter'&&b.s==='atk'&&b.t<.3&&!LowFx.on()){const k=1-b.t/.3;c.save();c.globalCompositeOperation='lighter';const g=c.createRadialGradient(e.x,e.y-eh*.62,0,e.x,e.y-eh*.62,eh*.22);g.addColorStop(0,`rgba(200,140,255,${.85*k})`);g.addColorStop(1,'rgba(140,80,220,0)');c.fillStyle=g;c.beginPath();c.arc(e.x,e.y-eh*.62,eh*.22,0,TAU);c.fill();c.restore();}
   e.face=face;return true;},
  /* ---------- death, bodies and spoils (all three Hollow) ---------- */
  onDeath(e,fa){const H=HOLLOW[e.id]||HOLLOW.h_bulwark;(G.corpses=G.corpses||[]).push({x:e.x,y:e.y,h:e.h,face:Math.cos(fa)>=0?1:-1,t:0,efr:e.def.efr,die:H.die});
