@@ -300,6 +300,7 @@ function viewHeroes(){
   <div class="sr-stats"><div><span>${ICON.heart} Health</span><b>${h.hp}</b></div><div><span>${ICON.speed} Speed</span><b>${h.speed}</b></div><div><span>${ICON.shield} Armor</span><b>${h.armor}</b></div></div>
   <div class="sr-ab">${icoBox('w_'+h.weapon,w.icon,'',48)}<div><h4>${esc(w.name)}</h4><p>${esc(w.desc)}</p></div></div>
   <div class="sr-ab">${icoBox('p_'+h.id,'✦','blue',48)}<div><h4>${esc(pas[0])}</h4><p>${esc(pas.slice(1).join(' — ')||'')}</p></div></div>
+  ${typeof MELEE_W!=='undefined'&&MELEE_W.includes(h.weapon)?`<div class="sr-ab">${icoBox('melee','🛡️','blue',48)}<div><h4>Frontline fighter</h4><p>Takes 20% less damage with foes close by (up to 35% in a crowd), and close hits heal 5% of their damage.</p></div></div>`:''}
   <div style="margin:6px 0 10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap">${!un?`<button class="sr-btn gld" data-recruit="${h.id}" ${save.gold<h.cost?'disabled':''}>Recruit for ${h.cost}g</button><span class="sr-lockline">${ICON.lock} Locked</span>`:h.id===save.hero?`<span style="color:#7fe0a0">✔ Leading the next expedition</span>`:`<button class="sr-btn pri" data-pick="${h.id}">Choose ${esc(h.name)}</button>`}<span class="sr-note" style="margin:0">${(save.runs&&save.runs[h.id])||0} expeditions led</span></div>
   ${Champ.panel(h)}
  </section></div>`;
@@ -368,6 +369,20 @@ function viewScout(){
   <div style="margin-top:auto;display:flex;gap:8px;flex-wrap:wrap;align-items:center"><button class="sr-btn" data-rescout="1" ${save.gold<25?'disabled':''}>🎲 Scout another route — 25g</button><input id="seedin" class="sr-in" placeholder="seed code" size="9"><button class="sr-btn" data-useseed="1">Use seed</button></div></section></div>`;
 }
 /* ---------- party ---------- */
+/* the rules panel on the party screen: what a party changes, with the numbers for the current party size */
+function partyRules(n,inRoom){n=Math.max(1,Math.min(4,n||1));const f=(n-1)/3,pc=v=>Math.round(v*f);
+ const host=inRoom&&Party.isHost(),la=save.lagAssist!==false,h=inRoom&&!host?Party.host():null,hostLa=h?h.pr.la!==0:la;
+ const li=(t,d)=>`<li style="margin:0 0 6px"><b style="color:#e8d9b0">${t}</b> ${d}</li>`;
+ return `<h2 class="sr-h" style="text-align:left;font-size:19px;margin-bottom:6px">How a party plays</h2>
+ <div class="sr-note" style="font-size:13.5px;line-height:1.45;margin-bottom:8px">Party of <b>${n}</b>${n>1?`: foes <b>+${pc(20)}% HP</b>, <b>+${pc(10)}% damage</b>, <b>+${pc(30)}% spawns</b>, and <b>+${pc(30)}% XP</b>.`:'. Bring friends: the bonuses build up to the full amount at 4 players.'}</div>
+ <ul style="margin:0;padding-left:18px;font-size:13.5px;line-height:1.45;color:#d8d2c2">
+ ${li('Scaling.','Foes grow with the party, up to <b>+20% HP, +10% damage and +30% spawns</b> at 4 players (a third of that with 2, two thirds with 3). Richer party gear pushes foes harder and improves drops.')}
+ ${li('One XP pool.','Every orb anyone picks up counts for the whole party (<b>+30% XP</b> at 4). You level together: the battle pauses for everyone until all have chosen a card (at most 30 s).')}
+ ${li('Shared warnings.','Everyone sees the ground warnings enemies and bosses show before an attack.')}
+ ${li('Down, not out.','A downed hero is revived by a teammate standing close. A red marker and arrow show where they fell, even inside a delve, and entering that delve puts you beside them. Cleared delves can be entered again (they stay empty).')}
+ ${li('Loot.','Rolled per hero, so everyone has their own drops.')}
+ ${li('Attack warning assist.',`${host||!inRoom?'Your':'The host\'s'} choice applies to the whole party: when anyone's game runs slowly or lags, attacks wait up to 50% longer. Currently <b>${hostLa?'on':'off'}</b>.${host||!inRoom?` <button class="sr-btn" data-lagassist="1" style="padding:2px 10px;margin-left:4px">${la?'Turn off':'Turn on'}</button>`:''}`)}
+ </ul>`;}
 function viewParty(){
  const ms=partySlots(),inRoom=!!Net.room,full=ms.length>=4;
  const st=m=>m.pr.st?['run','In the Hollow']:['ok',inRoom?'Ready in the hall':'Ready'];
@@ -379,7 +394,7 @@ function viewParty(){
   :`<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span style="font-size:15px;color:var(--sr-dim)">Invitation code</span><code style="font-size:26px;letter-spacing:.18em;color:#fff;background:#0c1117;border:1px solid #3b4a5c;border-radius:6px;padding:2px 14px">${esc(Net.code)}</code><button class="sr-btn" data-copy="${esc(Net.code)}">Copy</button><button class="sr-btn" data-pleave="1">Leave party</button></div><div style="font-size:15px;color:#e8e2d2;margin-top:8px">${full?'The party is full.':'Waiting for up to '+(4-ms.length)+' more.'} ${Party.isHost()?'You are the host — press <b>Enter the Hollow</b> to launch everyone.':'The host launches the expedition, or you can drop in once it has started.'}</div>`;
  return `<div class="sr-col"><div style="flex:1;min-height:0;display:grid;grid-template-columns:repeat(4,1fr);gap:14px">${[0,1,2,3].map(slot).join('')}</div>
  <div style="display:grid;grid-template-columns:1.3fr 1fr;gap:14px"><section class="sr-panel" style="padding:14px 16px">${ctrl}<div class="sr-role"><span>Your role</span><button class="sr-btn ${save.role!=='strat'?'gld':''}" data-role="hero">⚔ Hero</button><button class="sr-btn ${save.role==='strat'?'gld':''}" data-role="strat">⚑ Strategist</button><small>The Strategist has no hero: they command the squad, raise towers and direct the battle from above. Solo, press Tab in a run to swap.</small></div></section>
- <section class="sr-panel" style="padding:14px 16px"><h2 class="sr-h" style="text-align:left;font-size:19px">How the party scales</h2><div class="sr-note" style="font-size:14px;line-height:1.5">Each extra player adds <b>+70% enemy HP</b>, <b>+15% damage</b> and <b>+50% spawns</b>. Richer party gear pushes foes harder and improves drops. Foes and XP are shared, loot is rolled per hero, and a teammate standing close revives a downed hero.</div></section></div></div>`;
+ <section class="sr-panel" style="padding:14px 16px;overflow:auto">${partyRules(ms.length,inRoom)}</section></div></div>`;
 }
 const VIEWS={codex:()=>viewCodex(),library:()=>viewCodex(),relics:()=>viewRelics(),heroes:()=>viewHeroes(),armory:()=>viewArmory(),forge:()=>viewForge(),scout:()=>viewScout(),campaign:()=>viewCampaign(),town:()=>viewTown(),archive:()=>viewArchive(),research:()=>viewResearch(),squad:()=>viewSquad(),party:()=>viewParty()};
 let lastTab=null;
@@ -424,7 +439,7 @@ $('#subtabs').addEventListener('click',e=>{const b=e.target.closest('button');if
 $('#srBar').addEventListener('click',e=>{const j=e.target.closest('[data-jump]');if(j)goTab(j.dataset.jump);});
 $('#hubBody').addEventListener('click',e=>{
  const npc=e.target.closest('[data-npc]');if(npc){npcSay(npc.dataset.npc);return;}
- const t=e.target.closest('[data-hero],[data-pick],[data-recruit],[data-filter],[data-go],[data-item],[data-equip],[data-unequip],[data-sell],[data-sellall],[data-buy],[data-mark],[data-rescout],[data-useseed],[data-pcreate],[data-pjoin],[data-pleave],[data-copy],[data-comb],[data-uncomb],[data-combine],[data-zone],[data-mission],[data-build],[data-shop],[data-role],[data-vet],[data-sol],[data-dep],[data-recr],[data-look],[data-scls],[data-perk],[data-sname],[data-srand],[data-spick],[data-sgear],[data-sunq],[data-sdis],[data-age],[data-buy5],[data-sec],[data-deploy],[data-rstart],[data-rcancel]');if(!t)return;
+ const t=e.target.closest('[data-hero],[data-pick],[data-recruit],[data-filter],[data-go],[data-item],[data-equip],[data-unequip],[data-sell],[data-sellall],[data-buy],[data-mark],[data-rescout],[data-useseed],[data-pcreate],[data-pjoin],[data-pleave],[data-lagassist],[data-copy],[data-comb],[data-uncomb],[data-combine],[data-zone],[data-mission],[data-build],[data-shop],[data-role],[data-vet],[data-sol],[data-dep],[data-recr],[data-look],[data-scls],[data-perk],[data-sname],[data-srand],[data-spick],[data-sgear],[data-sunq],[data-sdis],[data-age],[data-buy5],[data-sec],[data-deploy],[data-rstart],[data-rcancel]');if(!t)return;
  const d=t.dataset;
  if(tab==='squad'&&rosterClick(t,d)){renderHub();return;}
  if(d.hero){selHero=d.hero;if(save.unlocked.includes(d.hero)){save.hero=d.hero;writeSave();}}
@@ -456,6 +471,7 @@ $('#hubBody').addEventListener('click',e=>{
  else if(d.mark!==undefined){selMark=selMark===+d.mark?null:+d.mark;}
  else if(d.pcreate||d.pjoin){const nm=$('#pname');if(nm){save.pname=nm.value.slice(0,14);writeSave();}const code=d.pcreate?Math.random().toString(36).slice(2,6):($('#pcode').value||'').trim().toLowerCase().replace(/[^a-z0-9]/g,'').slice(0,12);if(!code){toast('Enter a party code');return;}Net.err='';Net.join(code).then(()=>renderHub());return;}
  else if(d.pleave){Net.leave();return;}
+ else if(d.lagassist){save.lagAssist=save.lagAssist===false;writeSave();if(typeof Lag!=='undefined')Lag.refresh();renderHub();return;}
  else if(d.copy){try{navigator.clipboard.writeText(d.copy).then(()=>toast('Code copied'),()=>toast('Code: '+d.copy));}catch(_){toast('Code: '+d.copy);}return;}
  else if(d.rescout){if(save.gold>=25){save.gold-=25;save.seed=newSeed();writeSave();selMark=null;}}
  else if(d.useseed){const v=parseInt(($('#seedin').value||'').trim(),36);if(v>0){save.seed=v;writeSave();selMark=null;}else toast('Enter a valid seed code');}

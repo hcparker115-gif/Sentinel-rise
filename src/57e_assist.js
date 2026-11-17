@@ -1,6 +1,8 @@
 /* ============================ warning-time assist ============================
-   Automatic, no setting. When the game runs slowly or a party connection is poor, enemy and boss area attacks
-   wait longer before they land, so players have time to see the warning and move.
+   A setting ("Attack warning assist", on by default; Settings and the pause menu). While on, enemy and boss area
+   attacks wait longer before they land when the game runs slowly or a party connection is poor, so players have
+   time to see the warning and move. In a party the host's setting applies to everyone (presence `la`), because
+   every zone owner has to time attacks the same way.
    - Performance: below 45 fps the wait grows, up to +30% at 20 fps or less.
    - Connection: the round trip to each teammate (an echoed time stamp), and how long we go without hearing
      from each teammate. About 120 ms of the round trip is the game's own update rhythm, so the wait only grows
@@ -15,6 +17,9 @@ const Lag={
   const net=Math.max(rtt||0,gap||0),pn=net<=250?0:net<=500?(net-250)/250*.3:Math.min(.5,.3+(net-500)/400*.2);
   return Math.max(pf,pn);},
  mine(){return this.pen(this.fps,this.rtt,0);},
+ /* who decides: the host in a party run, otherwise this player */
+ partyHost(){if(typeof Net==='undefined'||!Net.room||!G||!G.prun)return null;const h=Party.host();return h&&!h.me?h:null;},
+ enabled(){const h=this.partyHost();if(h)return h.pr.la!==0;return save.lagAssist!==false;},
  mul(){return this.m;},
  /* once a second: recompute the multiplier and the wind-up constants */
  refresh(){
@@ -22,7 +27,7 @@ const Lag={
   if(typeof Net!=='undefined'&&Net.room&&G){const zk=Party.zoneKey();
    for(const m of Party.live()){if(m.pr.z!==zk)continue;const q=m.pr.lq;if(q)p=Math.max(p,this.pen(q[0],q[1],0));
     const g=this.gap[m.id];if(g)p=Math.max(p,this.pen(60,0,g.ema));}}
-  const target=1+p;this.m+=(target-this.m)*.5;if(Math.abs(target-this.m)<.01)this.m=target;
+  const target=this.enabled()?1+p:1;this.m+=(target-this.m)*.5;if(Math.abs(target-this.m)<.01)this.m=target;
   this.applyConst();},
  base:null,
  applyConst(){
@@ -54,9 +59,26 @@ Object.assign(Lag,{seenPt:{},rttM:{},
 });
 {const _sp=Net.setPeers.bind(Net);Net.setPeers=function(list){Lag.heard(list);return _sp(list);};}
 /* publish our numbers with the regular presence update */
-{const _xp=Party.xpPres;Party.xpPres=function(o){if(_xp)_xp.call(this,o);Lag.echo(o);o.lq=[Math.round(Lag.fps),Math.round(Lag.rtt)];};}
+{const _xp=Party.xpPres;Party.xpPres=function(o){if(_xp)_xp.call(this,o);Lag.echo(o);o.lq=[Math.round(Lag.fps),Math.round(Lag.rtt)];o.la=save.lagAssist===false?0:1;};}
 /* every Wilds.tel warning waits longer (wraps the sharing wrapper, so teammates get the longer time too) */
 {const _t=Wilds.tel;Wilds.tel=function(o){if(o&&o.at&&!o._lq){o._lq=1;o.at*=Lag.mul();}return _t.call(this,o);};}
 /* show it, so a slower attack doesn't feel like a bug */
 {const _h=drawPartyHUD;drawPartyHUD=function(c){_h(c);if(G&&Lag.m>1.04&&G.state==='play'){c.save();c.font='bold 11px Georgia,serif';c.textAlign='right';c.fillStyle='#9fc8ff';
   c.fillText(`Attack warnings +${Math.round((Lag.m-1)*100)}% (${Lag.mine()>=(Lag.m-1)-.01?'performance':'connection'})`,W-14,H-8);c.restore();}};}
+/* the setting: a checkbox in Settings and in the pause menu. In a party run only the host's checkbox counts. */
+const LagUI={
+ row(id){const l=document.createElement('label');l.className='sr-set';l.style.cssText='display:flex;gap:8px;align-items:flex-start;cursor:pointer;text-align:left;margin:0 0 12px';
+  l.innerHTML=`<input type="checkbox" id="${id}" style="margin-top:3px"> <span>Attack warning assist <small style="display:block" id="${id}N">When the game runs slowly or a connection lags, enemy and boss attacks wait up to 50% longer before they land. In a party, the host's choice applies to everyone.</small></span>`;return l;},
+ sync(){const h=Lag.partyHost();for(const id of ['lagA','pLagA']){const b=document.getElementById(id);if(!b)continue;
+   b.checked=Lag.enabled();b.disabled=!!h;const n=document.getElementById(id+'N');
+   if(n)n.textContent=h?`Set by the party host, ${h.pr.n||'your host'}: ${Lag.enabled()?'on':'off'} for everyone.`:'When the game runs slowly or a connection lags, enemy and boss attacks wait up to 50% longer before they land. In a party, the host\'s choice applies to everyone.';}},
+ init(){
+  const sb=document.querySelector('#settings .box'),lf=document.getElementById('lowfx');
+  if(sb&&!document.getElementById('lagA')){const r=this.row('lagA');const after=lf&&lf.closest('label');if(after)after.after(r);else sb.appendChild(r);}
+  const pb=document.querySelector('#pause .box');
+  if(pb&&!document.getElementById('pLagA')){const r=this.row('pLagA');r.style.margin='0 0 14px';const btns=[...pb.children].find(e=>e.querySelector&&e.querySelector('#resume'));pb.insertBefore(r,btns||null);}
+  for(const id of ['lagA','pLagA']){const b=document.getElementById(id);if(b)b.onchange=()=>{save.lagAssist=b.checked;writeSave();Lag.refresh();this.sync();};}
+  for(const sel of ['#settings','#pause']){const el=$(sel);if(el)new MutationObserver(()=>{if(el.classList.contains('show'))this.sync();}).observe(el,{attributes:true,attributeFilter:['class']});}
+  this.sync();},
+};
+LagUI.init();

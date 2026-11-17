@@ -1,5 +1,17 @@
 # Pending for main
 
+Controls, assist toggle and info screens (2026-11-17, **test build only**, test 1794916035-47c3; not on main or the public site yet).
+- **Dodge moved to Ctrl** (`47b_dodge.js`). The 💨 button label now says Ctrl. While a run is on, Ctrl+letter browser shortcuts (Ctrl+D, S, A, F, P, R…) are blocked so a dodge doesn't trigger them. Ctrl+W, Ctrl+T and Ctrl+N can't be blocked by any web page; the guide suggests arrow keys for players who dodge a lot.
+- **Attack warning assist is a toggle** (`57e_assist.js` LagUI; `58_hub.js` party screen button). The setting `save.lagAssist` (on by default) appears in Settings, in the pause menu, and on the party screen. In a party run the host's choice applies to everyone. Joiners' checkboxes are greyed out with "Set by the party host, Name: on/off for everyone." Checked with 2 browsers: with the host off, a joiner at 18 fps stayed at ×1.0. With the host on, the host's enemies used the joiner's numbers (×1.3 for both).
+- **Info screens and tutorials**:
+  - Party screen: "How a party plays" replaces the old scaling text. It shows the live numbers for the current party size and covers scaling, one XP pool, synced level-ups, shared warnings, revives and red markers, re-entering cleared delves, per-hero loot, and the assist (with a toggle for the host).
+  - Controls & Guide: dodge line; pause menu note; new Party play, Melee champions, Delves and Settings paragraphs.
+  - Hero screen: melee champions show a "Frontline fighter" card.
+  - Hero training: new "Dodge" step after "Use your ability" (`59_tutorial.js`; `tools/qa/first.py` presses Ctrl there).
+  - Settings: the low-spec description now matches the lower resolution.
+  - Website Hollowroot page: Party mode chip and a party line in "Between runs".
+- QA: first.py (with the dodge step), fused2.py, sweep.py all clean; multiplayer recheck (z0, three players, lag, delve, host ends run) clean.
+
 Rescue, dodge, warning assist and low-spec pass (2026-11-17, **test build only**, test 1794890707-44bc; not on main or the public site yet). QA: first.py, fused2.py, sweep.py (no 404s), fused.py (1 no-damage, within the usual range) and perf4.py all clean.
 - **Find downed teammates** (new `57d_rescue.js`, hook in `40_game.js` enterDungeon, red arrows in `55_party.js`/`50_draw.js`). When a teammate goes down, everyone gets "Name is down in Place!". In the world, that delve's entrance gets a pulsing red marker ("✚ Name is down inside") and a red edge arrow, which replaces the usual delve arrow. Inside another delve, a red arrow points to the exit. Walking into the delve puts you beside them in the room where they fell. Checked with 2 browsers: the rescuer landed 44 px away and the downed player was revived.
 - **Cleared delves stay enterable** (`40_game.js`): a cleared delve can be entered again and stays empty (no enemies, chests, traps or boss, `D.revisit`). Leaving says "You slip back out…".

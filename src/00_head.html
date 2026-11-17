@@ -639,7 +639,7 @@ html.phone .cw-tip{font-size:20px;max-width:340px}html.phone .cw-tip b{font-size
 </div>
 <div id="settings" class="overlay"><div class="box" style="max-width:460px;text-align:left"><h1 style="font-size:24px;color:var(--gold);letter-spacing:.12em">SETTINGS</h1>
   <label class="sr-set"><input type="checkbox" id="calm"> <span>Reduce motion <small>Stops banner, beacon and ember animation.</small></span></label>
-  <label class="sr-set"><input type="checkbox" id="lowfx"> <span>Low-spec graphics <small>For older or slower PCs: enemies are drawn as still images, with fewer particles, glows and shadows, at standard resolution.</small></span></label>
+  <label class="sr-set"><input type="checkbox" id="lowfx"> <span>Low-spec graphics <small>For older or slower PCs: enemies are drawn as still images, with fewer particles, glows and shadows, no full-screen colour layers, at a slightly lower resolution.</small></span></label>
   <div class="sr-set" style="display:block"><b>Tutorials</b><small style="display:block;margin:2px 0 8px">Replay the hub tour or a training mission at any time.</small><button class="sm" id="setTour">Hub tour</button> <button class="sm" id="setTutH">Hero training</button> <button class="sm" id="setTutS">Strategist training</button></div>
   <div class="sr-danger"><b>Reset all progress</b><p>Erases your gold, stash, forge ranks, recruited heroes and stats. This cannot be undone.</p><div id="resetRow"><button class="sm" id="reset1">Reset all progress…</button></div></div>
   <div style="text-align:right;margin-top:14px"><button class="sm" id="cfgClose">Close</button></div></div></div>
@@ -647,9 +647,9 @@ html.phone .cw-tip{font-size:20px;max-width:340px}html.phone .cw-tip b{font-size
  <div class="gcols"><section><h3>Hero</h3>
   <p><kbd>WASD</kbd> / arrows · touch: drag anywhere — move (weapons fire on their own)</p>
   <p><kbd>Q</kbd> or <kbd>Space</kbd> · or the round button by the radar — special ability</p>
-  <p><kbd>Shift</kbd> · or the small 💨 button above it — dodge: a quick dash you can't be hit during (2.5 s cooldown)</p>
+  <p><kbd>Ctrl</kbd> · or the small 💨 button above it — dodge: a quick dash you can't be hit during (2.5 s cooldown). Tip: if you dodge a lot, move with the arrow keys; browsers keep Ctrl+W for closing the tab.</p>
   <p><kbd>B</kbd> — raise a structure where you stand (cycles through what you own)</p>
-  <p><kbd>Esc</kbd> — pause · <kbd>1</kbd>–<kbd>3</kbd> — pick a level-up boon</p>
+  <p><kbd>Esc</kbd> — pause (music volume and attack warning assist are there too) · <kbd>1</kbd>–<kbd>3</kbd> — pick a level-up boon</p>
   <h3>Command mode</h3>
   <p><kbd>Tab</kbd> or the ⚑ button — swap between hero and strategist (solo; time runs at half speed)</p>
   <p>Click a unit or drag a box to select · right-click (or click with units selected) to move; click a foe to focus it</p>
@@ -665,6 +665,10 @@ html.phone .cw-tip{font-size:20px;max-width:340px}html.phone .cw-tip b{font-size
   <p><b>Territory:</b> Recall Anchors only form in friendly land, and they open sooner the more you hold. Break camps, clear delves and slay warlords to push the border; raise 🚩 Outposts to hold it.</p>
   <p><b>The base:</b> on expeditions the Supply Post is your town centre. Workers gather 🌾 food, 🪵 timber, ⛓️ iron and 📜 lore; food trains workers, timber raises houses (+5 population). A governor runs it while you fight — in command mode you can set jobs yourself. Everything gathered is banked for the Town.</p>
   <p><b>Field buildings</b> (command mode → 🏰 Base): Barracks, Archery Range and Mage Tower train levies for the run; the Library researches permanent technology; the Market trades surplus. Workers construct them.</p>
+  <p><b>Party play</b> (Heroes → Party, up to 4): the party shares one XP pool and levels together; the battle pauses for everyone until all have picked a card. Foes grow with the party, up to +20% HP, +10% damage and +30% spawns at 4 players, with +30% XP. Everyone sees enemy attack warnings. A downed hero is revived by a teammate standing close; a red marker shows where they fell, even inside a delve, and entering it puts you beside them.</p>
+  <p><b>Melee champions</b> (blade, hammer, lance, flame ring or axe: Aldric, Brakka, Ser Orrin, Caelen, Maerith, Aurelian, Gorrak, Dorin) fight best up close: with foes nearby they take 20% less damage (up to 35% in a crowd, shown by a gold ring), and close hits heal them.</p>
+  <p><b>Delves</b> stay open after you clear them: go back in at any time (they stay empty), for example to reach a downed teammate.</p>
+  <p><b>Settings:</b> <i>Low-spec graphics</i> draws enemies as still images with fewer effects at a lower resolution, for older PCs. <i>Attack warning assist</i> (on by default) makes enemy attacks wait up to 50% longer when the game runs slowly or a connection lags; in a party the host's choice applies to everyone.</p>
   <p><b>Bring it home:</b> ore, crystal, relics, blueprints and rescued veterans are carried by the hero — falling loses them all.</p>
   <p><b>Gear:</b> forged each run. Pick 1 of 3 pendants at the start (the only gear with effects). Haul ore and crystal to the Supply Post; the strategist upgrades the ⚒ Blacksmith's branches; the hero walks up to it and presses <b>E</b> to forge attribute gear with run gold. The first recall window opens at 5:00.</p>
   <p><b>The land:</b> six rings of territory. Mountain ridges along the ring borders can't be crossed; armies funnel through the passes, so hold those. Trees, boulders and wagons block movement too. Each hero levels up for good; R and T unlock at champion levels 6 and 20.</p>

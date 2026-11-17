@@ -54,6 +54,8 @@ const TUT_STEPS={
    start(s){s.t0=G.clk;},tick(s){if(G.level<2&&G.clk-s.t0>5&&G.state==='play'){addXp(Math.max(1,G.xpNeed-G.xp));}},done:()=>G.level>=2&&G.state==='play'},
   {t:'Use your ability',d:'A tight pack is closing in. Press Q or Space (or tap the round button) to unleash your signature ability.',why:'Abilities hit hard but recharge slowly. Save them for groups or emergencies.',
    start(s){s.t0=G.clk;s.foes=Tut.spawn('g_scrapper',7,G.p.x+190,G.p.y+40,55,.7);},done:s=>(G.abT||0)>s.t0&&Tut.cleared(s.foes)},
+  {t:'Dodge',d:'Press Ctrl (or tap the small 💨 button) to dash. For a moment nothing can hit you, so dodge through the red warnings before an attack lands.',why:'Big attacks always show a warning on the ground first. Dodge has a short cooldown, so save it for the hits that matter.',
+   start(s){s.t0=G.clk;},done:s=>(G.dgT||0)>s.t0},
   {t:'Grab the loot',d:'Walk over the chest to open it. Gold and loot ride in your backpack.',why:'Anything you carry is lost if you fall. Only extracting banks it.',
    start(s){const c={x:G.p.x-230,y:G.p.y+120,kind:'chest',n:1,min:1};G.chests.push(c);s.c=c;s.m=c;},done:s=>s.c.open},
   {t:'Your squad',d:'Your soldiers follow and fight beside you — up to four. Press Tab at any time to take command: select them and give orders from above.',why:'A healthy squad holds the line while you handle warlords. Extra troops guard your territory.',info:1},
