@@ -41,7 +41,7 @@ python3 -m http.server 8765     # then open http://localhost:8765/index_test.htm
 | `56_roster.js` | Squad roster, ranks and perks |
 | `58_hub.js` | The hub (Sentinel Rise) UI, including the Shard Forge |
 | `58b_audio.js` | Music: per-zone and boss playlists, skip, "play all music everywhere", single-tab playback through a BroadcastChannel |
-| `59_tutorial.js`, `59a_admin.js`, `59b_libatlas.js`, `60_ui.js` | Tutorial and hub tour, owner admin panel, Library art atlas, run-end UI |
+| `59_tutorial.js`, `59a_admin.js`, `59b_libatlas.js`, `60_ui.js`, `60b_hudedit.js` | Tutorial and hub tour, owner admin panel, Library art atlas, run-end UI, HUD layout editor (`HudL`, `HudEd`) |
 
 ### Key globals
 
@@ -65,6 +65,7 @@ python3 -m http.server 8765     # then open http://localhost:8765/index_test.htm
 - **Party levels together:** in a party run, XP goes through `Party.addXp` into one shared pool (`57b_partyxp.js`), and the level-up pause holds until every teammate has picked. Don't level a party player with `G.level++` directly; use `addXp`.
 - **Low-spec graphics:** `LowFx.on()` (`save.lowfx`) means enemies draw as one still frame with no glows or cast shadows, fewer particles, no full-screen mood layers, and 0.8× pixel density. New enemy art paths should respect it.
 - **Warning-time assist:** `Lag.mul()` (1 to 1.5) lengthens enemy attack wind-ups when the frame rate is low or a teammate's round trip is high. It's a setting (`save.lagAssist`, on by default; Settings, the pause menu and the party screen). In a party run the host's choice (presence `la`) applies to everyone. New enemy attacks should time their wind-ups through `Wilds.tel` (scaled automatically) or multiply by `Lag.mul()`.
+- **Movable HUD:** each HUD piece draws through `HudL.begin(c,id)`/`HudL.end(c)` or `HudL.draw(c,id,fn)`, which apply the player's offset and size (`save.hud`). Canvas buttons must pass their tap area through `HudL.mapBtn`. A new HUD piece needs an entry in `HUD_ITEMS` and a measure function in `HudEd.measure` (`60b_hudedit.js`).
 - **Cleared delves stay enterable and empty:** a revisit has `D.revisit` set, with no enemies, chests, traps or boss.
 
 ## Workflow the owner uses

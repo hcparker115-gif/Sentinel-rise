@@ -1,10 +1,18 @@
 # Pending for main
 
-Dodge on Alt, first-run training fix (2026-11-17, **test build only**, test 1794916984-83c1; not on main or the public site yet).
+**Promoted to main 2026-11-17 (main 1794917869-dbe3, test 1794917829-6393), and pushed to git `main` (public site):** HUD layout editor, dodge on Alt, the attack warning assist toggle, updated info screens and training, finding downed teammates, re-enterable cleared delves, dodge, warning-time assist, low-spec pass 2, and the take-over camp crash fix. Every entry below down to the party/melee update is now live.
+
+HUD layout editor (2026-11-17, promoted: main 1794917869-dbe3, test 1794917829-6393), new `60b_hudedit.js`; sections in `50_draw.js` drawHUD and `55_party.js` drawPartyHUD; ability/dodge wrapper in `47b_dodge.js`; guide line in `00_head.html`.
+- Esc → **Edit HUD**: every HUD piece gets a dashed outline you can drag. A panel lists each piece with a size slider (50–200%) and a reset, plus Reset all and Done. The panel can be dragged out of the way.
+- Pieces: health/XP/skills, run timer, gold and backpack, operation bar, delve map, party panel, base resources, radar, ability button, dodge button, talent buttons, and the Command and Track buttons (as CSS transforms). Pieces appear in the editor when they're on screen: the party panel in a party, the delve map in a delve, talent buttons once unlocked.
+- Saved per player (`save.hud`) as screen fractions. Button tap areas follow their pieces. Settings has "Reset HUD layout".
+- Checked: drag, resize, tap at a moved and enlarged ability button, saved across reload, reset, party and delve pieces. QA: first, fused2 and sweep clean; multiplayer scenarios clean.
+
+Dodge on Alt, first-run training fix (2026-11-17, promoted to main 1794917869-dbe3, test 1794916984-83c1).
 - **Dodge is on Alt** (Option on a Mac), replacing Ctrl (`47b_dodge.js`, guide in `00_head.html`, training text in `59_tutorial.js`, `tools/qa/first.py`). During a run, a lone Alt tap no longer moves focus to the browser menu on Windows (blocked on keyup), and Alt+arrow / Alt+letter don't reach the browser, so Alt+Left can't go Back. Alt+F4 is left alone. The Ctrl+letter blocking is gone. Checked: Alt dodges, the game stays in play, and Alt+Left with a page in history stays on the game.
 - **Fixed: first-run training** (`59_tutorial.js`). The First Watch picks hero steps by position. Inserting Dodge had shifted them, so test 1794916035-47c3 dropped "Grab the loot" and ended on "Your squad" instead of "Extract". The order is restored, with Dodge after "Use your ability". first.py passes.
 
-Controls, assist toggle and info screens (2026-11-17, **test build only**, test 1794916035-47c3; not on main or the public site yet).
+Controls, assist toggle and info screens (2026-11-17, promoted to main 1794917869-dbe3, test 1794916035-47c3).
 - **Dodge moved to Ctrl** (`47b_dodge.js`; since replaced by Alt, see above). The 💨 button label now says Ctrl. While a run is on, Ctrl+letter browser shortcuts (Ctrl+D, S, A, F, P, R…) are blocked so a dodge doesn't trigger them. Ctrl+W, Ctrl+T and Ctrl+N can't be blocked by any web page; the guide suggests arrow keys for players who dodge a lot.
 - **Attack warning assist is a toggle** (`57e_assist.js` LagUI; `58_hub.js` party screen button). The setting `save.lagAssist` (on by default) appears in Settings, in the pause menu, and on the party screen. In a party run the host's choice applies to everyone. Joiners' checkboxes are greyed out with "Set by the party host, Name: on/off for everyone." Checked with 2 browsers: with the host off, a joiner at 18 fps stayed at ×1.0. With the host on, the host's enemies used the joiner's numbers (×1.3 for both).
 - **Info screens and tutorials**:
@@ -16,7 +24,7 @@ Controls, assist toggle and info screens (2026-11-17, **test build only**, test 
   - Website Hollowroot page: Party mode chip and a party line in "Between runs".
 - QA: first.py (with the dodge step), fused2.py, sweep.py all clean; multiplayer recheck (z0, three players, lag, delve, host ends run) clean.
 
-Rescue, dodge, warning assist and low-spec pass (2026-11-17, **test build only**, test 1794890707-44bc; not on main or the public site yet). QA: first.py, fused2.py, sweep.py (no 404s), fused.py (1 no-damage, within the usual range) and perf4.py all clean.
+Rescue, dodge, warning assist and low-spec pass (2026-11-17, promoted to main 1794917869-dbe3, test 1794890707-44bc). QA: first.py, fused2.py, sweep.py (no 404s), fused.py (1 no-damage, within the usual range) and perf4.py all clean.
 - **Find downed teammates** (new `57d_rescue.js`, hook in `40_game.js` enterDungeon, red arrows in `55_party.js`/`50_draw.js`). When a teammate goes down, everyone gets "Name is down in Place!". In the world, that delve's entrance gets a pulsing red marker ("✚ Name is down inside") and a red edge arrow, which replaces the usual delve arrow. Inside another delve, a red arrow points to the exit. Walking into the delve puts you beside them in the room where they fell. Checked with 2 browsers: the rescuer landed 44 px away and the downed player was revived.
 - **Cleared delves stay enterable** (`40_game.js`): a cleared delve can be entered again and stays empty (no enemies, chests, traps or boss, `D.revisit`). Leaving says "You slip back out…".
 - **Dodge** (new `47b_dodge.js`, hook in `40_game.js` update, guide line in `00_head.html`): Shift, or the 💨 button above the ability button. A 150 px dash in the direction you're moving (or facing), 0.3 s invulnerable, 2.5 s cooldown. Space was already the ability key, so dodge uses Shift.

@@ -32,4 +32,4 @@ addEventListener('keydown',e=>{if(!G||G.state==='ended'||inField())return;
   if(e.altKey&&!e.ctrlKey&&!e.metaKey&&e.key!=='F4')e.preventDefault();},true);
 addEventListener('keyup',e=>{if(e.key==='Alt'&&G&&G.state!=='ended'&&!inField())e.preventDefault();},true);
 cv.addEventListener('pointerdown',e=>{const b=Dodge.btn;if(!G||G.state!=='play'||!b)return;if(Math.hypot(e.clientX-b.x,e.clientY-b.y)<b.r+8){e.stopImmediatePropagation();Dodge.use();}},true);
-{const _h=Ability.hud.bind(Ability);Ability.hud=c=>{_h(c);Dodge.hud(c);};}
+{const _h=Ability.hud.bind(Ability);Ability.hud=c=>{HudL.draw(c,'ability',()=>_h(c),()=>HudL.mapBtn('ability',Ability,'btn'));HudL.draw(c,'dodge',()=>Dodge.hud(c),()=>HudL.mapBtn('dodge',Dodge,'btn'));};}

@@ -115,13 +115,13 @@ function drawGhost(c,g){
 }
 function drawPartyHUD(c){
  const ms=Party.others();if(!ms.length)return;
- let y=H-24-ms.length*34,x=14;c.textAlign='left';
+ if(HudL.begin(c,'party')){let y=H-24-ms.length*34,x=14;c.textAlign='left';
  ms.forEach((m,i)=>{const pr=m.pr,col=PCOL[Party.members().indexOf(m)%4];
   hudPlate(c,x,y,170,28,{ticks:false});c.fillStyle=col;c.fillRect(x+1,y+1,4,26);
   c.fillStyle='#e9e2d0';c.font='bold 11px Georgia,serif';c.fillText((pr.n||'Ally')+(pr.st&&!pr.ex?'':pr.ex?' · extracted':' · in camp'),x+10,y+12);
   const f=pr.mh?clamp((pr.hp||0)/pr.mh,0,1):0;c.fillStyle='#000c';c.fillRect(x+10,y+17,150,6);c.fillStyle=pr.dn?'#777':'#5ad06a';c.fillRect(x+10,y+17,150*f,6);
-  y+=34;});
+  y+=34;});HudL.end(c);}
  for(const g of Party.ghosts.values()){if(g.pr&&g.pr.st&&!g.pr.ex&&g.pr.z===Party.zoneKey())edgeArrow(c,g.x,g.y,g.pr.dn?'#ff5a4a':g.col,g.pr.dn?(g.pr.n||'Ally')+' is down: revive':(g.pr.n||'Ally'));}
- const pm=G.pm;if(pm&&pm.n>1){c.fillStyle='#e2b857';c.font='bold 11px Georgia,serif';c.textAlign='left';c.fillText(`Party of ${pm.n} · foes +${Math.round(pm.f*20)}% HP, +${Math.round(pm.f*10)}% dmg, +${Math.round(pm.f*30)}% spawns · XP +${Math.round(pm.f*30)}% · loot +${Math.round(pm.boost*100)}%`,14,H-8);}
+ const pm=G.pm;if(pm&&pm.n>1&&HudL.begin(c,'party')){c.fillStyle='#e2b857';c.font='bold 11px Georgia,serif';c.textAlign='left';c.fillText(`Party of ${pm.n} · foes +${Math.round(pm.f*20)}% HP, +${Math.round(pm.f*10)}% dmg, +${Math.round(pm.f*30)}% spawns · XP +${Math.round(pm.f*30)}% · loot +${Math.round(pm.boost*100)}%`,14,H-8);HudL.end(c);}
  if(G.p.down){c.fillStyle='rgba(120,0,0,.28)';c.fillRect(0,0,W,H);c.fillStyle='#ffd0c0';c.font='bold 22px Georgia,serif';c.textAlign='center';c.fillText('You are down',W/2,H*.3);c.font='14px Georgia,serif';c.fillText('Stay put — a teammate can revive you ('+Math.round((G.p.rvp||0)*100)+'%)',W/2,H*.3+26);if(Party.live().length){c.font='12px Georgia,serif';c.fillStyle='#e9c0b0';c.fillText('Your party can see where you fell.',W/2,H*.3+46);}}
 }
