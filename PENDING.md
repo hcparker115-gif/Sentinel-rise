@@ -4,6 +4,8 @@ Public website (2026-11-16, not deployed yet). New `site/` landing page (hero, h
 
 Website redesign (2026-11-17, `website` branch, not deployed). The site now follows the owner's Sentinel Verse mockup and has two pages. `/` is **Sentinel Verse**: nav with Universe, Characters, Art & Lore and a Games dropdown; hero; "Explore the universe" and "Hollowroot" cards; six lore tiles from the WORLD entries in 25_lore.js; all 17 champions; Hollow Codex boss art; a Hollowroot panel. `/hollowroot/` is the game page: breadcrumb, banner with the four starting champions, sticky tabs (Overview, Characters, Zones, How to Play, Lore, Gallery), three features, a clickable five-zone strip with screenshots, the starting champions full-length plus 13 recruits, how a run works, lore and a gallery. The mockup's placeholder characters are replaced with the game's own champions and bosses. New files: site/style.css, site/site.js, site/hollowroot/index.html, and tools/site/make_img.py, which cuts site/img/ch, pt, zs and gal from assets/. The old site/img/{knight,druid,paladin,gem}.webp were removed. The game itself is unchanged. Checked at 1440 and 375 px: no errors, no 404s, no sideways scroll.
 
+Website live 2026-11-17 at https://sentinel-verse.hcparker115.workers.dev (Cloudflare Worker with static assets, built from `main`; first deploy version 43825d4d). The share-preview tags (`og:image`, `og:url`) now use absolute URLs on that address.
+
 Promoted to main 2026-11-12 as v1794519291-ff81: v80 QA fixes, Library, painted villagers, Beaconward oaks, optimization pass.
 Held back (test build only): third-person 3D view (main builds with NO3D=1).
 

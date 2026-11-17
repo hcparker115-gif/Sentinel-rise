@@ -83,7 +83,7 @@ The game is hosted as two Claude artifacts (multi-file: `index.html` plus `asset
 
 - `site/` holds two pages built from the owner's Sentinel Verse mockup. `index.html` is the **Sentinel Verse** home page (universe, characters, art & lore, a Games menu). `hollowroot/index.html` is the **Hollowroot** game page. Both share `style.css` and `site.js`; the champion roster grid is filled from `CHAMPS` in `site.js`. `img/` and `_headers` complete the folder. `python3 deploy/site.py` builds the game and writes `dist/`: home at `/`, game page at `/hollowroot/`, the **main** build (NO3D=1) at `/play/`.
 - Characters on the site are always the game's own champions (`HEROES` in `10_core.js`), never placeholder art. `python3 tools/site/make_img.py` cuts `site/img/ch` (full-body), `pt` (portraits), `zs` (painted zone banners) and `gal` (bestiary art) from `assets/`.
-- The owner hosts it on Netlify or Cloudflare Pages, connected to this repo, so **a push to `main` redeploys the public site**. Only push to `main` when the owner says so.
+- It is live at **https://sentinel-verse.hcparker115.workers.dev**: a Cloudflare Worker (static assets) connected to this repo. Build command `python3 deploy/site.py`; deploy command `npx wrangler deploy --assets=dist --name=sentinel-verse --compatibility-date=2025-09-01`. **A push to `main` redeploys the public site.** Only push to `main` when the owner says so. The `og:image`/`og:url` tags use that absolute address; update them if the domain changes.
 - The site copy (zones, champions, mission types, lore) is taken from the game. If those change, update `site/index.html`, `site/hollowroot/index.html` and `CHAMPS` in `site/site.js` to match. Its screenshots are real captures from the main build.
 
 ## Host-dependent features
