@@ -54,7 +54,7 @@ const TUT_STEPS={
    start(s){s.t0=G.clk;},tick(s){if(G.level<2&&G.clk-s.t0>5&&G.state==='play'){addXp(Math.max(1,G.xpNeed-G.xp));}},done:()=>G.level>=2&&G.state==='play'},
   {t:'Use your ability',d:'A tight pack is closing in. Press Q or Space (or tap the round button) to unleash your signature ability.',why:'Abilities hit hard but recharge slowly. Save them for groups or emergencies.',
    start(s){s.t0=G.clk;s.foes=Tut.spawn('g_scrapper',7,G.p.x+190,G.p.y+40,55,.7);},done:s=>(G.abT||0)>s.t0&&Tut.cleared(s.foes)},
-  {t:'Dodge',d:'Press Ctrl (or tap the small 💨 button) to dash. For a moment nothing can hit you, so dodge through the red warnings before an attack lands.',why:'Big attacks always show a warning on the ground first. Dodge has a short cooldown, so save it for the hits that matter.',
+  {t:'Dodge',d:'Press Alt (Option on a Mac), or tap the small 💨 button, to dash. For a moment nothing can hit you, so dodge through the red warnings before an attack lands.',why:'Big attacks always show a warning on the ground first. Dodge has a short cooldown, so save it for the hits that matter.',
    start(s){s.t0=G.clk;},done:s=>(G.dgT||0)>s.t0},
   {t:'Grab the loot',d:'Walk over the chest to open it. Gold and loot ride in your backpack.',why:'Anything you carry is lost if you fall. Only extracting banks it.',
    start(s){const c={x:G.p.x-230,y:G.p.y+120,kind:'chest',n:1,min:1};G.chests.push(c);s.c=c;s.m=c;},done:s=>s.c.open},
@@ -84,14 +84,14 @@ const TUT_STEPS={
   {t:'The First Watch',d:'The temporal faults are opening. Things are crawling out of them, and Sentinel Rise is the last watch between them and the Concord. Hold the fields, then bring your people home.',why:'This first mission is gentle: you cannot fall here and nothing is lost. Skip it any time with ✕.',info:1},
   H[0],H[1],soft(H[2],.6),
   Object.assign({},H[3],{why:'Boons stack into your build. Skills keep levelling for the whole run: past level 6 every level rolls a Common to Legendary upgrade.'}),
-  soft(H[4],.6),H[5],
+  soft(H[4],.6),H[5],H[6],
   {t:'The other side: take command',d:'Press Tab (or the ⚑ button) to rise above the field. Time slows while you command.',why:'Every run has two sides. The hero fights; the commander moves soldiers, builds towers and casts spells. Solo you swap between them, in a party one player can be the Strategist.',
    start(s){if(Tut.allies().length<3){for(const k of ['footman','bowman']){if(UNITS[k])Squad.spawn(k,G.p.x+rand(-60,60),G.p.y+rand(30,80));}}},done:()=>G.cmd},
   S[2],S[3],soft(S[4],.6),S[5],soft(S[6],.5),
   {t:'Back to the hero',d:'Press Tab again to drop back into your hero.',why:'Swap whenever the fight needs it: command to set up, hero to finish.',done:()=>!G.cmd&&G.state==='play'},
   {t:'Something from the fault',d:'A Drifter, one of the Hollow, has slipped through. Cut it down.',why:'Hollow foes come from the temporal faults. Each one you kill goes in the Library (Town → Library); study them there to hit them harder.',
    start(s){s.foes=Tut.spawn('h_drifter',1,G.p.x+300,G.p.y-60,10,.3);s.m=s.foes[0];},tick(s){if(s.foes&&s.foes[0]&&!s.foes[0].dead)s.m=s.foes[0];},done:s=>Tut.cleared(s.foes)},
-  H[7]];}
+  H[8]];} // H[8] is Extract (H[5] is Dodge)
 let TUT=null;
 const Tut={
  start(role){if(!TUT_STEPS[role])return;$('#tutmenu')&&$('#tutmenu').classList.remove('show');$('#settings').classList.remove('show');$('#guide').classList.remove('show');

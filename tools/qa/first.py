@@ -31,7 +31,7 @@ async def main():
                         await pg.mouse.click(xy[0],xy[1])
                 await pg.evaluate("()=>{for(const e of (TUT.s.foes||[]))if(!e.dead){e.hp=1;hitEnemy(e,50,0,0,true);}}")
             elif t=='Use your ability':await pg.keyboard.press('q');await pg.evaluate("()=>{for(const e of (TUT.s.foes||[]))if(!e.dead){hitEnemy(e,9999,0,0,true);}}")
-            elif t=='Dodge':await pg.keyboard.press('Control')
+            elif t=='Dodge':await pg.keyboard.press('Alt')
             elif t=='Grab the loot':await pg.evaluate("()=>{G.p.x=TUT.s.c.x;G.p.y=TUT.s.c.y;}")
             elif t=='The other side: take command':await pg.keyboard.press('Tab')
             elif t=='Back to the hero':await pg.keyboard.press('Tab')

@@ -33,7 +33,7 @@ python3 -m http.server 8765     # then open http://localhost:8765/index_test.htm
 | `41_fusion.js`, `41b_shards.js`, `41c_forge.js` | Weapon fusions, Shard Forge pair fusions (15) and the Grand Forge (48). Lesser and Greater both level to 6. |
 | `45_levelup.js` | Level-up cards (`genOptions`, `optInfo`) and rolled upgrades past the level cap |
 | `46*.js` | Enemies and zones: threat/traps, Bulwark shields, Hollow AI, `Wilds` rosters and AI, Beaconward camps (`BCAMP`) and delves (`BDT`/`BDelve`), Veilfen Mire (`46h`), Cinderforge (`46i`), Shattered Concord (`46j`, the final zone) |
-| `47_abilities.js`, `47b_dodge.js`, `48_champ.js`, `48b_melee.js` | Hero abilities (`aoeHit`), dodge (Ctrl / 💨 button), champion talents, melee rework (`Melee`: close-hit life steal, Frontline damage resist) |
+| `47_abilities.js`, `47b_dodge.js`, `48_champ.js`, `48b_melee.js` | Hero abilities (`aoeHit`), dodge (Alt / Option / 💨 button), champion talents, melee rework (`Melee`: close-hit life steal, Frontline damage resist) |
 | `50_draw.js` | All 2D drawing: delve lighting and landmarks |
 | `51_r3d.js` | Third-person 3D view (test build only) |
 | `52–54*.js` | Ops, missions/towers, squad, economy, base building, ages, units, research |
