@@ -1,6 +1,6 @@
 # Pending for main
 
-Rescue, dodge, warning assist and low-spec pass (2026-11-17, **test build only**; test version id below once published).
+Rescue, dodge, warning assist and low-spec pass (2026-11-17, **test build only**, test 1794890707-44bc; not on main or the public site yet). QA: first.py, fused2.py, sweep.py (no 404s), fused.py (1 no-damage, within the usual range) and perf4.py all clean.
 - **Find downed teammates** (new `57d_rescue.js`, hook in `40_game.js` enterDungeon, red arrows in `55_party.js`/`50_draw.js`). When a teammate goes down, everyone gets "Name is down in Place!". In the world, that delve's entrance gets a pulsing red marker ("✚ Name is down inside") and a red edge arrow, which replaces the usual delve arrow. Inside another delve, a red arrow points to the exit. Walking into the delve puts you beside them in the room where they fell. Checked with 2 browsers: the rescuer landed 44 px away and the downed player was revived.
 - **Cleared delves stay enterable** (`40_game.js`): a cleared delve can be entered again and stays empty (no enemies, chests, traps or boss, `D.revisit`). Leaving says "You slip back out…".
 - **Dodge** (new `47b_dodge.js`, hook in `40_game.js` update, guide line in `00_head.html`): Shift, or the 💨 button above the ability button. A 150 px dash in the direction you're moving (or facing), 0.3 s invulnerable, 2.5 s cooldown. Space was already the ability key, so dodge uses Shift.
