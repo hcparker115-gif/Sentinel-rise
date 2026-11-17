@@ -83,13 +83,15 @@ The game is hosted as two Claude artifacts (multi-file: `index.html` plus `asset
 
 - `site/` holds two pages built from the owner's Sentinel Verse mockup. `index.html` is the **Sentinel Verse** home page (universe, characters, art & lore, a Games menu). `hollowroot/index.html` is the **Hollowroot** game page. Both share `style.css` and `site.js`; the champion roster grid is filled from `CHAMPS` in `site.js`. `img/` and `_headers` complete the folder. `python3 deploy/site.py` builds the game and writes `dist/`: home at `/`, game page at `/hollowroot/`, the **main** build (NO3D=1) at `/play/`.
 - Characters on the site are always the game's own champions (`HEROES` in `10_core.js`), never placeholder art. `python3 tools/site/make_img.py` cuts `site/img/ch` (full-body), `pt` (portraits), `zs` (painted zone banners) and `gal` (bestiary art) from `assets/`.
-- It is live at **https://sentinel-verse.hcparker115.workers.dev**: a Cloudflare Worker (static assets) connected to this repo. Build command `python3 deploy/site.py`; deploy command `npx wrangler deploy --assets=dist --name=sentinel-verse --compatibility-date=2025-09-01`. **A push to `main` redeploys the public site.** Only push to `main` when the owner says so. The `og:image`/`og:url` tags use that absolute address; update them if the domain changes.
+- It is live at **https://sentinel-verse.hcparker115.workers.dev**: a Cloudflare Worker (static assets) connected to this repo. Build command `python3 deploy/site.py`; deploy command `npx wrangler deploy --assets=dist --name=sentinel-verse --compatibility-date=2025-09-01` (plain `npx wrangler deploy` also works; both read `wrangler.jsonc`). **A push to `main` redeploys the public site.** Only push to `main` when the owner says so. The `og:image`/`og:url` tags use that absolute address; update them if the domain changes.
 - The site copy (zones, champions, mission types, lore) is taken from the game. If those change, update `site/index.html`, `site/hollowroot/index.html` and `CHAMPS` in `site/site.js` to match. Its screenshots are real captures from the main build.
 
 ## Host-dependent features
 
 - **Party mode** (`55_party.js`) and the **admin panel** (`59a_admin.js`) use the artifact runtime: `window.claude.use('room')` and `claude.use('user')`.
-- Off the artifact host (localhost, GitHub Pages and so on) they quietly switch off; everything else works. Multiplayer presence is held to the room's limits: 4 KiB per snapshot, 1 KiB per string.
+- **On the public site, party mode works too.** `deploy/site.py` adds `site/play/party-net.js` to the site's copy of the game. That shim provides the same `claude.use('room')` interface over a WebSocket to `/party/<room>`, which `worker/index.js` serves: a Cloudflare Worker with one Durable Object (`Room`) per party room, configured in `wrangler.jsonc`. The game source is unchanged, and the shim does nothing when `window.claude` already exists (the artifact host, `mp_test.html`). The admin panel stays artifact-only.
+- Anywhere else (plain localhost, GitHub Pages and so on) both quietly switch off; everything else works. Multiplayer presence is held to the room's limits: 4 KiB per snapshot, 1 KiB per string. The relay enforces the same limits.
+- To test the site with party rooms locally: `python3 deploy/site.py`, then `npx wrangler dev` (serves `dist/` plus the relay on :8787).
 
 ## Testing
 

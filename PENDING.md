@@ -6,6 +6,8 @@ Website redesign (2026-11-17, `website` branch, not deployed). The site now foll
 
 Website live 2026-11-17 at https://sentinel-verse.hcparker115.workers.dev (Cloudflare Worker with static assets, built from `main`; first deploy version 43825d4d). The share-preview tags (`og:image`, `og:url`) now use absolute URLs on that address.
 
+Party play on the public site (2026-11-17, `website` branch). The site's game now has working party rooms: new `worker/index.js` (Worker plus a `Room` Durable Object per party, relaying presence with the same 4 KiB / 1 KiB limits as the artifact room), `wrangler.jsonc`, and `site/play/party-net.js`, which `deploy/site.py` loads into `dist/play/index.html` to give the game the `claude.use('room')` interface. Game source (`src/`) unchanged; the artifact builds are unaffected. Checked with `wrangler dev` and two separate browsers: both join, agree on the host, the host's Start launches both into the same seed, each sees the other ("Party of 2"), the host's enemy snapshot reaches the follower, leaving drops the count to 1, no errors.
+
 Promoted to main 2026-11-12 as v1794519291-ff81: v80 QA fixes, Library, painted villagers, Beaconward oaks, optimization pass.
 Held back (test build only): third-person 3D view (main builds with NO3D=1).
 

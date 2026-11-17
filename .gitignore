@@ -9,3 +9,7 @@ tools/qa/out/
 __pycache__/
 *.pyc
 .DS_Store
+
+# wrangler dev cache
+.wrangler/
+node_modules/
