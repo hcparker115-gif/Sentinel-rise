@@ -1,169 +1,236 @@
 <!doctype html>
-<html lang="en" data-img="img/">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Sentinel Verse</title>
-<meta name="description" content="The Sentinel Verse: the world of the Sentinels, the Beacon and the Hollow. Home of Hollowroot, a free sword-and-sorcery extraction game you play in your browser.">
-<meta property="og:title" content="Sentinel Verse">
-<meta property="og:description" content="Worlds connected. Stories worth defending. Play Hollowroot free in your browser.">
-<meta property="og:image" content="https://sentinel-verse.hcparker115.workers.dev/img/og.jpg">
-<meta property="og:url" content="https://sentinel-verse.hcparker115.workers.dev/">
-<meta property="og:type" content="website">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#081022">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 4 54 12v18c0 15-10 25-22 30C20 55 10 45 10 30V12z' fill='%23142540' stroke='%23e2c170' stroke-width='4'/%3E%3Cpath d='M32 16v30M24 24h16' stroke='%23e2c170' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
-<style>
-.hero{position:relative;overflow:hidden;text-align:center;padding:110px 0 230px;border-bottom:1px solid var(--line)}
-.hero .bg{position:absolute;inset:-12px;background:url(img/zs/z1.webp) center 40%/cover;filter:blur(2px) saturate(1.1)}
-.hero::after{content:"";position:absolute;inset:0;background:
- radial-gradient(ellipse at 50% 30%,rgba(90,140,255,.22),transparent 55%),
- linear-gradient(180deg,rgba(8,16,34,.55),rgba(8,16,34,.35) 45%,var(--bg))}
-.hero .inner{position:relative;z-index:1}
-.hero h1{font-size:clamp(38px,9vw,104px);color:var(--gold2);letter-spacing:.05em;
- text-shadow:0 2px 0 #6b5220,0 0 40px rgba(226,193,112,.35),0 6px 30px rgba(0,0,0,.85)}
-.hero .tag{font-size:clamp(19px,2.6vw,26px);color:#e9e2cf;text-shadow:0 2px 12px rgba(0,0,0,.9);margin:0}
-.cards{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:-190px}
-.card{display:flex;flex-direction:column;overflow:hidden;text-decoration:none;color:inherit;transition:transform .2s}
-.card:hover{transform:translateY(-4px)}
-.card .art{position:relative;height:250px;overflow:hidden;border-bottom:1px solid var(--edge)}
-.card .txt{padding:22px 26px 28px;text-align:center;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.card h2{font-size:clamp(25px,3vw,34px);color:var(--gold2)}
-.card p{margin:8px 0 18px;color:#d3ccb9;max-width:420px}
-.art.party{background:url(img/zs/z0.webp) center/cover}
-.art.party::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,16,34,.15),rgba(8,16,34,.7))}
-.art.party img{position:absolute;bottom:-14px;height:112%;width:auto;filter:drop-shadow(0 8px 14px rgba(0,0,0,.7))}
-.art.tri{display:grid;grid-template-columns:repeat(3,1fr)}
-.art.tri div{background-size:cover;background-position:center}
-.art.tri div+div{border-left:2px solid var(--edge)}
-
-.lore6{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.lt{padding:26px 26px 22px}
-.lt .ic{font-size:26px;line-height:1}
-.lt h3{color:var(--gold2);margin:12px 0 8px}
-.lt p{margin:0;color:#cfc7b4;font-size:17px}
-.lt p b{color:var(--gold2);font-weight:500}
-.quote{text-align:center;margin:56px auto 0;max-width:760px}
-.quote blockquote{margin:0;font-size:clamp(22px,3vw,30px);font-style:italic;line-height:1.45}
-.quote b{font-style:normal;font-family:var(--head);color:var(--gold2);letter-spacing:.06em}
-.quote p{color:var(--muted);margin:16px 0 0}
-.game{display:grid;grid-template-columns:1.25fr 1fr;align-items:stretch;overflow:hidden}
-.game .shot{background:url(img/hub.webp) center/cover;min-height:340px}
-.game .txt{padding:36px 38px;display:flex;flex-direction:column;justify-content:center;gap:4px}
-.game .k{font:600 13px var(--head);letter-spacing:.3em;color:var(--gold);text-transform:uppercase}
-.game h3{font-size:clamp(28px,3.4vw,38px);color:var(--gold2);margin:6px 0 6px}
-.game p{margin:0 0 20px;color:#d3ccb9}
-.game .row{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
-@media (max-width:860px){
- .hero{padding:80px 0 120px}
- .cards{grid-template-columns:1fr;margin-top:-80px}
- .card .art{height:210px}
- .lore6{grid-template-columns:1fr 1fr}
- .game{grid-template-columns:1fr}
- .game .shot{min-height:0;aspect-ratio:16/9}
- .game .txt{padding:26px 22px}
-}
-@media (max-width:560px){.lore6{grid-template-columns:1fr}}
-</style>
-</head>
-<body>
-<a class="skip" href="#main">Skip to content</a>
-
-<nav class="nav" aria-label="Main"><div class="wrap">
- <a class="brand" href="./"><svg viewBox="0 0 34 40" aria-hidden="true"><path d="M17 2 31 7v12c0 9-6 15-14 19C9 34 3 28 3 19V7z" fill="#142a52" stroke="#e2c170" stroke-width="2"/><path d="M17 9v22M12 14h10" stroke="#f6e0a0" stroke-width="2.4" stroke-linecap="round"/><path d="M9 19c2 3 5 4 8 4s6-1 8-4" fill="none" stroke="#e2c170" stroke-width="1.6"/></svg>SENTINEL VERSE</a>
- <button class="burger" aria-label="Menu" aria-expanded="false">☰</button>
- <div class="links" data-spy>
-  <a href="#universe">Universe</a><a href="#characters">Characters</a><a href="#lore">Art &amp; Lore</a>
-  <div class="dd"><button aria-expanded="false" aria-haspopup="true">Games</button>
-   <div class="menu frame"><a href="hollowroot/"><span>Hollowroot<small>Sword &amp; sorcery extraction</small></span><span aria-hidden="true">›</span></a></div></div>
- </div>
-</div></nav>
-
-<main id="main">
-<header class="hero">
- <div class="bg" role="img" aria-label="A Sentinel fortress across the drowned causeway of Veilfen Mire"></div>
- <div class="inner wrap">
-  <h1>Sentinel Verse</h1>
-  <div class="orn"><i></i></div>
-  <p class="tag">Worlds connected. Stories worth defending.</p>
- </div>
-</header>
-
-<div class="wrap cards">
- <a class="card frame" href="#universe">
-  <div class="art party">
-   <img src="img/ch/druid.webp" alt="" style="left:6%" loading="lazy">
-   <img src="img/ch/knight.webp" alt="" style="left:31%;z-index:1" loading="lazy">
-   <img src="img/ch/paladin.webp" alt="" style="left:55%" loading="lazy">
-   <img src="img/ch/gem.webp" alt="" style="left:76%" loading="lazy">
-  </div>
-  <div class="txt"><h2>Explore the universe</h2><p>Discover the worlds, people and places of the Sentinel Verse.</p><span class="btn">Begin with the lore <span class="ar"></span></span></div>
- </a>
- <a class="card frame" href="hollowroot/">
-  <div class="art tri"><div style="background-image:url(img/zs/z2.webp);background-position:4% 50%"></div><div style="background-image:url(img/zs/z1.webp);background-position:62% 50%"></div><div style="background-image:url(img/zs/z4.webp);background-position:94% 50%"></div></div>
-  <div class="txt"><h2>Hollowroot</h2><p>A sword-and-sorcery extraction game across five zones, with a fortress to build between runs.</p><span class="btn">Explore the game <span class="ar"></span></span></div>
- </a>
-</div>
-
-<section id="universe"><div class="wrap">
- <div class="sh"><div class="ey">The Universe</div><h2>The Age Before the Sundering</h2><div class="orn"><i></i></div>
-  <p>The first war, fought with steel and pendant-magic, long before the Sundering broke the world apart. These records come from the sealed vaults beneath Sentinel Rise.</p></div>
- <div class="lore6">
-  <article class="lt frame"><div class="ic">🔥</div><h3>The Beacon</h3><p>An energy source, a dimensional anchor and a sacred responsibility. Where a Beacon stands, the faults spread more slowly. Where one falls, the Hollow follow.</p></article>
-  <article class="lt frame"><div class="ic">🏰</div><h3>Sentinel Rise</h3><p>The capital of the Sentinels: a walled hill-town around its first Beacon fire, with a Smithy, Barracks, Siege Workshop and Arcanum. Its guiding belief is <b>United We Rise.</b></p></article>
-  <article class="lt frame"><div class="ic">🛡️</div><h3>The Sentinels</h3><p>The realm's sworn defenders, marching under the wolf-and-sword crest. Champions lead, squads follow, and Outriders range ahead on the beacon roads.</p></article>
-  <article class="lt frame"><div class="ic">⚡</div><h3>The Temporal Faults</h3><p>The first places where time itself has begun to break. A fault swallows the Sentinels caught near it and gives them back wrong.</p></article>
-  <article class="lt frame"><div class="ic">🌑</div><h3>The Hollow</h3><p>What the Hollow claims, it empties. Memory goes first. What remains is habit: patrol routes, drills, a salute raised and never finished.</p></article>
-  <article class="lt frame"><div class="ic">◆</div><h3>Memory-glass</h3><p>Violet crystal that grows where a fault has passed through. The Shard Forge at Sentinel Rise fuses its shards into new powers.</p></article>
- </div>
- <div class="quote">
-  <blockquote>“Stand firm. Bring them home.”<br><b>We stand. Others may live.</b></blockquote>
-  <p>Civilization chooses to endure. It did not survive because it was unstoppable. It survived because its people refused to abandon one another.</p>
- </div>
-</div></section>
-
-<section id="characters" style="padding-top:20px"><div class="wrap">
- <div class="sh"><div class="ey">Characters</div><h2>The Champions of the Rise</h2><div class="orn"><i></i></div>
-  <p>Seventeen champions answer the Beacon: knights and druids, ember-sworn elves, moonlit drow, an orc warchief, a hill troll and a dwarf with a returning axe.</p></div>
- <div class="roster" data-roster="all" style="--cols:6"></div>
-</div></section>
-
-<section id="lore" style="padding-top:20px"><div class="wrap">
- <div class="sh"><div class="ey">Art &amp; Lore</div><h2>From the Hollow Codex</h2><div class="orn"><i></i></div>
-  <p>Every foe in the field has a page in the Library at Sentinel Rise: who it was, what the fault left behind, and how to bring it down.</p></div>
- <div class="gal">
-  <figure class="gi frame"><div class="im"><img src="img/gal/tusk.webp" width="420" height="364" loading="lazy" alt="Old Tusk of Barrow Hill"></div><figcaption>Old Tusk of Barrow Hill<small>Beaconward Fields</small></figcaption></figure>
-  <figure class="gi frame"><div class="im"><img src="img/gal/mother.webp" width="420" height="251" loading="lazy" alt="Mother of the Mire"></div><figcaption>Mother of the Mire<small>Veilfen Mire</small></figcaption></figure>
-  <figure class="gi frame"><div class="im"><img src="img/gal/oak.webp" width="269" height="262" loading="lazy" alt="Oakrend, the First Husk"></div><figcaption>Oakrend, the First Husk<small>Hollowroot Wilds</small></figcaption></figure>
-  <figure class="gi frame"><div class="im"><img src="img/gal/mag.webp" width="373" height="346" loading="lazy" alt="The Unfinished Magistrate"></div><figcaption>The Unfinished Magistrate<small>Cinderforge Approach</small></figcaption></figure>
-  <figure class="gi frame"><div class="im"><img src="img/gal/queen.webp" width="306" height="400" loading="lazy" alt="The Hollow Queen"></div><figcaption>The Hollow Queen<small>Shattered Concord</small></figcaption></figure>
-  <figure class="gi frame"><div class="im cover"><img src="img/gal/drifter.webp" width="932" height="528" loading="lazy" alt="Turnaround of a Hollow Drifter"></div><figcaption>Hollow Drifter<small>Model turnaround</small></figcaption></figure>
- </div>
-</div></section>
-
-<section id="games" style="padding-top:20px"><div class="wrap">
- <div class="sh"><div class="ey">Games</div><h2>Play in the Sentinel Verse</h2><div class="orn"><i></i></div></div>
- <article class="game frame">
-  <div class="shot" role="img" aria-label="Sentinel Rise: choosing a champion before an expedition"></div>
-  <div class="txt">
-   <div class="k">Free · In your browser</div>
-   <h3>Hollowroot</h3>
-   <p>Lead a Sentinel champion from Beaconward Fields to the Shattered Concord. Cut down the Hollow, fill your pack, reach a Recall Anchor alive, and build Sentinel Rise between runs.</p>
-   <div class="row"><a class="btn play" href="play/">▶ Play now</a><a class="btn" href="hollowroot/">Game page <span class="ar"></span></a></div>
-  </div>
- </article>
-</div></section>
-</main>
-
-<footer><div class="wrap">
- <div class="lined">Sentinel Verse · United We Rise</div>
- <p>Hollowroot runs on desktop and phone · No download, no account · Progress saves in your browser</p>
-</div></footer>
-
-<script src="site.js"></script>
-</body>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Sentinel Verse | Sentinel Verse</title>
+    <meta name="description" content="Explore Sentinel Rise, its champions and the five zones of Hollowroot.">
+    <meta property="og:title" content="Sentinel Verse">
+    <meta property="og:image" content="https://sentinel-verse.hcparker115.workers.dev/img/sentinel-rise.webp">
+    <meta property="og:description" content="Explore Sentinel Rise, its champions and the five zones of Hollowroot.">
+    <meta name="theme-color" content="#10141a">
+    <link rel="icon" href="img/lore/sentinels.webp">
+    <link rel="stylesheet" href="assets/site.css">
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="top">
+      <div class="bound bar">
+        <a class="brand" href="index.html">
+          <img src="img/lore/sentinels.webp" alt="">Sentinel Verse</a>
+        <nav class="links" aria-label="Main">
+          <a class="" href="index.html#universe">Universe</a>
+          <a class="" href="index.html#characters">Champions</a>
+          <a class="" href="archive.html">Art archive</a>
+          <a class="" href="hollowroot/index.html">Hollowroot</a>
+          <a class="game-link" href="play/">Play Hollowroot ↗</a>
+        </nav>
+      </div>
+    </header>
+    <main id="main">
+      <section class="hero">
+        <img src="img/sentinel-rise.webp" width="1672" height="941" alt="Amber Beacon Over Sentinel Rise — Dusk over the capital">
+        <div class="bound">
+          <p class="k">The age before the Sundering</p>
+          <h1>Sentinel Verse</h1>
+          <p class="lead">Worlds connected. Stories worth defending.</p>
+          <div class="actions">
+            <a class="btn" href="art/amber-beacon.html">Enter Sentinel Rise</a>
+            <a class="btn alt" href="hollowroot/index.html">Explore Hollowroot</a>
+          </div>
+        </div>
+      </section>
+      <div class="bound end">
+        <section class="block" id="universe">
+          <div class="section-head">
+            <h2>The universe</h2>
+          </div>
+          <div class="grid ">
+            <a class="tile square" href="art/lore-beacon.html">
+              <img src="img/lore/beacon.webp" width="240" height="240" alt="The Beacon — Pre-Sundering record" loading="lazy">
+              <span>The Beacon<small>Pre-Sundering record</small>
+              </span>
+            </a>
+            <a class="tile square" href="art/lore-sentinel-rise.html">
+              <img src="img/lore/sentinel-rise.webp" width="240" height="240" alt="Sentinel Rise — Pre-Sundering record" loading="lazy">
+              <span>Sentinel Rise<small>Pre-Sundering record</small>
+              </span>
+            </a>
+            <a class="tile square" href="art/lore-sentinels.html">
+              <img src="img/lore/sentinels.webp" width="240" height="240" alt="The Sentinels — Pre-Sundering record" loading="lazy">
+              <span>The Sentinels<small>Pre-Sundering record</small>
+              </span>
+            </a>
+            <a class="tile square" href="art/lore-temporal-faults.html">
+              <img src="img/lore/temporal-faults.webp" width="240" height="240" alt="The Temporal Faults — Pre-Sundering record" loading="lazy">
+              <span>The Temporal Faults<small>Pre-Sundering record</small>
+              </span>
+            </a>
+            <a class="tile square" href="art/lore-hollow.html">
+              <img src="img/lore/hollow.webp" width="240" height="240" alt="The Hollow — Pre-Sundering record" loading="lazy">
+              <span>The Hollow<small>Pre-Sundering record</small>
+              </span>
+            </a>
+            <a class="tile square" href="art/lore-memory-glass.html">
+              <img src="img/lore/memory-glass.webp" width="240" height="240" alt="Memory-glass — Pre-Sundering record" loading="lazy">
+              <span>Memory-glass<small>Pre-Sundering record</small>
+              </span>
+            </a>
+          </div>
+        </section>
+        <section class="block" id="games">
+          <div class="section-head">
+            <h2>Hollowroot</h2>
+          </div>
+          <section class="hero">
+            <img src="img/zs/z2.webp" width="720" height="358" alt="Hollowroot Wilds — Expedition zone">
+            <div class="bound">
+              <p class="k">Sword &amp; sorcery extraction</p>
+              <h3 style="font-size:3rem">Into the Wilds</h3>
+              <p class="lead">Lead a champion, recruit a squad and reach a Recall Anchor before the zone overwhelms you.</p>
+              <div class="actions">
+                <a class="btn" href="hollowroot/index.html">Visit the game page</a>
+              </div>
+            </div>
+          </section>
+        </section>
+        <section class="block" id="characters">
+          <div class="section-head">
+            <h2>Champions of the Rise</h2>
+          </div>
+          <div class="grid portraits">
+            <a class="tile square" href="art/aldric-portrait.html">
+              <img src="img/pt/knight.webp" width="256" height="256" alt="Aldric — Bastion Knight" loading="lazy">
+              <span>Aldric<small>Bastion Knight</small>
+              </span>
+            </a>
+            <a class="tile square" href="art/sylra-portrait.html">
+              <img src="img/pt/druid.webp" width="256" height="256" alt="Sylra — Thornwarden" loading="lazy">
+              <span>Sylra<small>Thornwarden</small>
+              </span>
+            </a>
+            <a class="tile square" href="art/solenne-portrait.html">
+              <img src="img/pt/paladin.webp" width="256" height="256" alt="Solenne — Sunblade" loading="lazy">
+              <span>Solenne<small>Sunblade</small>
+              </span>
+            </a>
+            <a class="tile square" href="art/corvin-portrait.html">
+              <img src="img/pt/gem.webp" width="256" height="256" alt="Corvin — Gemguard Battlemage" loading="lazy">
+              <span>Corvin<small>Gemguard Battlemage</small>
+              </span>
+            </a>
+            <a class="tile square" href="art/gorrak-portrait.html">
+              <img src="img/pt/orc.webp" width="256" height="256" alt="Gorrak — Orc Warchief" loading="lazy">
+              <span>Gorrak<small>Orc Warchief</small>
+              </span>
+            </a>
+            <a class="tile square" href="art/brakka-portrait.html">
+              <img src="img/pt/troll.webp" width="256" height="256" alt="Brakka — Hill Troll" loading="lazy">
+              <span>Brakka<small>Hill Troll</small>
+              </span>
+            </a>
+            <a class="tile square" href="art/caelen-portrait.html">
+              <img src="img/pt/r_knight.webp" width="256" height="256" alt="Caelen — Emberguard Knight" loading="lazy">
+              <span>Caelen<small>Emberguard Knight</small>
+              </span>
+            </a>
+            <a class="tile square" href="art/ilyra-portrait.html">
+              <img src="img/pt/r_archer.webp" width="256" height="256" alt="Ilyra — Ember Archer" loading="lazy">
+              <span>Ilyra<small>Ember Archer</small>
+              </span>
+            </a>
+            <a class="tile square" href="art/sera-portrait.html">
+              <img src="img/pt/r_rogue.webp" width="256" height="256" alt="Sera — Cinder Blade" loading="lazy">
+              <span>Sera<small>Cinder Blade</small>
+              </span>
+            </a>
+            <a class="tile square" href="art/vaelor-portrait.html">
+              <img src="img/pt/r_mage.webp" width="256" height="256" alt="Vaelor — Pyre Magus" loading="lazy">
+              <span>Vaelor<small>Pyre Magus</small>
+              </span>
+            </a>
+            <a class="tile square" href="art/aurelian-portrait.html">
+              <img src="img/pt/r_warden.webp" width="256" height="256" alt="Aurelian — Ember Warden" loading="lazy">
+              <span>Aurelian<small>Ember Warden</small>
+              </span>
+            </a>
+            <a class="tile square" href="art/thessaly-portrait.html">
+              <img src="img/pt/b_archer.webp" width="256" height="256" alt="Thessaly — Moonlit Ranger" loading="lazy">
+              <span>Thessaly<small>Moonlit Ranger</small>
+              </span>
+            </a>
+            <a class="tile square" href="art/vex-portrait.html">
+              <img src="img/pt/b_rogue.webp" width="256" height="256" alt="Vex — Shadow Duelist" loading="lazy">
+              <span>Vex<small>Shadow Duelist</small>
+              </span>
+            </a>
+            <a class="tile square" href="art/lunara-portrait.html">
+              <img src="img/pt/b_mage.webp" width="256" height="256" alt="Lunara — Star Sorceress" loading="lazy">
+              <span>Lunara<small>Star Sorceress</small>
+              </span>
+            </a>
+            <a class="tile square" href="art/ser-orrin-portrait.html">
+              <img src="img/pt/b_knight.webp" width="256" height="256" alt="Ser Orrin — Moonguard Knight" loading="lazy">
+              <span>Ser Orrin<small>Moonguard Knight</small>
+              </span>
+            </a>
+            <a class="tile square" href="art/maerith-portrait.html">
+              <img src="img/pt/b_queen.webp" width="256" height="256" alt="Maerith — Court Queen" loading="lazy">
+              <span>Maerith<small>Court Queen</small>
+              </span>
+            </a>
+            <a class="tile square" href="art/dorin-portrait.html">
+              <img src="img/pt/b_dwarf.webp" width="256" height="256" alt="Dorin — Stonebeard Axeman" loading="lazy">
+              <span>Dorin<small>Stonebeard Axeman</small>
+              </span>
+            </a>
+          </div>
+        </section>
+        <section class="block" id="lore">
+          <div class="section-head">
+            <h2>From the Hollow Codex</h2>
+            <a class="" href="archive.html">All artwork →</a>
+          </div>
+          <div class="grid ">
+            <a class="tile square" href="art/old-tusk-of-barrow-hill.html">
+              <img src="img/gal/tusk.webp" width="508" height="508" alt="Old Tusk of Barrow Hill — Beaconward Fields" loading="lazy">
+              <span>Old Tusk of Barrow Hill<small>Beaconward Fields</small>
+              </span>
+            </a>
+            <a class="tile square" href="art/mother-of-the-mire.html">
+              <img src="img/gal/mother.webp" width="508" height="508" alt="Mother of the Mire — Veilfen Mire" loading="lazy">
+              <span>Mother of the Mire<small>Veilfen Mire</small>
+              </span>
+            </a>
+            <a class="tile square" href="art/oakrend-the-first-husk.html">
+              <img src="img/gal/oak.webp" width="508" height="508" alt="Oakrend, the First Husk — Hollowroot Wilds" loading="lazy">
+              <span>Oakrend, the First Husk<small>Hollowroot Wilds</small>
+              </span>
+            </a>
+            <a class="tile square" href="art/the-unfinished-magistrate.html">
+              <img src="img/gal/mag.webp" width="508" height="508" alt="The Unfinished Magistrate — Cinderforge Approach" loading="lazy">
+              <span>The Unfinished Magistrate<small>Cinderforge Approach</small>
+              </span>
+            </a>
+            <a class="tile square" href="art/the-hollow-queen.html">
+              <img src="img/gal/queen.webp" width="508" height="508" alt="The Hollow Queen — Shattered Concord" loading="lazy">
+              <span>The Hollow Queen<small>Shattered Concord</small>
+              </span>
+            </a>
+            <a class="tile square" href="art/hollow-drifter.html">
+              <img src="img/gal/drifter.webp" width="508" height="508" alt="Hollow Drifter — Model turnaround" loading="lazy">
+              <span>Hollow Drifter<small>Model turnaround</small>
+              </span>
+            </a>
+          </div>
+        </section>
+      </div>
+    </main>
+    <footer class="foot">
+      <div class="bound">
+        <span>Sentinel Verse · United We Rise</span>
+        <a class="" href="archive.html">Browse the art archive</a>
+      </div>
+    </footer>
+  </body>
 </html>

@@ -4,12 +4,10 @@
   Cache-Control: public, max-age=604800
 /img/*
   Cache-Control: public, max-age=604800
-# Pages, the stylesheet and the script always revalidate, so a new deploy shows up right away.
+# Pages and the stylesheet always revalidate, so a new deploy shows up right away.
 /*.html
   Cache-Control: public, max-age=0, must-revalidate
-/style.css
-  Cache-Control: public, max-age=0, must-revalidate
-/site.js
+/assets/*
   Cache-Control: public, max-age=0, must-revalidate
 /
   Cache-Control: public, max-age=0, must-revalidate
