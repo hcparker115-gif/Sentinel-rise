@@ -19,7 +19,8 @@ Serve the page over HTTP; opening it as a file won't load the art and music.
 src/            game source; build.py joins it into one page
 assets/         art, sprites, atlases and music the game loads, plus raw frames kept for re-packing
 deploy/         files.txt (the 375 files the live game ships), stage.py, and site.py (builds the website)
-site/           the website: Sentinel Verse home page, Hollowroot page (hollowroot/), images,
+site/           the website: Sentinel Verse home, Hollowroot page, art archive (archive.html, art/),
+                illustrated Beacon Gate / Codex / Map (gate/, codex/, map/), painted art (img/),
                 play/party-net.js (party rooms for the site's game)
 worker/         Cloudflare Worker for the site: static files plus the party-room relay (wrangler.jsonc)
 tools/qa/       Playwright test scripts

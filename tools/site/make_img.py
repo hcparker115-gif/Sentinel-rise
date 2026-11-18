@@ -9,9 +9,13 @@ Writes:
   img/zs/z0..z4.webp painted zone banners (from assets/w/camp_zart.webp)
   img/gal/*.webp     bestiary art for the gallery (from the Library atlases)
 The gameplay screenshots (z0..z4, hub, map, og) are real captures and are not made here.
+
+Since the 2026-11 redesign the site uses hand-painted versions of these pictures (same characters, painted
+backgrounds), so existing files are left alone. Pass --force to overwrite them with fresh cut-outs from assets/.
 """
-import os
+import os, sys
 from PIL import Image
+FORCE = '--force' in sys.argv
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 A = lambda *p: os.path.join(ROOT, 'assets', *p)
@@ -23,6 +27,8 @@ HEROES = FREE + ['orc', 'troll', 'r_knight', 'r_archer', 'r_rogue', 'r_mage', 'r
 
 def save(im, *p, q=86):
     path = os.path.join(OUT, *p)
+    if os.path.exists(path) and not FORCE:
+        return
     os.makedirs(os.path.dirname(path), exist_ok=True)
     im.save(path, 'WEBP', quality=q, method=6)
 
