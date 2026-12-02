@@ -59,7 +59,7 @@ struct HiveDef {
 };
 
 struct StructDef {
-	std::string id, group, kind, name, key, desc, fire, prefer, look_c;
+	std::string id, group, kind, name, key, desc, fire, prefer, look_c, look_g;
 	double cost = 0, hp = 0, buildTime = 1, w = 1, h = 1, level = 1;
 	bool blocks = false, friendly = false;
 	double range = UNDEF, dmg = UNDEF, rate = UNDEF, slow = UNDEF, pierce = UNDEF, splash = UNDEF, chain = UNDEF,

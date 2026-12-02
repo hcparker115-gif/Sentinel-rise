@@ -7,7 +7,7 @@ A full remake of the Sentinel Rise web game on Godot 4.5+, with the heavy system
 
 | Part | State |
 |---|---|
-| Content tables (units, Hive, structures, gear, synergies, heroes, mutations, combos, maps) | exported: `data/content.json` |
+| Content tables (units, Hive, structures, gear, synergies, heroes, mutations, combos, maps) | exported: `game/data/content.json` |
 | World generation: 10 layouts, districts, airlifts, fractures, civilian placement | ported to C++: **20/20 maps identical to the original** |
 | Mission sim, meta screens | in progress |
 

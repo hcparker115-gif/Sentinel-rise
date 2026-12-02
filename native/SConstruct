@@ -1,0 +1,14 @@
+#!/usr/bin/env python
+# Sentinel native module. `scons` builds the GDExtension into ../game/addons/sentinel/bin/.
+# godot-cpp is not vendored: point GODOT_CPP at a checkout of tag godot-4.5-stable
+# (default: ../../forge/godot-cpp).
+import os
+
+godot_cpp = os.environ.get("GODOT_CPP", os.path.join("..", "..", "forge", "godot-cpp"))
+env = SConscript(os.path.join(godot_cpp, "SConstruct"))
+env.Append(CPPPATH=["src"])
+
+sources = Glob("src/world/*.cpp") + Glob("src/sim/*.cpp") + Glob("src/godot/*.cpp")
+suffix = env["suffix"]
+lib = env.SharedLibrary(f"../game/addons/sentinel/bin/libsentinel{suffix}{env['SHLIBSUFFIX']}", sources)
+Default(lib)

@@ -3,3 +3,6 @@ native/third_party/
 .godot/
 *.o
 *.os
+game/addons/sentinel/bin/
+game/.godot/
+.sconsign.dblite

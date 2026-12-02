@@ -1,0 +1,586 @@
+#include "mission.h"
+
+#include <godot_cpp/classes/file_access.hpp>
+#include <godot_cpp/classes/theme_db.hpp>
+#include <godot_cpp/classes/time.hpp>
+#include <godot_cpp/core/class_db.hpp>
+#include <godot_cpp/variant/utility_functions.hpp>
+
+#include <cmath>
+
+using namespace godot;
+
+namespace sentinel {
+
+namespace {
+
+std::shared_ptr<Content> g_content;
+
+std::string S_(const String &s) { return std::string(s.utf8().get_data()); }
+String G_(const std::string &s) { return String::utf8(s.c_str()); }
+
+std::vector<int> ids_of(const PackedInt32Array &a) {
+	std::vector<int> o;
+	o.reserve(size_t(a.size()));
+	for (int64_t i = 0; i < a.size(); i++) o.push_back(a[i]);
+	return o;
+}
+
+Variant num(double v) { return v == v ? Variant(v) : Variant(); }  // NaN (undefined) -> null
+
+PackedStringArray strings(const std::vector<std::string> &v) {
+	PackedStringArray o;
+	for (auto &s : v) o.push_back(G_(s));
+	return o;
+}
+
+} // namespace
+
+SentinelMission::SentinelMission() {}
+SentinelMission::~SentinelMission() {
+	ctx.release();
+	mini_ctx.release();
+}
+
+bool SentinelMission::load_content(const String &path) {
+	Ref<FileAccess> f = FileAccess::open(path, FileAccess::READ);
+	if (f.is_null()) {
+		UtilityFunctions::push_error("SentinelMission: cannot open ", path);
+		return false;
+	}
+	const PackedByteArray bytes = f->get_buffer(int64_t(f->get_length()));
+	const std::string text(reinterpret_cast<const char *>(bytes.ptr()), size_t(bytes.size()));
+	auto c = std::make_shared<Content>();
+	c->load(json::parse(text));
+	g_content = c;
+	return true;
+}
+
+int SentinelMission::mission_count() { return g_content ? int(g_content->missions.size()) : 0; }
+
+Dictionary SentinelMission::mission_info(int i) {
+	Dictionary d;
+	if (!g_content || i < 0 || i >= mission_count()) return d;
+	const MissionDef &m = g_content->missions[size_t(i)];
+	d["index"] = i;
+	d["id"] = G_(m.id);
+	d["name"] = G_(m.name);
+	d["place"] = G_(m.place);
+	d["layout"] = G_(m.layout);
+	d["who"] = G_(m.who);
+	d["line"] = G_(m.line);
+	d["brief"] = G_(m.brief);
+	d["w"] = m.w;
+	d["h"] = m.h;
+	d["slots"] = m.slots;
+	d["diff"] = num(m.diff);
+	Array stages;
+	for (auto &s : m.stages) {
+		Dictionary sd;
+		sd["civs"] = s.civs;
+		sd["fractures"] = s.fractures;
+		sd["budget"] = s.budget;
+		stages.push_back(sd);
+	}
+	d["stages"] = stages;
+	Dictionary mix;
+	for (auto &kv : m.mix) mix[G_(kv.first)] = kv.second;
+	d["mix"] = mix;
+	return d;
+}
+
+void SentinelMission::setup(int mi, const PackedStringArray &squads, int level, double supply, const Dictionary &upgrades) {
+	if (!g_content) {
+		UtilityFunctions::push_error("SentinelMission: call load_content() first");
+		return;
+	}
+	ERR_FAIL_INDEX(mi, mission_count());
+	std::vector<std::string> sq;
+	for (int64_t i = 0; i < squads.size(); i++) sq.push_back(S_(squads[i]));
+	std::unordered_map<std::string, double> up;
+	const Array keys = upgrades.keys();
+	for (int64_t i = 0; i < keys.size(); i++) up[S_(String(keys[i]))] = double(upgrades[keys[i]]);
+	sim = std::make_unique<Sim>();
+	sim->init(*g_content, g_content->missions[size_t(mi)], sq, level, supply, up);
+	view.bake(*sim);
+	// Opening camera, as the original's mission screen sets it.
+	const Sim::Zone a = sim->rally();
+	view.cam = {a.x + a.w / 2.0, a.y + a.h / 2.0 - (sim->map.layout == "gatefield" ? 30 : 0), 0.25};
+	if (sim->map.layout == "harbor") view.cam.x += 40;
+	ui = ViewUI();
+	paused = false;
+}
+
+void SentinelMission::advance(double i) {
+	if (!sim || paused || !sim->outcome.empty()) {
+		last_substeps = 0;
+		return;
+	}
+	const uint64_t t0 = Time::get_singleton()->get_ticks_usec();
+	i = std::min(0.05, i);
+	const double l = i * speed;
+	const int u = std::max(1, int(std::ceil(l / 0.06)));
+	sim->flowEvery = std::max(1.5, 0.6 * speed);
+	int m = 0;
+	for (; m < u; m++) {
+		sim->tick(l / u);
+		if ((Time::get_singleton()->get_ticks_usec() - t0) / 1000.0 > 14 && m < u - 1) {
+			m++;
+			break;
+		}
+	}
+	last_substeps = m;
+	sim_ms = (Time::get_singleton()->get_ticks_usec() - t0) / 1000.0;
+}
+
+void SentinelMission::tick_fixed(double dt) {
+	if (sim) sim->tick(dt);
+}
+
+String SentinelMission::can_build(const String &type, int x, int y) { return sim ? G_(sim->can_build(S_(type), x, y)) : "no mission"; }
+String SentinelMission::build(const String &type, int x, int y) { return sim ? G_(sim->build(S_(type), x, y)) : "no mission"; }
+int SentinelMission::build_line(const String &type, int x0, int y0, int x1, int y1) {
+	return sim ? sim->build_line(S_(type), x0, y0, x1, y1) : 0;
+}
+bool SentinelMission::sell(int x, int y) { return sim && sim->sell(x, y); }
+String SentinelMission::start() { return sim ? G_(sim->start()) : "no mission"; }
+int SentinelMission::move(const PackedInt32Array &ids, double x, double y, bool amove) {
+	return sim ? sim->move(ids_of(ids), x, y, amove) : 0;
+}
+void SentinelMission::attack(const PackedInt32Array &ids, int enemy) {
+	if (sim) sim->attack(ids_of(ids), enemy);
+}
+void SentinelMission::hold(const PackedInt32Array &ids) {
+	if (sim) sim->hold(ids_of(ids));
+}
+String SentinelMission::jump(const PackedInt32Array &ids, double x, double y) { return sim ? G_(sim->jump(ids_of(ids), x, y)) : "no mission"; }
+String SentinelMission::airdrop(const PackedInt32Array &ids, double x, double y) {
+	return sim ? G_(sim->airdrop(ids_of(ids), x, y)) : "no mission";
+}
+String SentinelMission::train(int s, const String &type) { return sim ? G_(sim->train(s, S_(type))) : "no mission"; }
+String SentinelMission::ability(int u, double x, double y) { return sim ? G_(sim->ability(u, x, y)) : "no mission"; }
+String SentinelMission::power(const String &type, double x, double y) { return sim ? G_(sim->power(S_(type), x, y)) : "no mission"; }
+String SentinelMission::refit(const PackedInt32Array &ids, const String &type) {
+	return sim ? G_(sim->refit(ids_of(ids), S_(type))) : "no mission";
+}
+
+Dictionary SentinelMission::state() {
+	Dictionary d;
+	if (!sim) return d;
+	Sim &g = *sim;
+	d["t"] = g.t;
+	d["supply"] = g.supply;
+	d["stage"] = g.stage;
+	d["stages"] = int(g.m.stages.size());
+	d["phase"] = g.battle ? "battle" : "plan";
+	d["outcome"] = G_(g.outcome);
+	d["lose_reason"] = G_(g.loseReason);
+	d["level"] = g.level;
+	d["kills"] = int64_t(g.kills);
+	d["stage_kills"] = int64_t(g.stageKills);
+	d["evacuated"] = int64_t(g.evacuated);
+	d["fractured"] = int64_t(g.fractured);
+	d["mutated"] = int64_t(g.mutated);
+	d["hive_n"] = g.hiveN;
+	d["loot"] = g.loot;
+	d["wave_end"] = g.waveEnd;
+	d["wave_length"] = g.wave_length();
+	d["battle_t"] = g.battleT;
+	d["army"] = g.army_size();
+	d["jump_cd"] = g.jumpCd;
+	d["drop_cd"] = g.dropCd;
+	Dictionary air;
+	for (auto &kv : g.airCd) air[G_(kv.first)] = kv.second;
+	d["air_cd"] = air;
+	const Sim::EvacHp e = g.evac_hp();
+	d["evac_hp"] = e.hp;
+	d["evac_max"] = e.max;
+	const Sim::Census c = g.census();
+	Dictionary cd;
+	cd["total"] = int64_t(c.total);
+	cd["idle"] = int64_t(c.idle);
+	cd["flee"] = int64_t(c.flee);
+	cd["shelter"] = int64_t(c.shelter);
+	cd["saved"] = int64_t(c.saved);
+	cd["dead"] = int64_t(c.dead);
+	cd["saved_all"] = int64_t(c.savedAll);
+	d["census"] = cd;
+	d["genome"] = strings(g.genome);
+	d["enemies"] = int(g.enemies.size());
+	d["civ_groups"] = int(g.civs.size());
+	d["fires"] = int(g.fires.snapshot().size());
+	d["log_total"] = int64_t(g.log_total);
+	Array res;
+	for (auto &r : g.results) {
+		Dictionary rd;
+		rd["civs"] = int64_t(r.civs);
+		rd["evacuated"] = int64_t(r.evacuated);
+		rd["sheltered"] = int64_t(r.sheltered);
+		rd["fractured"] = int64_t(r.fractured);
+		rd["kills"] = int64_t(r.kills);
+		res.push_back(rd);
+	}
+	d["results"] = res;
+	return d;
+}
+
+Array SentinelMission::units() {
+	Array a;
+	if (!sim) return a;
+	for (auto &up : sim->units) {
+		const Unit &u = *up;
+		const UnitDef &def = sim->X(u.type);
+		Dictionary d;
+		d["id"] = u.id;
+		d["type"] = G_(u.type);
+		d["name"] = G_(def.name);
+		d["x"] = u.x;
+		d["y"] = u.y;
+		d["hp"] = u.hp;
+		d["max_hp"] = u.maxHp;
+		d["hero"] = def.hero;
+		d["air"] = !std::isnan(u.air);
+		d["hold"] = u.hold;
+		d["amove"] = u.amove;
+		d["ability_cd"] = u.abilityCd;
+		d["has_ability"] = def.has_ability;
+		d["ability"] = G_(def.ability.name);
+		d["kit_color"] = def.kit ? G_(def.kit->color) : String();
+		d["respawn_at"] = num(u.respawnAt);
+		a.push_back(d);
+	}
+	return a;
+}
+
+Array SentinelMission::structures() {
+	Array a;
+	if (!sim) return a;
+	for (auto &sp : sim->structs) {
+		const Structure &s = *sp;
+		Dictionary d;
+		d["id"] = s.id;
+		d["type"] = G_(s.type);
+		d["tx"] = s.tx;
+		d["ty"] = s.ty;
+		d["w"] = s.w;
+		d["h"] = s.h;
+		d["hp"] = s.hp;
+		d["max_hp"] = s.maxHp;
+		d["built"] = s.built;
+		d["prog"] = s.prog;
+		d["queue"] = strings(s.queue);
+		d["preset"] = s.preset;
+		d["roof"] = s.roof;
+		a.push_back(d);
+	}
+	return a;
+}
+
+Array SentinelMission::log_since(int index) {
+	Array a;
+	if (!sim) return a;
+	const int64_t first = int64_t(sim->log_total) - int64_t(sim->log.size());
+	for (int64_t i = std::max<int64_t>(index, first); i < int64_t(sim->log_total); i++) {
+		const LogLine &l = sim->log[size_t(i - first)];
+		Dictionary d;
+		d["index"] = i;
+		d["t"] = l.t;
+		d["text"] = G_(l.text);
+		d["kind"] = G_(l.kind);
+		a.push_back(d);
+	}
+	return a;
+}
+
+PackedInt32Array SentinelMission::units_in_rect(Rect2 r) {
+	PackedInt32Array o;
+	if (!sim) return o;
+	const Rect2 a = r.abs();
+	for (auto &u : sim->units)
+		if (u->hp > 0 && std::isnan(u->air) && a.has_point(Vector2(u->x, u->y))) o.push_back(u->id);
+	return o;
+}
+
+int SentinelMission::unit_at(Vector2 p, double radius) {
+	if (!sim) return -1;
+	int best = -1;
+	double bd = radius;
+	for (auto &u : sim->units) {
+		if (u->hp <= 0) continue;
+		const double d = std::hypot(u->x - p.x, u->y - p.y);
+		if (d < bd) {
+			bd = d;
+			best = u->id;
+		}
+	}
+	return best;
+}
+
+int SentinelMission::enemy_at(Vector2 p, double radius) {
+	if (!sim) return -1;
+	int best = -1;
+	double bd = 1e18;
+	for (auto &e : sim->enemies) {
+		const double r = e->fracture ? 3 : radius + e->def.radius * (1 + std::sqrt(e->n) * 0.22);
+		const double d = std::hypot(e->x - p.x, e->y - p.y);
+		if (d < r && d < bd) {
+			bd = d;
+			best = e->id;
+		}
+	}
+	return best;
+}
+
+int SentinelMission::structure_at(int x, int y) {
+	if (!sim) return -1;
+	for (auto &s : sim->structs)
+		if (x >= s->tx && x < s->tx + s->w && y >= s->ty && y < s->ty + s->h) return s->id;
+	const int r = sim->roof_at(x, y);
+	if (r >= 0)
+		for (auto &s : sim->structs)
+			if (s->roof == r) return s->id;
+	return -1;
+}
+
+int SentinelMission::roof_at(int x, int y) { return sim ? sim->roof_at(x, y) : -1; }
+
+Dictionary SentinelMission::unit_def(const String &type) {
+	Dictionary d;
+	if (!sim) return d;
+	const UnitDef &u = sim->X(S_(type));
+	d["id"] = G_(u.id);
+	d["name"] = G_(u.name);
+	d["role"] = G_(u.role);
+	d["desc"] = G_(u.desc);
+	d["color"] = G_(u.color);
+	d["hp"] = u.hp;
+	d["speed"] = u.speed;
+	d["range"] = u.range;
+	d["dmg"] = u.dmg;
+	d["rate"] = u.rate;
+	d["cost"] = u.cost;
+	d["hero"] = u.hero;
+	d["train"] = num(u.train);
+	d["squad"] = num(u.squad);
+	d["min_range"] = num(u.minRange);
+	d["has_ability"] = u.has_ability;
+	d["ability"] = G_(u.ability.name);
+	d["ability_desc"] = G_(u.ability.desc);
+	d["ability_cd"] = u.ability.cd;
+	return d;
+}
+
+Dictionary SentinelMission::struct_def(const String &type) {
+	Dictionary d;
+	if (!sim) return d;
+	const StructDef &s = sim->S(S_(type));
+	d["id"] = G_(s.id);
+	d["name"] = G_(s.name);
+	d["group"] = G_(s.group);
+	d["kind"] = G_(s.kind);
+	d["key"] = G_(s.key);
+	d["desc"] = G_(s.desc);
+	d["cost"] = s.cost;
+	d["hp"] = s.hp;
+	d["build_time"] = s.buildTime;
+	d["w"] = s.w;
+	d["h"] = s.h;
+	d["level"] = s.level;
+	d["range"] = num(s.range);
+	d["dmg"] = num(s.dmg);
+	d["trains"] = strings(s.trains);
+	return d;
+}
+
+Array SentinelMission::buildable() {
+	Array a;
+	if (!sim) return a;
+	for (auto &id : g_content->struct_order) {
+		const StructDef &s = sim->S(id);
+		if (s.level > sim->level) continue;
+		a.push_back(G_(id));
+	}
+	return a;
+}
+
+Dictionary SentinelMission::map_info() {
+	Dictionary d;
+	if (!sim) return d;
+	d["w"] = sim->map.w;
+	d["h"] = sim->map.h;
+	d["layout"] = G_(sim->map.layout);
+	d["buildings"] = int(sim->map.buildings.size());
+	return d;
+}
+
+Dictionary SentinelMission::rally() {
+	Dictionary d;
+	if (!sim) return d;
+	const Sim::Zone z = sim->rally();
+	d["x"] = z.x;
+	d["y"] = z.y;
+	d["w"] = z.w;
+	d["h"] = z.h;
+	d["name"] = G_(z.name);
+	return d;
+}
+
+int64_t SentinelMission::checksum() { return sim ? int64_t(sim->checksum()) : 0; }
+
+Vector2 SentinelMission::screen_to_world(Vector2 p) const {
+	const Pt2 w = view.screen_to_world(p.x, p.y);
+	return Vector2(w.x, w.y);
+}
+
+Vector2 SentinelMission::world_to_screen(Vector2 p) const {
+	const Pt2 s = view.world_to_screen(p.x, p.y);
+	return Vector2(s.x, s.y);
+}
+
+void SentinelMission::set_selection(const PackedInt32Array &ids) {
+	ui.sel.clear();
+	for (int64_t i = 0; i < ids.size(); i++) ui.sel.insert(ids[i]);
+}
+
+void SentinelMission::set_ghost(const String &type, int tx, int ty, bool ok) {
+	ui.has_ghost = true;
+	ui.ghost_type = S_(type);
+	ui.ghost_tx = tx;
+	ui.ghost_ty = ty;
+	ui.ghost_ok = ok;
+}
+
+void SentinelMission::set_line(const String &type, const Array &tiles) {
+	ui.has_line = true;
+	ui.line_type = S_(type);
+	ui.line.clear();
+	for (int64_t i = 0; i < tiles.size(); i++) {
+		const Vector3i v = tiles[i];
+		ui.line.push_back({v.x, v.y, v.z != 0});
+	}
+}
+
+void SentinelMission::set_air(const String &type, Vector2 at) {
+	ui.has_air = true;
+	ui.air_type = S_(type);
+	ui.air_x = at.x;
+	ui.air_y = at.y;
+}
+
+void SentinelMission::set_box(Rect2 r) {
+	const Rect2 a = r.abs();
+	ui.has_box = true;
+	ui.box_x0 = a.position.x;
+	ui.box_y0 = a.position.y;
+	ui.box_x1 = a.position.x + a.size.x;
+	ui.box_y1 = a.position.y + a.size.y;
+}
+
+void SentinelMission::set_minimap(Control *node) { minimap_id = node ? ObjectID(node->get_instance_id()) : ObjectID(); }
+
+Dictionary SentinelMission::stats() {
+	Dictionary d;
+	d["sim_ms"] = sim_ms;
+	d["draw_ms"] = draw_ms;
+	d["substeps"] = last_substeps;
+	d["draw_commands"] = ctx.commands;
+	d["canvas_items"] = ctx.items_used();
+	d["chunks_baked"] = view.chunks_baked;
+	d["chunk_bake_ms"] = view.bake_ms;
+	return d;
+}
+
+void SentinelMission::_process(double delta) {
+	if (!sim) return;
+	const uint64_t t0 = Time::get_singleton()->get_ticks_usec();
+	const Rect2 vp = get_viewport_rect();
+	view.width = vp.size.x;
+	view.height = vp.size.y;
+	Ref<Font> font = ThemeDB::get_singleton()->get_fallback_font();
+	ctx.begin(get_canvas_item(), font);
+	view.draw(ctx, *sim, ui, draw_dt > 0 ? draw_dt : std::min(0.05, delta));
+	ctx.end();
+	if (minimap_id.is_valid()) {
+		Control *mm = Object::cast_to<Control>(ObjectDB::get_instance(minimap_id));
+		if (mm) {
+			mini_ctx.begin(mm->get_canvas_item(), font);
+			const Vector2 sz = mm->get_size();
+			view.minimap(mini_ctx, *sim, sz.x, sz.y);
+			mini_ctx.end();
+		}
+	}
+	draw_ms = (Time::get_singleton()->get_ticks_usec() - t0) / 1000.0;
+}
+
+void SentinelMission::_bind_methods() {
+	ClassDB::bind_static_method("SentinelMission", D_METHOD("load_content", "path"), &SentinelMission::load_content);
+	ClassDB::bind_static_method("SentinelMission", D_METHOD("mission_count"), &SentinelMission::mission_count);
+	ClassDB::bind_static_method("SentinelMission", D_METHOD("mission_info", "index"), &SentinelMission::mission_info);
+
+	ClassDB::bind_method(D_METHOD("setup", "mission", "squads", "level", "supply", "upgrades"), &SentinelMission::setup);
+	ClassDB::bind_method(D_METHOD("is_ready"), &SentinelMission::is_ready);
+	ClassDB::bind_method(D_METHOD("advance", "delta"), &SentinelMission::advance);
+	ClassDB::bind_method(D_METHOD("tick_fixed", "dt"), &SentinelMission::tick_fixed);
+
+	ClassDB::bind_method(D_METHOD("can_build", "type", "x", "y"), &SentinelMission::can_build);
+	ClassDB::bind_method(D_METHOD("build", "type", "x", "y"), &SentinelMission::build);
+	ClassDB::bind_method(D_METHOD("build_line", "type", "x0", "y0", "x1", "y1"), &SentinelMission::build_line);
+	ClassDB::bind_method(D_METHOD("sell", "x", "y"), &SentinelMission::sell);
+	ClassDB::bind_method(D_METHOD("start"), &SentinelMission::start);
+	ClassDB::bind_method(D_METHOD("move", "ids", "x", "y", "amove"), &SentinelMission::move);
+	ClassDB::bind_method(D_METHOD("attack", "ids", "enemy"), &SentinelMission::attack);
+	ClassDB::bind_method(D_METHOD("hold", "ids"), &SentinelMission::hold);
+	ClassDB::bind_method(D_METHOD("jump", "ids", "x", "y"), &SentinelMission::jump);
+	ClassDB::bind_method(D_METHOD("airdrop", "ids", "x", "y"), &SentinelMission::airdrop);
+	ClassDB::bind_method(D_METHOD("train", "structure", "type"), &SentinelMission::train);
+	ClassDB::bind_method(D_METHOD("ability", "unit", "x", "y"), &SentinelMission::ability);
+	ClassDB::bind_method(D_METHOD("power", "type", "x", "y"), &SentinelMission::power);
+	ClassDB::bind_method(D_METHOD("refit", "ids", "type"), &SentinelMission::refit);
+
+	ClassDB::bind_method(D_METHOD("state"), &SentinelMission::state);
+	ClassDB::bind_method(D_METHOD("units"), &SentinelMission::units);
+	ClassDB::bind_method(D_METHOD("structures"), &SentinelMission::structures);
+	ClassDB::bind_method(D_METHOD("log_since", "index"), &SentinelMission::log_since);
+	ClassDB::bind_method(D_METHOD("units_in_rect", "world"), &SentinelMission::units_in_rect);
+	ClassDB::bind_method(D_METHOD("unit_at", "world", "radius"), &SentinelMission::unit_at);
+	ClassDB::bind_method(D_METHOD("enemy_at", "world", "radius"), &SentinelMission::enemy_at);
+	ClassDB::bind_method(D_METHOD("structure_at", "x", "y"), &SentinelMission::structure_at);
+	ClassDB::bind_method(D_METHOD("roof_at", "x", "y"), &SentinelMission::roof_at);
+	ClassDB::bind_method(D_METHOD("unit_def", "type"), &SentinelMission::unit_def);
+	ClassDB::bind_method(D_METHOD("struct_def", "type"), &SentinelMission::struct_def);
+	ClassDB::bind_method(D_METHOD("buildable"), &SentinelMission::buildable);
+	ClassDB::bind_method(D_METHOD("map_info"), &SentinelMission::map_info);
+	ClassDB::bind_method(D_METHOD("rally"), &SentinelMission::rally);
+	ClassDB::bind_method(D_METHOD("checksum"), &SentinelMission::checksum);
+
+	ClassDB::bind_method(D_METHOD("set_cam", "cam"), &SentinelMission::set_cam);
+	ClassDB::bind_method(D_METHOD("get_cam"), &SentinelMission::get_cam);
+	ADD_PROPERTY(PropertyInfo(Variant::VECTOR3, "cam"), "set_cam", "get_cam");
+	ClassDB::bind_method(D_METHOD("screen_to_world", "screen"), &SentinelMission::screen_to_world);
+	ClassDB::bind_method(D_METHOD("world_to_screen", "world"), &SentinelMission::world_to_screen);
+
+	ClassDB::bind_method(D_METHOD("set_selection", "ids"), &SentinelMission::set_selection);
+	ClassDB::bind_method(D_METHOD("set_selected_structure", "id"), &SentinelMission::set_selected_structure);
+	ClassDB::bind_method(D_METHOD("set_ghost", "type", "tx", "ty", "ok"), &SentinelMission::set_ghost);
+	ClassDB::bind_method(D_METHOD("clear_ghost"), &SentinelMission::clear_ghost);
+	ClassDB::bind_method(D_METHOD("set_line", "type", "tiles"), &SentinelMission::set_line);
+	ClassDB::bind_method(D_METHOD("clear_line"), &SentinelMission::clear_line);
+	ClassDB::bind_method(D_METHOD("set_air", "type", "at"), &SentinelMission::set_air);
+	ClassDB::bind_method(D_METHOD("clear_air"), &SentinelMission::clear_air);
+	ClassDB::bind_method(D_METHOD("set_box", "screen"), &SentinelMission::set_box);
+	ClassDB::bind_method(D_METHOD("clear_box"), &SentinelMission::clear_box);
+	ClassDB::bind_method(D_METHOD("set_minimap", "node"), &SentinelMission::set_minimap);
+
+	ClassDB::bind_method(D_METHOD("set_speed", "v"), &SentinelMission::set_speed);
+	ClassDB::bind_method(D_METHOD("get_speed"), &SentinelMission::get_speed);
+	ADD_PROPERTY(PropertyInfo(Variant::FLOAT, "speed"), "set_speed", "get_speed");
+	ClassDB::bind_method(D_METHOD("set_paused", "v"), &SentinelMission::set_paused);
+	ClassDB::bind_method(D_METHOD("get_paused"), &SentinelMission::get_paused);
+	ADD_PROPERTY(PropertyInfo(Variant::BOOL, "paused"), "set_paused", "get_paused");
+	ClassDB::bind_method(D_METHOD("set_draw_dt", "v"), &SentinelMission::set_draw_dt);
+	ClassDB::bind_method(D_METHOD("get_draw_dt"), &SentinelMission::get_draw_dt);
+	ADD_PROPERTY(PropertyInfo(Variant::FLOAT, "draw_dt"), "set_draw_dt", "get_draw_dt");
+	ClassDB::bind_method(D_METHOD("stats"), &SentinelMission::stats);
+}
+
+} // namespace sentinel

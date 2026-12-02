@@ -107,6 +107,7 @@ void Content::load(const json::Value &root) {
 		s.fire = v["fire"].str();
 		s.prefer = v["prefer"].str();
 		s.look_c = v["look"]["c"].str();
+		s.look_g = v["look"]["g"].str();
 		s.cost = v["cost"].num(0);
 		s.hp = v["hp"].num(0);
 		s.buildTime = v["buildTime"].num(1);

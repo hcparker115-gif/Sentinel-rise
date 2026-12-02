@@ -2,6 +2,9 @@
 // sim depends on (the original iterates `Object.entries` of map definitions).
 #pragma once
 
+#include <cstdio>
+#include <cstdlib>
+
 #include <cmath>
 #include <cstdlib>
 #include <memory>
@@ -60,7 +63,14 @@ private:
 	const std::string &s;
 	size_t i = 0;
 
-	[[noreturn]] void fail(const char *m) { throw std::runtime_error(std::string("json: ") + m + " at " + std::to_string(i)); }
+	[[noreturn]] void fail(const char *m) {
+#if defined(__cpp_exceptions)
+		throw std::runtime_error(std::string("json: ") + m + " at " + std::to_string(i));
+#else
+		std::fprintf(stderr, "json: %s at %zu\n", m, size_t(i));
+		std::abort();
+#endif
+	}
 	void ws() { while (i < s.size() && (s[i] == ' ' || s[i] == '\n' || s[i] == '\r' || s[i] == '\t')) i++; }
 	Value value() {
 		ws();
