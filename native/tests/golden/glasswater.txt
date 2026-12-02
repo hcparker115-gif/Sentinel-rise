@@ -1,0 +1,122 @@
+size 2000 1600
+tiles e86fa2fc
+stage_of a0b79944
+bldg_at b4c2d4f6
+buildings 13103 125fd2d6
+relief 1604 1141 6 4 0 pad Lantern Heights airlift 1
+relief 1782 1103 6 4 0 pad Lantern Heights airlift 2
+relief 1612 1273 6 4 0 pad Lantern Heights airlift 3
+relief 1782 1273 6 4 0 pad Lantern Heights airlift 4
+relief 1920 1289 6 4 0 pad Lantern Heights airlift 5
+relief 1442 1443 6 4 0 pad Lantern Heights airlift 6
+relief 1612 1443 6 4 0 pad Lantern Heights airlift 7
+relief 1782 1443 6 4 0 pad Lantern Heights airlift 8
+relief 1128 1285 6 4 1 pad East Hollow airlift 1
+relief 1272 1273 6 4 1 pad East Hollow airlift 2
+relief 940 1431 6 4 1 pad East Hollow airlift 3
+relief 1102 1443 6 4 1 pad East Hollow airlift 4
+relief 1612 593 6 4 2 pad Grey Mews airlift 1
+relief 1754 587 6 4 2 pad Grey Mews airlift 2
+relief 1612 763 6 4 2 pad Grey Mews airlift 3
+relief 1790 767 6 4 2 pad Grey Mews airlift 4
+relief 1926 787 6 4 2 pad Grey Mews airlift 5
+relief 1788 931 6 4 2 pad Grey Mews airlift 6
+relief 1940 923 6 4 2 pad Grey Mews airlift 7
+relief 1130 793 6 4 3 pad Lower Ward airlift 1
+relief 1272 763 6 4 3 pad Lower Ward airlift 2
+relief 1442 763 6 4 3 pad Lower Ward airlift 3
+relief 1110 921 6 4 3 pad Lower Ward airlift 4
+relief 1272 933 6 4 3 pad Lower Ward airlift 5
+relief 1442 933 6 4 3 pad Lower Ward airlift 6
+relief 1284 83 6 4 4 pad Inner Heights airlift 1
+relief 1442 83 6 4 4 pad Inner Heights airlift 2
+relief 1604 119 6 4 4 pad Inner Heights airlift 3
+relief 1776 101 6 4 4 pad Inner Heights airlift 4
+relief 1280 215 6 4 4 pad Inner Heights airlift 5
+relief 1440 227 6 4 4 pad Inner Heights airlift 6
+relief 1584 225 6 4 4 pad Inner Heights airlift 7
+relief 1286 423 6 4 4 pad Inner Heights airlift 8
+relief 1474 423 6 4 4 pad Inner Heights airlift 9
+relief 1586 423 6 4 4 pad Inner Heights airlift 10
+relief 614 593 6 4 5 pad Old Wharf airlift 1
+relief 384 723 6 4 5 pad Old Wharf airlift 2
+relief 422 933 6 4 5 pad Old Wharf airlift 3
+relief 592 933 6 4 5 pad Old Wharf airlift 4
+relief 770 917 6 4 5 pad Old Wharf airlift 5
+relief 912 971 6 4 5 pad Old Wharf airlift 6
+relief 422 1103 6 4 5 pad Old Wharf airlift 7
+relief 592 1103 6 4 5 pad Old Wharf airlift 8
+relief 606 1285 6 4 5 pad Old Wharf airlift 9
+relief 802 93 6 4 6 pad Inner Market airlift 1
+relief 932 85 6 4 6 pad Inner Market airlift 2
+relief 594 253 6 4 6 pad Inner Market airlift 3
+relief 762 253 6 4 6 pad Inner Market airlift 4
+relief 932 253 6 4 6 pad Inner Market airlift 5
+relief 1102 253 6 4 6 pad Inner Market airlift 6
+relief 608 451 6 4 6 pad Inner Market airlift 7
+relief 932 393 6 4 6 pad Inner Market airlift 8
+relief 788 593 6 4 6 pad Inner Market airlift 9
+relief 932 593 6 4 6 pad Inner Market airlift 10
+relief 1098 583 6 4 6 pad Inner Market airlift 11
+relief 252 1271 6 4 7 pad Lower Bank airlift 1
+relief 394 1253 6 4 7 pad Lower Bank airlift 2
+relief 82 1443 6 4 7 pad Lower Bank airlift 3
+relief 248 1449 6 4 7 pad Lower Bank airlift 4
+relief 422 91 6 4 8 pad Upper Wharf airlift 1
+relief 92 253 6 4 8 pad Upper Wharf airlift 2
+relief 226 227 6 4 8 pad Upper Wharf airlift 3
+relief 440 235 6 4 8 pad Upper Wharf airlift 4
+relief 90 429 6 4 8 pad Upper Wharf airlift 5
+relief 252 423 6 4 8 pad Upper Wharf airlift 6
+relief 416 439 6 4 8 pad Upper Wharf airlift 7
+relief 122 599 6 4 8 pad Upper Wharf airlift 8
+relief 252 593 6 4 8 pad Upper Wharf airlift 9
+relief 420 589 6 4 8 pad Upper Wharf airlift 10
+presets 80 d22db540
+ships 0 811c9dc5
+landing 1409 1497
+stage 0 Lantern Heights
+  focus 1681 1324 box 1395 1016 1999 1599
+  fractures 4 7f5ca77a
+  pools 13106 45529 19235 42943fc6 a02fdd64 63886215
+  civs 1773 88900 adb5c374
+stage 1 East Hollow
+  focus 1124 1320 box 703 988 1407 1599
+  fractures 4 dc7b9da3
+  pools 6610 25034 11858 b8abc691 5299685b 993b4fcb
+  civs 1922 96000 cb8234ca
+stage 2 Grey Mews
+  focus 1722 728 box 1456 239 1999 1052
+  fractures 5 736a5d0e
+  pools 7502 27299 10912 75ee8b85 882bd22d 97dfdabc
+  civs 2079 103100 ee6807ef
+stage 3 Lower Ward
+  focus 1300 839 box 914 504 1569 1145
+  fractures 5 9ee58bc7
+  pools 12551 42347 18640 625c7cf2 97cebf39 4915c347
+  civs 2224 110250 3049e554
+stage 4 Inner Heights
+  focus 1440 235 box 1111 0 1999 568
+  fractures 6 4eec5d3d
+  pools 6528 25077 8721 b4a7b06f 7026efdd 4ea18bc0
+  civs 2368 117350 37e5deba
+stage 5 Old Wharf
+  focus 574 949 box 35 589 954 1350
+  fractures 6 49f9f9e8
+  pools 6697 25748 9905 cb2e5e59 94d991f1 5141b570
+  civs 2487 124450 4d25c5c8
+stage 6 Inner Market
+  focus 883 338 box 529 0 1192 730
+  fractures 7 d7c4e894
+  pools 12643 45521 18393 b28c4d0b 201d2294 39748613
+  civs 2634 131550 07d0be4a
+stage 7 Lower Bank
+  focus 281 1351 box 0 895 726 1599
+  fractures 7 ddfd18b6
+  pools 4709 17890 7147 c24b7cf8 bef81be2 0fb7a250
+  civs 2773 138700 85cf5170
+stage 8 Upper Wharf
+  focus 292 428 box 0 0 623 899
+  fractures 8 1d2bf59d
+  pools 16020 55502 22422 1f0a911a be6d52b3 2b2e4db1
+  civs 2906 145800 fe1b9cde

@@ -1,0 +1,5 @@
+native/build/
+native/third_party/
+.godot/
+*.o
+*.os

@@ -1,0 +1,50 @@
+size 420 1500
+tiles 6e6a421d
+stage_of 533e6aeb
+bldg_at 104036b3
+buildings 5400 35fcdb66
+relief 82 1273 6 4 0 pad Inner Cross airlift 1
+relief 252 1273 6 4 0 pad Inner Cross airlift 2
+relief 82 1443 6 4 0 pad Inner Cross airlift 3
+relief 252 1443 6 4 0 pad Inner Cross airlift 4
+relief 82 933 6 4 1 pad West Green airlift 1
+relief 252 933 6 4 1 pad West Green airlift 2
+relief 82 1103 6 4 1 pad West Green airlift 3
+relief 226 1107 6 4 1 pad West Green airlift 4
+relief 82 585 6 4 2 pad New Hollow airlift 1
+relief 252 601 6 4 2 pad New Hollow airlift 2
+relief 82 763 6 4 2 pad New Hollow airlift 3
+relief 252 763 6 4 2 pad New Hollow airlift 4
+relief 262 293 6 4 3 pad Grey Cross airlift 1
+relief 82 395 6 4 3 pad Grey Cross airlift 2
+relief 252 423 6 4 3 pad Grey Cross airlift 3
+relief 104 77 6 4 4 pad Lantern Green airlift 1
+relief 252 83 6 4 4 pad Lantern Green airlift 2
+presets 16 99652941
+ships 0 811c9dc5
+landing 178 1470
+stage 0 Inner Cross
+  focus 155 1356 box 0 1188 419 1499
+  fractures 3 18034bb7
+  pools 7189 27845 10811 8463e00b c1d7c015 6d36cca9
+  civs 634 31500 ce1aeb22
+stage 1 West Green
+  focus 143 1047 box 0 853 419 1211
+  fractures 3 688c9f05
+  pools 6097 22372 8968 5894844c 22fb0359 fd4716bf
+  civs 675 34000 969fb41f
+stage 2 New Hollow
+  focus 216 754 box 0 551 419 955
+  fractures 4 e9824dea
+  pools 8404 29207 14213 f75d3d27 63031032 e0dbcb60
+  civs 726 36550 f806949b
+stage 3 Grey Cross
+  focus 282 453 box 0 278 419 634
+  fractures 4 f931a4f8
+  pools 6215 22034 10566 f899ea8c 735c8082 093aa039
+  civs 801 39050 dc972e4b
+stage 4 Lantern Green
+  focus 252 142 box 0 0 419 325
+  fractures 5 89ba65ba
+  pools 8073 27990 14305 ef871505 deb3c11c c92af149
+  civs 836 41600 173adf9b

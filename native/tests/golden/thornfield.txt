@@ -1,0 +1,44 @@
+size 700 700
+tiles dc011137
+stage_of cc6450eb
+bldg_at 88cb6cc9
+buildings 3366 109b4a7d
+relief 422 423 6 4 0 pad Low Market airlift 1
+relief 592 423 6 4 0 pad Low Market airlift 2
+relief 422 593 6 4 0 pad Low Market airlift 3
+relief 592 593 6 4 0 pad Low Market airlift 4
+relief 422 83 6 4 1 pad East Wharf airlift 1
+relief 592 83 6 4 1 pad East Wharf airlift 2
+relief 422 253 6 4 1 pad East Wharf airlift 3
+relief 592 253 6 4 1 pad East Wharf airlift 4
+relief 82 423 6 4 2 pad East Quarter airlift 1
+relief 252 423 6 4 2 pad East Quarter airlift 2
+relief 82 593 6 4 2 pad East Quarter airlift 3
+relief 252 593 6 4 2 pad East Quarter airlift 4
+relief 82 83 6 4 3 pad Bell Bank airlift 1
+relief 252 83 6 4 3 pad Bell Bank airlift 2
+relief 82 253 6 4 3 pad Bell Bank airlift 3
+relief 252 253 6 4 3 pad Bell Bank airlift 4
+presets 12 12e72151
+ships 0 811c9dc5
+landing 350 675
+stage 0 Low Market
+  focus 520 529 box 336 349 699 699
+  fractures 3 44b9c058
+  pools 3750 57299 26875 e4f313fb c3539919 e8c9706e
+  civs 615 30650 95b55b09
+stage 1 East Wharf
+  focus 521 181 box 340 0 699 361
+  fractures 3 7d9b83e2
+  pools 4669 57499 27235 3f3d67cb 708dc5a7 14d13602
+  civs 667 33100 77410c8c
+stage 2 East Quarter
+  focus 170 522 box 0 338 352 699
+  fractures 4 c17e1a45
+  pools 2329 57754 26980 03c2da4e 0447bbd4 3ad6f7da
+  civs 721 35550 8f8eddd8
+stage 3 Bell Bank
+  focus 175 171 box 0 0 356 355
+  fractures 4 c1435bd1
+  pools 4158 54421 25554 3b0ddaa0 ea45f36b 5e44a89b
+  civs 754 38000 7c33565f

@@ -1,0 +1,212 @@
+size 1800 2380
+tiles 3e626f7d
+stage_of c2c67149
+bldg_at 17034af6
+buildings 77928 a3a1c130
+relief 896 2366 8 4 0 gate Relief gate
+relief 624 1785 6 4 0 pad The South Farms airlift 1
+relief 762 1783 6 4 0 pad The South Farms airlift 2
+relief 932 1783 6 4 0 pad The South Farms airlift 3
+relief 1102 1783 6 4 0 pad The South Farms airlift 4
+relief 606 1953 6 4 0 pad The South Farms airlift 5
+relief 762 1951 6 4 0 pad The South Farms airlift 6
+relief 932 1953 6 4 0 pad The South Farms airlift 7
+relief 1102 1953 6 4 0 pad The South Farms airlift 8
+relief 592 2123 6 4 0 pad The South Farms airlift 9
+relief 762 2123 6 4 0 pad The South Farms airlift 10
+relief 932 2123 6 4 0 pad The South Farms airlift 11
+relief 1102 2123 6 4 0 pad The South Farms airlift 12
+relief 592 2293 6 4 0 pad The South Farms airlift 13
+relief 762 2293 6 4 0 pad The South Farms airlift 14
+relief 1102 2293 6 4 0 pad The South Farms airlift 15
+relief 82 1615 6 4 1 pad Railside airlift 1
+relief 252 1613 6 4 1 pad Railside airlift 2
+relief 422 1613 6 4 1 pad Railside airlift 3
+relief 82 1783 6 4 1 pad Railside airlift 4
+relief 252 1783 6 4 1 pad Railside airlift 5
+relief 422 1783 6 4 1 pad Railside airlift 6
+relief 82 1953 6 4 1 pad Railside airlift 7
+relief 252 1953 6 4 1 pad Railside airlift 8
+relief 422 1953 6 4 1 pad Railside airlift 9
+relief 82 2123 6 4 1 pad Railside airlift 10
+relief 252 2123 6 4 1 pad Railside airlift 11
+relief 422 2123 6 4 1 pad Railside airlift 12
+relief 82 2293 6 4 1 pad Railside airlift 13
+relief 252 2293 6 4 1 pad Railside airlift 14
+relief 422 2293 6 4 1 pad Railside airlift 15
+relief 1278 1801 6 4 2 pad The Low Suburbs airlift 1
+relief 1434 1805 6 4 2 pad The Low Suburbs airlift 2
+relief 1622 1811 6 4 2 pad The Low Suburbs airlift 3
+relief 1776 1805 6 4 2 pad The Low Suburbs airlift 4
+relief 1272 1953 6 4 2 pad The Low Suburbs airlift 5
+relief 1442 1953 6 4 2 pad The Low Suburbs airlift 6
+relief 1612 1953 6 4 2 pad The Low Suburbs airlift 7
+relief 1776 1953 6 4 2 pad The Low Suburbs airlift 8
+relief 1272 2123 6 4 2 pad The Low Suburbs airlift 9
+relief 1442 2123 6 4 2 pad The Low Suburbs airlift 10
+relief 1612 2123 6 4 2 pad The Low Suburbs airlift 11
+relief 1776 2123 6 4 2 pad The Low Suburbs airlift 12
+relief 1272 2293 6 4 2 pad The Low Suburbs airlift 13
+relief 1442 2293 6 4 2 pad The Low Suburbs airlift 14
+relief 1612 2293 6 4 2 pad The Low Suburbs airlift 15
+relief 1776 2293 6 4 2 pad The Low Suburbs airlift 16
+relief 762 1103 6 4 3 pad Millbrook airlift 1
+relief 932 1103 6 4 3 pad Millbrook airlift 2
+relief 1102 1103 6 4 3 pad Millbrook airlift 3
+relief 592 1273 6 4 3 pad Millbrook airlift 4
+relief 762 1273 6 4 3 pad Millbrook airlift 5
+relief 932 1273 6 4 3 pad Millbrook airlift 6
+relief 1102 1273 6 4 3 pad Millbrook airlift 7
+relief 592 1443 6 4 3 pad Millbrook airlift 8
+relief 762 1443 6 4 3 pad Millbrook airlift 9
+relief 932 1443 6 4 3 pad Millbrook airlift 10
+relief 1102 1443 6 4 3 pad Millbrook airlift 11
+relief 592 1613 6 4 3 pad Millbrook airlift 12
+relief 762 1613 6 4 3 pad Millbrook airlift 13
+relief 932 1613 6 4 3 pad Millbrook airlift 14
+relief 1102 1613 6 4 3 pad Millbrook airlift 15
+relief 1272 1273 6 4 4 pad The River Wards airlift 1
+relief 1442 1273 6 4 4 pad The River Wards airlift 2
+relief 1612 1273 6 4 4 pad The River Wards airlift 3
+relief 1776 1273 6 4 4 pad The River Wards airlift 4
+relief 1272 1441 6 4 4 pad The River Wards airlift 5
+relief 1442 1443 6 4 4 pad The River Wards airlift 6
+relief 1612 1443 6 4 4 pad The River Wards airlift 7
+relief 1776 1443 6 4 4 pad The River Wards airlift 8
+relief 1272 1613 6 4 4 pad The River Wards airlift 9
+relief 1442 1613 6 4 4 pad The River Wards airlift 10
+relief 1612 1613 6 4 4 pad The River Wards airlift 11
+relief 1776 1613 6 4 4 pad The River Wards airlift 12
+relief 82 763 6 4 5 pad Old Market airlift 1
+relief 254 763 6 4 5 pad Old Market airlift 2
+relief 394 801 6 4 5 pad Old Market airlift 3
+relief 82 933 6 4 5 pad Old Market airlift 4
+relief 252 933 6 4 5 pad Old Market airlift 5
+relief 422 933 6 4 5 pad Old Market airlift 6
+relief 82 1103 6 4 5 pad Old Market airlift 7
+relief 252 1103 6 4 5 pad Old Market airlift 8
+relief 422 1103 6 4 5 pad Old Market airlift 9
+relief 592 1103 6 4 5 pad Old Market airlift 10
+relief 82 1273 6 4 5 pad Old Market airlift 11
+relief 252 1273 6 4 5 pad Old Market airlift 12
+relief 422 1273 6 4 5 pad Old Market airlift 13
+relief 82 1443 6 4 5 pad Old Market airlift 14
+relief 252 1443 6 4 5 pad Old Market airlift 15
+relief 422 1443 6 4 5 pad Old Market airlift 16
+relief 1276 599 6 4 6 pad The Signal Yards airlift 1
+relief 1442 593 6 4 6 pad The Signal Yards airlift 2
+relief 1612 593 6 4 6 pad The Signal Yards airlift 3
+relief 1776 593 6 4 6 pad The Signal Yards airlift 4
+relief 1142 777 6 4 6 pad The Signal Yards airlift 5
+relief 1272 763 6 4 6 pad The Signal Yards airlift 6
+relief 1442 763 6 4 6 pad The Signal Yards airlift 7
+relief 1612 763 6 4 6 pad The Signal Yards airlift 8
+relief 1776 763 6 4 6 pad The Signal Yards airlift 9
+relief 1116 933 6 4 6 pad The Signal Yards airlift 10
+relief 1272 933 6 4 6 pad The Signal Yards airlift 11
+relief 1442 933 6 4 6 pad The Signal Yards airlift 12
+relief 1612 933 6 4 6 pad The Signal Yards airlift 13
+relief 1776 933 6 4 6 pad The Signal Yards airlift 14
+relief 1272 1103 6 4 6 pad The Signal Yards airlift 15
+relief 1442 1103 6 4 6 pad The Signal Yards airlift 16
+relief 1612 1103 6 4 6 pad The Signal Yards airlift 17
+relief 1776 1103 6 4 6 pad The Signal Yards airlift 18
+relief 796 285 6 4 7 pad Hollow Street airlift 1
+relief 762 423 6 4 7 pad Hollow Street airlift 2
+relief 932 423 6 4 7 pad Hollow Street airlift 3
+relief 592 593 6 4 7 pad Hollow Street airlift 4
+relief 762 593 6 4 7 pad Hollow Street airlift 5
+relief 932 593 6 4 7 pad Hollow Street airlift 6
+relief 1102 593 6 4 7 pad Hollow Street airlift 7
+relief 592 763 6 4 7 pad Hollow Street airlift 8
+relief 762 763 6 4 7 pad Hollow Street airlift 9
+relief 932 763 6 4 7 pad Hollow Street airlift 10
+relief 592 933 6 4 7 pad Hollow Street airlift 11
+relief 762 933 6 4 7 pad Hollow Street airlift 12
+relief 932 933 6 4 7 pad Hollow Street airlift 13
+relief 82 83 6 4 8 pad The North City airlift 1
+relief 252 83 6 4 8 pad The North City airlift 2
+relief 422 83 6 4 8 pad The North City airlift 3
+relief 592 83 6 4 8 pad The North City airlift 4
+relief 762 83 6 4 8 pad The North City airlift 5
+relief 82 253 6 4 8 pad The North City airlift 6
+relief 252 253 6 4 8 pad The North City airlift 7
+relief 422 253 6 4 8 pad The North City airlift 8
+relief 592 253 6 4 8 pad The North City airlift 9
+relief 82 423 6 4 8 pad The North City airlift 10
+relief 252 423 6 4 8 pad The North City airlift 11
+relief 422 423 6 4 8 pad The North City airlift 12
+relief 592 423 6 4 8 pad The North City airlift 13
+relief 82 593 6 4 8 pad The North City airlift 14
+relief 252 593 6 4 8 pad The North City airlift 15
+relief 422 593 6 4 8 pad The North City airlift 16
+relief 932 83 6 4 9 pad The High Line airlift 1
+relief 1102 83 6 4 9 pad The High Line airlift 2
+relief 1272 83 6 4 9 pad The High Line airlift 3
+relief 1442 83 6 4 9 pad The High Line airlift 4
+relief 1612 83 6 4 9 pad The High Line airlift 5
+relief 1776 83 6 4 9 pad The High Line airlift 6
+relief 932 253 6 4 9 pad The High Line airlift 7
+relief 1102 253 6 4 9 pad The High Line airlift 8
+relief 1272 253 6 4 9 pad The High Line airlift 9
+relief 1442 253 6 4 9 pad The High Line airlift 10
+relief 1612 253 6 4 9 pad The High Line airlift 11
+relief 1776 253 6 4 9 pad The High Line airlift 12
+relief 1102 423 6 4 9 pad The High Line airlift 13
+relief 1272 423 6 4 9 pad The High Line airlift 14
+relief 1442 423 6 4 9 pad The High Line airlift 15
+relief 1612 423 6 4 9 pad The High Line airlift 16
+relief 1776 423 6 4 9 pad The High Line airlift 17
+presets 328 601d8463
+ships 0 811c9dc5
+landing 900 2320
+stage 0 The South Farms
+  focus 885 2105 box 538 1763 1198 2379
+  fractures 5 61713e20
+  pools 26085 148711 67899 2fe73a71 f96c4a0e 2d93b547
+  civs 2152 107100 50d2654b
+stage 1 Railside
+  focus 292 2008 box 0 1597 631 2379
+  fractures 5 5ffeb3ef
+  pools 34663 179454 83101 fe587691 b99ce562 6eb12b82
+  civs 2303 115650 83a4cb4d
+stage 2 The Low Suburbs
+  focus 1491 2116 box 1179 1803 1799 2379
+  fractures 6 d2165d3f
+  pools 24134 143313 63625 7b98d175 ae1bf3f8 0d8c9dc7
+  civs 2476 124250 b1e6ed94
+stage 3 Millbrook
+  focus 879 1438 box 473 1067 1218 1778
+  fractures 6 94aeb6ae
+  pools 42201 158771 71895 212aa7a8 e696d047 511902c1
+  civs 2655 132800 c51e52f2
+stage 4 The River Wards
+  focus 1494 1502 box 1153 1178 1799 1816
+  fractures 7 7824811d
+  pools 37858 142648 65342 5a67278f 94a51529 eacf62fc
+  civs 2820 141350 255c02b2
+stage 5 Old Market
+  focus 273 1203 box 0 740 662 1615
+  fractures 7 4895e519
+  pools 43848 174409 78414 b38f87cf a9b3fae8 2f5f6842
+  civs 3008 149950 cc932202
+stage 6 The Signal Yards
+  focus 1476 881 box 1093 485 1799 1204
+  fractures 8 4691bacc
+  pools 41467 155344 68714 fa1ec89c 616e320a d3fdff3a
+  civs 3168 158500 8bf55737
+stage 7 Hollow Street
+  focus 810 746 box 369 254 1183 1109
+  fractures 8 9eae27f2
+  pools 42623 162484 74787 1d017503 5419c466 e0864d12
+  civs 3354 167100 52a24684
+stage 8 The North City
+  focus 353 340 box 0 0 846 780
+  fractures 9 cf45f2f0
+  pools 51200 195157 90798 74fb084d 381ca737 f87ec426
+  civs 3538 175650 b85dce28
+stage 9 The High Line
+  focus 1343 269 box 822 0 1799 624
+  fractures 9 f94f110e
+  pools 49312 184462 84657 b981d686 c4a3eefb 47eab1b6
+  civs 3679 184200 6dd76a91

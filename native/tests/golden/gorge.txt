@@ -1,0 +1,85 @@
+size 600 2400
+tiles 7b70d87c
+stage_of ff7c5fbd
+bldg_at aaa1dc18
+buildings 12763 47ad4faa
+relief 252 2123 6 4 0 pad West Quarter airlift 1
+relief 422 2123 6 4 0 pad West Quarter airlift 2
+relief 562 2117 6 4 0 pad West Quarter airlift 3
+relief 92 2327 6 4 0 pad West Quarter airlift 4
+relief 252 2293 6 4 0 pad West Quarter airlift 5
+relief 422 2293 6 4 0 pad West Quarter airlift 6
+relief 252 1783 6 4 1 pad Far Steps airlift 1
+relief 422 1783 6 4 1 pad Far Steps airlift 2
+relief 574 1761 6 4 1 pad Far Steps airlift 3
+relief 268 1955 6 4 1 pad Far Steps airlift 4
+relief 422 1953 6 4 1 pad Far Steps airlift 5
+relief 576 1953 6 4 1 pad Far Steps airlift 6
+relief 102 1479 6 4 2 pad New Ward airlift 1
+relief 252 1443 6 4 2 pad New Ward airlift 2
+relief 422 1443 6 4 2 pad New Ward airlift 3
+relief 252 1613 6 4 2 pad New Ward airlift 4
+relief 422 1613 6 4 2 pad New Ward airlift 5
+relief 82 1103 6 4 3 pad Bell Steps airlift 1
+relief 252 1103 6 4 3 pad Bell Steps airlift 2
+relief 82 1273 6 4 3 pad Bell Steps airlift 3
+relief 252 1273 6 4 3 pad Bell Steps airlift 4
+relief 112 763 6 4 4 pad Outer Hollow airlift 1
+relief 252 763 6 4 4 pad Outer Hollow airlift 2
+relief 82 933 6 4 4 pad Outer Hollow airlift 3
+relief 252 933 6 4 4 pad Outer Hollow airlift 4
+relief 412 921 6 4 4 pad Outer Hollow airlift 5
+relief 252 593 6 4 5 pad West Hollow airlift 1
+relief 422 593 6 4 5 pad West Hollow airlift 2
+relief 422 763 6 4 5 pad West Hollow airlift 3
+relief 258 257 6 4 6 pad Lower Ward airlift 1
+relief 422 253 6 4 6 pad Lower Ward airlift 2
+relief 290 417 6 4 6 pad Lower Ward airlift 3
+relief 422 423 6 4 6 pad Lower Ward airlift 4
+relief 556 427 6 4 6 pad Lower Ward airlift 5
+relief 252 83 6 4 7 pad Old Commons airlift 1
+relief 422 83 6 4 7 pad Old Commons airlift 2
+relief 562 91 6 4 7 pad Old Commons airlift 3
+presets 36 ba71959c
+ships 0 811c9dc5
+landing 307 2370
+stage 0 West Quarter
+  focus 336 2220 box 0 1962 599 2399
+  fractures 3 bfc31863
+  pools 13163 45407 20563 6b9dee60 d6ef0fcf f37f22e9
+  civs 909 45000 45712033
+stage 1 Far Steps
+  focus 419 1897 box 0 1662 599 2119
+  fractures 3 72278be0
+  pools 10144 35942 15677 be34c42d d71bc08b dfbc8bd9
+  civs 975 48600 f0111e0f
+stage 2 New Ward
+  focus 314 1560 box 0 1270 599 1842
+  fractures 4 ad3d0c6b
+  pools 11885 39651 17760 d0b2d67f 9d68111b c4eedfea
+  civs 1054 52200 c0729c68
+stage 3 Bell Steps
+  focus 189 1265 box 0 1051 599 1516
+  fractures 4 ceee33e0
+  pools 11418 41144 18793 bf584d30 660e6a93 8d2d5418
+  civs 1129 55800 f9f94656
+stage 4 Outer Hollow
+  focus 229 891 box 0 573 599 1125
+  fractures 5 27312c7b
+  pools 10564 38192 17139 cd7b73f5 7a02fb4c f0e375f3
+  civs 1173 59400 150dddb7
+stage 5 West Hollow
+  focus 386 641 box 0 437 599 951
+  fractures 5 3a94a20c
+  pools 10473 36455 17597 c41414a2 b76c5005 6dbfd6b1
+  civs 1254 63000 7324b70b
+stage 6 Lower Ward
+  focus 421 326 box 0 131 599 509
+  fractures 6 7f254d33
+  pools 8318 28009 11143 07ac116d 172627b9 ba2e8872
+  civs 1330 66600 8dc4335b
+stage 7 Old Commons
+  focus 331 106 box 0 0 599 368
+  fractures 6 ccc27ae3
+  pools 8564 29851 13545 50c6e4c2 ca6d6040 a5e54eef
+  civs 1414 70200 558abdae

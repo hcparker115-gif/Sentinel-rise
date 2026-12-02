@@ -1,0 +1,53 @@
+size 900 900
+tiles 7190c215
+stage_of 6ef416c6
+bldg_at 7398b8d6
+buildings 12402 d011c356
+relief 72 455 6 4 0 pad West Mews airlift 1
+relief 262 447 6 4 0 pad West Mews airlift 2
+relief 418 445 6 4 0 pad West Mews airlift 3
+relief 82 593 6 4 0 pad West Mews airlift 4
+relief 252 593 6 4 0 pad West Mews airlift 5
+relief 422 593 6 4 0 pad West Mews airlift 6
+relief 82 763 6 4 0 pad West Mews airlift 7
+relief 252 763 6 4 0 pad West Mews airlift 8
+relief 422 763 6 4 0 pad West Mews airlift 9
+relief 82 83 6 4 1 pad Inner Bank airlift 1
+relief 252 83 6 4 1 pad Inner Bank airlift 2
+relief 422 83 6 4 1 pad Inner Bank airlift 3
+relief 82 253 6 4 1 pad Inner Bank airlift 4
+relief 252 253 6 4 1 pad Inner Bank airlift 5
+relief 422 253 6 4 1 pad Inner Bank airlift 6
+relief 582 449 6 4 2 pad Low Row airlift 1
+relief 766 437 6 4 2 pad Low Row airlift 2
+relief 592 593 6 4 2 pad Low Row airlift 3
+relief 762 593 6 4 2 pad Low Row airlift 4
+relief 592 763 6 4 2 pad Low Row airlift 5
+relief 762 763 6 4 2 pad Low Row airlift 6
+relief 592 83 6 4 3 pad New Heights airlift 1
+relief 762 83 6 4 3 pad New Heights airlift 2
+relief 592 253 6 4 3 pad New Heights airlift 3
+relief 762 253 6 4 3 pad New Heights airlift 4
+presets 20 38f47900
+ships 0 811c9dc5
+landing 450 875
+stage 0 West Mews
+  focus 223 677 box 0 446 460 899
+  fractures 3 31b79879
+  pools 20215 64721 29446 4871c18c 3fefb11f 8518b5db
+  civs 1018 50650 7ddd87d7
+stage 1 Inner Bank
+  focus 223 227 box 0 0 455 459
+  fractures 3 8bff250f
+  pools 20868 66009 30214 e3e3798b a90c3d95 cf908665
+  civs 1076 54700 e7765dbd
+stage 2 Low Row
+  focus 682 672 box 444 437 899 899
+  fractures 4 34d5327b
+  pools 19867 65736 33043 d8651ba5 5b2d0c7e 6e2ac51f
+  civs 1184 58750 56f8730e
+stage 3 New Heights
+  focus 673 217 box 438 0 899 453
+  fractures 4 1c349baf
+  pools 20250 66034 32928 ac3f2068 80cc48d3 88db7e65
+  civs 1244 62800 9bbf9d08

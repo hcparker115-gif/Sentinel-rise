@@ -1,0 +1,202 @@
+size 2120 2120
+tiles 7a4acf91
+stage_of 0fc67a5e
+bldg_at 1ff59a48
+buildings 141733 30db9c5a
+relief 1057 1057 6 6 0 anchor The Anchor
+relief 762 763 6 4 0 pad The Inner Rings airlift 1
+relief 932 763 6 4 0 pad The Inner Rings airlift 2
+relief 1102 763 6 4 0 pad The Inner Rings airlift 3
+relief 1272 763 6 4 0 pad The Inner Rings airlift 4
+relief 762 933 6 4 0 pad The Inner Rings airlift 5
+relief 932 933 6 4 0 pad The Inner Rings airlift 6
+relief 1102 933 6 4 0 pad The Inner Rings airlift 7
+relief 1272 933 6 4 0 pad The Inner Rings airlift 8
+relief 1402 959 6 4 0 pad The Inner Rings airlift 9
+relief 762 1103 6 4 0 pad The Inner Rings airlift 10
+relief 932 1103 6 4 0 pad The Inner Rings airlift 11
+relief 1272 1103 6 4 0 pad The Inner Rings airlift 12
+relief 1404 1087 6 4 0 pad The Inner Rings airlift 13
+relief 762 1273 6 4 0 pad The Inner Rings airlift 14
+relief 932 1273 6 4 0 pad The Inner Rings airlift 15
+relief 1102 1273 6 4 0 pad The Inner Rings airlift 16
+relief 1234 1235 6 4 0 pad The Inner Rings airlift 17
+relief 948 1405 6 4 0 pad The Inner Rings airlift 18
+relief 1442 1273 6 4 1 pad The North Arc airlift 1
+relief 1612 1273 6 4 1 pad The North Arc airlift 2
+relief 1102 1443 6 4 1 pad The North Arc airlift 3
+relief 1272 1443 6 4 1 pad The North Arc airlift 4
+relief 1442 1443 6 4 1 pad The North Arc airlift 5
+relief 1612 1443 6 4 1 pad The North Arc airlift 6
+relief 1768 1441 6 4 1 pad The North Arc airlift 7
+relief 1132 1583 6 4 1 pad The North Arc airlift 8
+relief 1272 1613 6 4 1 pad The North Arc airlift 9
+relief 1442 1613 6 4 1 pad The North Arc airlift 10
+relief 1612 1613 6 4 1 pad The North Arc airlift 11
+relief 1272 1783 6 4 1 pad The North Arc airlift 12
+relief 1442 1783 6 4 1 pad The North Arc airlift 13
+relief 1404 1913 6 4 1 pad The North Arc airlift 14
+relief 762 81 6 4 2 pad The East Arc airlift 1
+relief 932 83 6 4 2 pad The East Arc airlift 2
+relief 1102 83 6 4 2 pad The East Arc airlift 3
+relief 1272 83 6 4 2 pad The East Arc airlift 4
+relief 1416 87 6 4 2 pad The East Arc airlift 5
+relief 762 253 6 4 2 pad The East Arc airlift 6
+relief 932 253 6 4 2 pad The East Arc airlift 7
+relief 1102 253 6 4 2 pad The East Arc airlift 8
+relief 1272 253 6 4 2 pad The East Arc airlift 9
+relief 1412 247 6 4 2 pad The East Arc airlift 10
+relief 762 423 6 4 2 pad The East Arc airlift 11
+relief 932 423 6 4 2 pad The East Arc airlift 12
+relief 1102 423 6 4 2 pad The East Arc airlift 13
+relief 1272 423 6 4 2 pad The East Arc airlift 14
+relief 1412 435 6 4 2 pad The East Arc airlift 15
+relief 762 593 6 4 2 pad The East Arc airlift 16
+relief 932 593 6 4 2 pad The East Arc airlift 17
+relief 1102 593 6 4 2 pad The East Arc airlift 18
+relief 1272 593 6 4 2 pad The East Arc airlift 19
+relief 1420 593 6 4 2 pad The East Arc airlift 20
+relief 82 763 6 4 3 pad The South Arc airlift 1
+relief 252 763 6 4 3 pad The South Arc airlift 2
+relief 422 763 6 4 3 pad The South Arc airlift 3
+relief 592 763 6 4 3 pad The South Arc airlift 4
+relief 82 933 6 4 3 pad The South Arc airlift 5
+relief 252 933 6 4 3 pad The South Arc airlift 6
+relief 422 933 6 4 3 pad The South Arc airlift 7
+relief 592 933 6 4 3 pad The South Arc airlift 8
+relief 82 1103 6 4 3 pad The South Arc airlift 9
+relief 252 1103 6 4 3 pad The South Arc airlift 10
+relief 422 1103 6 4 3 pad The South Arc airlift 11
+relief 592 1103 6 4 3 pad The South Arc airlift 12
+relief 82 1273 6 4 3 pad The South Arc airlift 13
+relief 252 1273 6 4 3 pad The South Arc airlift 14
+relief 422 1273 6 4 3 pad The South Arc airlift 15
+relief 592 1273 6 4 3 pad The South Arc airlift 16
+relief 82 1407 6 4 3 pad The South Arc airlift 17
+relief 240 1409 6 4 3 pad The South Arc airlift 18
+relief 434 1411 6 4 3 pad The South Arc airlift 19
+relief 594 1421 6 4 3 pad The South Arc airlift 20
+relief 1442 763 6 4 4 pad The West Arc airlift 1
+relief 1612 763 6 4 4 pad The West Arc airlift 2
+relief 1782 763 6 4 4 pad The West Arc airlift 3
+relief 1952 763 6 4 4 pad The West Arc airlift 4
+relief 1612 933 6 4 4 pad The West Arc airlift 5
+relief 1782 933 6 4 4 pad The West Arc airlift 6
+relief 1952 933 6 4 4 pad The West Arc airlift 7
+relief 1612 1103 6 4 4 pad The West Arc airlift 8
+relief 1782 1103 6 4 4 pad The West Arc airlift 9
+relief 1952 1103 6 4 4 pad The West Arc airlift 10
+relief 1782 1273 6 4 4 pad The West Arc airlift 11
+relief 1952 1273 6 4 4 pad The West Arc airlift 12
+relief 1958 1407 6 4 4 pad The West Arc airlift 13
+relief 762 1443 6 4 5 pad Bellward airlift 1
+relief 632 1637 6 4 5 pad Bellward airlift 2
+relief 762 1613 6 4 5 pad Bellward airlift 3
+relief 932 1613 6 4 5 pad Bellward airlift 4
+relief 620 1783 6 4 5 pad Bellward airlift 5
+relief 762 1783 6 4 5 pad Bellward airlift 6
+relief 932 1783 6 4 5 pad Bellward airlift 7
+relief 1102 1783 6 4 5 pad Bellward airlift 8
+relief 616 1945 6 4 5 pad Bellward airlift 9
+relief 762 1953 6 4 5 pad Bellward airlift 10
+relief 932 1953 6 4 5 pad Bellward airlift 11
+relief 1102 1953 6 4 5 pad Bellward airlift 12
+relief 1272 1953 6 4 5 pad Bellward airlift 13
+relief 82 83 6 4 6 pad The Clerks’ Quarter airlift 1
+relief 252 83 6 4 6 pad The Clerks’ Quarter airlift 2
+relief 422 83 6 4 6 pad The Clerks’ Quarter airlift 3
+relief 592 83 6 4 6 pad The Clerks’ Quarter airlift 4
+relief 82 253 6 4 6 pad The Clerks’ Quarter airlift 5
+relief 252 253 6 4 6 pad The Clerks’ Quarter airlift 6
+relief 422 253 6 4 6 pad The Clerks’ Quarter airlift 7
+relief 592 253 6 4 6 pad The Clerks’ Quarter airlift 8
+relief 82 423 6 4 6 pad The Clerks’ Quarter airlift 9
+relief 252 423 6 4 6 pad The Clerks’ Quarter airlift 10
+relief 422 423 6 4 6 pad The Clerks’ Quarter airlift 11
+relief 592 423 6 4 6 pad The Clerks’ Quarter airlift 12
+relief 82 593 6 4 6 pad The Clerks’ Quarter airlift 13
+relief 252 593 6 4 6 pad The Clerks’ Quarter airlift 14
+relief 422 593 6 4 6 pad The Clerks’ Quarter airlift 15
+relief 592 593 6 4 6 pad The Clerks’ Quarter airlift 16
+relief 1612 83 6 4 7 pad Second Answer airlift 1
+relief 1782 83 6 4 7 pad Second Answer airlift 2
+relief 1952 83 6 4 7 pad Second Answer airlift 3
+relief 1612 253 6 4 7 pad Second Answer airlift 4
+relief 1782 253 6 4 7 pad Second Answer airlift 5
+relief 1952 253 6 4 7 pad Second Answer airlift 6
+relief 1612 423 6 4 7 pad Second Answer airlift 7
+relief 1782 423 6 4 7 pad Second Answer airlift 8
+relief 1952 423 6 4 7 pad Second Answer airlift 9
+relief 1612 593 6 4 7 pad Second Answer airlift 10
+relief 1784 593 6 4 7 pad Second Answer airlift 11
+relief 1952 593 6 4 7 pad Second Answer airlift 12
+relief 82 1613 6 4 8 pad The Long Spokes airlift 1
+relief 252 1613 6 4 8 pad The Long Spokes airlift 2
+relief 422 1613 6 4 8 pad The Long Spokes airlift 3
+relief 82 1783 6 4 8 pad The Long Spokes airlift 4
+relief 252 1783 6 4 8 pad The Long Spokes airlift 5
+relief 422 1783 6 4 8 pad The Long Spokes airlift 6
+relief 82 1953 6 4 8 pad The Long Spokes airlift 7
+relief 252 1953 6 4 8 pad The Long Spokes airlift 8
+relief 422 1953 6 4 8 pad The Long Spokes airlift 9
+relief 1782 1613 6 4 9 pad The Outer Wall airlift 1
+relief 1952 1613 6 4 9 pad The Outer Wall airlift 2
+relief 1612 1783 6 4 9 pad The Outer Wall airlift 3
+relief 1782 1783 6 4 9 pad The Outer Wall airlift 4
+relief 1952 1783 6 4 9 pad The Outer Wall airlift 5
+relief 1612 1953 6 4 9 pad The Outer Wall airlift 6
+relief 1782 1953 6 4 9 pad The Outer Wall airlift 7
+relief 1952 1953 6 4 9 pad The Outer Wall airlift 8
+presets 78 3177be33
+ships 0 811c9dc5
+landing 1060 1060
+stage 0 The Inner Rings
+  focus 1006 1011 box 647 647 1407 1412
+  fractures 5 38aec731
+  pools 79421 146816 66504 02084e58 9686af36 8f645637
+  civs 2255 112350 e8b0d025
+stage 1 The North Arc
+  focus 1403 1500 box 1010 1091 1793 1965
+  fractures 5 5bdb1340
+  pools 57916 106149 47516 d2b78ec8 a02e7559 f2698110
+  civs 2424 121350 39a43305
+stage 2 The East Arc
+  focus 1068 340 box 708 0 1423 710
+  fractures 6 c533faef
+  pools 81562 146093 64264 f3951b5b 7dfa152f f6cd3716
+  civs 2595 130350 996ca9ff
+stage 3 The South Arc
+  focus 331 1057 box 0 682 695 1424
+  fractures 6 49c2b3d0
+  pools 81959 146384 64468 3add79ba 19bb3063 31e523b5
+  civs 2770 139300 2da17690
+stage 4 The West Arc
+  focus 1795 1003 box 1393 649 2119 1414
+  fractures 7 bab49a24
+  pools 80841 144970 70823 dad0525e 7df0d27f ab0fc7f0
+  civs 2968 148300 78907952
+stage 5 Bellward
+  focus 941 1800 box 608 1384 1384 2119
+  fractures 7 a2d80836
+  pools 74953 134568 65857 20d177c4 a53a1437 26b8fd0b
+  civs 3132 157300 4ba70a1e
+stage 6 The Clerks’ Quarter
+  focus 360 343 box 0 0 722 716
+  fractures 8 43f7892c
+  pools 86032 154179 72715 5016e8ee ca9fc841 edb0f979
+  civs 3315 166300 90c24f18
+stage 7 Second Answer
+  focus 1761 334 box 1407 0 2119 690
+  fractures 8 dcb4a173
+  pools 81411 146492 71570 59bbcca7 0b37a173 9fb9a510
+  civs 3532 175250 30666750
+stage 8 The Long Spokes
+  focus 314 1764 box 0 1398 651 2119
+  fractures 9 68b27bc3
+  pools 76693 138979 69122 7ec76549 dbbfee79 692d9b45
+  civs 3697 184250 86af897b
+stage 9 The Outer Wall
+  focus 1822 1816 box 1372 1398 2119 2119
+  fractures 9 8a4b6151
+  pools 70528 127716 66816 e3a56c04 fbb855df 6149ac8c
+  civs 3867 193250 77b4039b

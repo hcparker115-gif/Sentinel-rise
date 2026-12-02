@@ -1,0 +1,174 @@
+size 1800 1800
+tiles 94caea97
+stage_of c876fe0c
+bldg_at 5ca670e8
+buildings 49275 89c61663
+relief 592 1273 6 4 0 pad Far Green airlift 1
+relief 762 1273 6 4 0 pad Far Green airlift 2
+relief 932 1273 6 4 0 pad Far Green airlift 3
+relief 1102 1275 6 4 0 pad Far Green airlift 4
+relief 592 1443 6 4 0 pad Far Green airlift 5
+relief 762 1443 6 4 0 pad Far Green airlift 6
+relief 932 1443 6 4 0 pad Far Green airlift 7
+relief 1102 1443 6 4 0 pad Far Green airlift 8
+relief 592 1613 6 4 0 pad Far Green airlift 9
+relief 762 1613 6 4 0 pad Far Green airlift 10
+relief 932 1613 6 4 0 pad Far Green airlift 11
+relief 1102 1613 6 4 0 pad Far Green airlift 12
+relief 592 1777 6 4 0 pad Far Green airlift 13
+relief 762 1777 6 4 0 pad Far Green airlift 14
+relief 932 1777 6 4 0 pad Far Green airlift 15
+relief 1102 1777 6 4 0 pad Far Green airlift 16
+relief 82 1273 6 4 1 pad Upper Mews airlift 1
+relief 252 1273 6 4 1 pad Upper Mews airlift 2
+relief 422 1273 6 4 1 pad Upper Mews airlift 3
+relief 82 1443 6 4 1 pad Upper Mews airlift 4
+relief 252 1443 6 4 1 pad Upper Mews airlift 5
+relief 422 1443 6 4 1 pad Upper Mews airlift 6
+relief 82 1613 6 4 1 pad Upper Mews airlift 7
+relief 252 1613 6 4 1 pad Upper Mews airlift 8
+relief 422 1613 6 4 1 pad Upper Mews airlift 9
+relief 82 1777 6 4 1 pad Upper Mews airlift 10
+relief 252 1777 6 4 1 pad Upper Mews airlift 11
+relief 422 1777 6 4 1 pad Upper Mews airlift 12
+relief 924 621 6 4 2 pad Upper Green airlift 1
+relief 1108 603 6 4 2 pad Upper Green airlift 2
+relief 1236 633 6 4 2 pad Upper Green airlift 3
+relief 762 763 6 4 2 pad Upper Green airlift 4
+relief 932 763 6 4 2 pad Upper Green airlift 5
+relief 1102 763 6 4 2 pad Upper Green airlift 6
+relief 1244 755 6 4 2 pad Upper Green airlift 7
+relief 762 933 6 4 2 pad Upper Green airlift 8
+relief 932 933 6 4 2 pad Upper Green airlift 9
+relief 1102 933 6 4 2 pad Upper Green airlift 10
+relief 1250 943 6 4 2 pad Upper Green airlift 11
+relief 762 1103 6 4 2 pad Upper Green airlift 12
+relief 932 1103 6 4 2 pad Upper Green airlift 13
+relief 1102 1103 6 4 2 pad Upper Green airlift 14
+relief 1260 1103 6 4 2 pad Upper Green airlift 15
+relief 1272 1273 6 4 3 pad Low Gate airlift 1
+relief 1442 1273 6 4 3 pad Low Gate airlift 2
+relief 1612 1273 6 4 3 pad Low Gate airlift 3
+relief 1776 1273 6 4 3 pad Low Gate airlift 4
+relief 1272 1443 6 4 3 pad Low Gate airlift 5
+relief 1442 1443 6 4 3 pad Low Gate airlift 6
+relief 1612 1443 6 4 3 pad Low Gate airlift 7
+relief 1776 1443 6 4 3 pad Low Gate airlift 8
+relief 1272 1613 6 4 3 pad Low Gate airlift 9
+relief 1442 1613 6 4 3 pad Low Gate airlift 10
+relief 1612 1613 6 4 3 pad Low Gate airlift 11
+relief 1776 1613 6 4 3 pad Low Gate airlift 12
+relief 1272 1777 6 4 3 pad Low Gate airlift 13
+relief 1442 1777 6 4 3 pad Low Gate airlift 14
+relief 1612 1777 6 4 3 pad Low Gate airlift 15
+relief 1776 1777 6 4 3 pad Low Gate airlift 16
+relief 260 621 6 4 4 pad Old Row airlift 1
+relief 422 601 6 4 4 pad Old Row airlift 2
+relief 592 593 6 4 4 pad Old Row airlift 3
+relief 82 763 6 4 4 pad Old Row airlift 4
+relief 252 763 6 4 4 pad Old Row airlift 5
+relief 422 763 6 4 4 pad Old Row airlift 6
+relief 592 763 6 4 4 pad Old Row airlift 7
+relief 82 933 6 4 4 pad Old Row airlift 8
+relief 252 933 6 4 4 pad Old Row airlift 9
+relief 422 933 6 4 4 pad Old Row airlift 10
+relief 592 933 6 4 4 pad Old Row airlift 11
+relief 84 1103 6 4 4 pad Old Row airlift 12
+relief 252 1103 6 4 4 pad Old Row airlift 13
+relief 422 1103 6 4 4 pad Old Row airlift 14
+relief 592 1103 6 4 4 pad Old Row airlift 15
+relief 1432 617 6 4 5 pad Inner Heights airlift 1
+relief 1616 613 6 4 5 pad Inner Heights airlift 2
+relief 1776 595 6 4 5 pad Inner Heights airlift 3
+relief 1442 763 6 4 5 pad Inner Heights airlift 4
+relief 1612 763 6 4 5 pad Inner Heights airlift 5
+relief 1776 763 6 4 5 pad Inner Heights airlift 6
+relief 1442 933 6 4 5 pad Inner Heights airlift 7
+relief 1612 933 6 4 5 pad Inner Heights airlift 8
+relief 1776 933 6 4 5 pad Inner Heights airlift 9
+relief 1442 1103 6 4 5 pad Inner Heights airlift 10
+relief 1612 1103 6 4 5 pad Inner Heights airlift 11
+relief 1776 1103 6 4 5 pad Inner Heights airlift 12
+relief 592 83 6 4 6 pad New Gate airlift 1
+relief 762 83 6 4 6 pad New Gate airlift 2
+relief 932 83 6 4 6 pad New Gate airlift 3
+relief 1102 83 6 4 6 pad New Gate airlift 4
+relief 592 253 6 4 6 pad New Gate airlift 5
+relief 762 253 6 4 6 pad New Gate airlift 6
+relief 932 253 6 4 6 pad New Gate airlift 7
+relief 1102 253 6 4 6 pad New Gate airlift 8
+relief 594 423 6 4 6 pad New Gate airlift 9
+relief 762 423 6 4 6 pad New Gate airlift 10
+relief 932 423 6 4 6 pad New Gate airlift 11
+relief 1102 423 6 4 6 pad New Gate airlift 12
+relief 762 593 6 4 6 pad New Gate airlift 13
+relief 82 83 6 4 7 pad East Cross airlift 1
+relief 252 83 6 4 7 pad East Cross airlift 2
+relief 422 83 6 4 7 pad East Cross airlift 3
+relief 82 253 6 4 7 pad East Cross airlift 4
+relief 252 253 6 4 7 pad East Cross airlift 5
+relief 422 253 6 4 7 pad East Cross airlift 6
+relief 82 423 6 4 7 pad East Cross airlift 7
+relief 252 423 6 4 7 pad East Cross airlift 8
+relief 422 421 6 4 7 pad East Cross airlift 9
+relief 82 593 6 4 7 pad East Cross airlift 10
+relief 1272 83 6 4 8 pad Bell Market airlift 1
+relief 1442 83 6 4 8 pad Bell Market airlift 2
+relief 1612 83 6 4 8 pad Bell Market airlift 3
+relief 1776 83 6 4 8 pad Bell Market airlift 4
+relief 1272 253 6 4 8 pad Bell Market airlift 5
+relief 1442 253 6 4 8 pad Bell Market airlift 6
+relief 1612 253 6 4 8 pad Bell Market airlift 7
+relief 1776 253 6 4 8 pad Bell Market airlift 8
+relief 1272 423 6 4 8 pad Bell Market airlift 9
+relief 1442 423 6 4 8 pad Bell Market airlift 10
+relief 1612 423 6 4 8 pad Bell Market airlift 11
+relief 1776 423 6 4 8 pad Bell Market airlift 12
+presets 81 66c74716
+ships 0 811c9dc5
+landing 900 1775
+stage 0 Far Green
+  focus 863 1523 box 553 1177 1185 1799
+  fractures 4 55598a2f
+  pools 34179 117344 50541 943be518 8b622fab 9753dc75
+  civs 1801 90000 05cb1801
+stage 1 Upper Mews
+  focus 279 1500 box 0 1162 583 1799
+  fractures 4 1f974963
+  pools 35314 116930 52997 0049c378 750e618f a6e4536b
+  civs 1959 97200 52580870
+stage 2 Upper Green
+  focus 978 942 box 657 585 1264 1275
+  fractures 5 38f70cd8
+  pools 34253 118942 54610 b1ea0b60 1f5ab864 613a54ea
+  civs 2088 104400 b7e1182e
+stage 3 Low Gate
+  focus 1484 1511 box 1164 1195 1799 1799
+  fractures 5 619499be
+  pools 35922 126029 54947 679e9885 cf219692 f9764ce2
+  civs 2242 111600 1b9b38f8
+stage 4 Old Row
+  focus 364 919 box 0 586 683 1252
+  fractures 6 ca62aeee
+  pools 39329 133974 61319 2552ac88 6a21d8be 2388d022
+  civs 2394 118800 7518bb79
+stage 5 Inner Heights
+  focus 1531 925 box 1240 595 1799 1239
+  fractures 6 18dbb14b
+  pools 32946 112552 51456 105e7f2d 0ea81062 3710cc29
+  civs 2520 126000 12c4254c
+stage 6 New Gate
+  focus 881 313 box 577 0 1193 663
+  fractures 7 67d417dc
+  pools 28499 95567 43938 e2828a4d 76b31ae5 4652d6b6
+  civs 2679 133200 4391b752
+stage 7 East Cross
+  focus 286 316 box 0 0 591 658
+  fractures 7 2b5d17de
+  pools 38070 124816 57689 65b7a273 6adcc5fe 67818e4e
+  civs 2811 140400 4a7413ff
+stage 8 Bell Market
+  focus 1493 311 box 1180 0 1799 636
+  fractures 8 6a3e6880
+  pools 38941 130865 60236 1795dff3 a84a280a eb9cac89
+  civs 2978 147600 84807384

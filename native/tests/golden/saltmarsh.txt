@@ -1,0 +1,106 @@
+size 1600 1200
+tiles 31f79572
+stage_of d564deb4
+bldg_at 2f024225
+buildings 28857 73387126
+relief 946 629 6 4 0 pad South Quarter airlift 1
+relief 764 765 6 4 0 pad South Quarter airlift 2
+relief 932 761 6 4 0 pad South Quarter airlift 3
+relief 1074 761 6 4 0 pad South Quarter airlift 4
+relief 592 933 6 4 0 pad South Quarter airlift 5
+relief 762 933 6 4 0 pad South Quarter airlift 6
+relief 932 933 6 4 0 pad South Quarter airlift 7
+relief 1102 933 6 4 0 pad South Quarter airlift 8
+relief 592 1103 6 4 0 pad South Quarter airlift 9
+relief 762 1103 6 4 0 pad South Quarter airlift 10
+relief 932 1103 6 4 0 pad South Quarter airlift 11
+relief 1102 1103 6 4 0 pad South Quarter airlift 12
+relief 430 433 6 4 1 pad High Market airlift 1
+relief 592 423 6 4 1 pad High Market airlift 2
+relief 750 453 6 4 1 pad High Market airlift 3
+relief 272 593 6 4 1 pad High Market airlift 4
+relief 422 593 6 4 1 pad High Market airlift 5
+relief 592 593 6 4 1 pad High Market airlift 6
+relief 762 593 6 4 1 pad High Market airlift 7
+relief 422 763 6 4 1 pad High Market airlift 8
+relief 592 763 6 4 1 pad High Market airlift 9
+relief 1102 611 6 4 2 pad Far Yards airlift 1
+relief 1272 595 6 4 2 pad Far Yards airlift 2
+relief 1442 599 6 4 2 pad Far Yards airlift 3
+relief 1272 763 6 4 2 pad Far Yards airlift 4
+relief 1442 763 6 4 2 pad Far Yards airlift 5
+relief 1272 933 6 4 2 pad Far Yards airlift 6
+relief 1442 933 6 4 2 pad Far Yards airlift 7
+relief 1272 1103 6 4 2 pad Far Yards airlift 8
+relief 1442 1103 6 4 2 pad Far Yards airlift 9
+relief 82 601 6 4 3 pad North Reach airlift 1
+relief 82 763 6 4 3 pad North Reach airlift 2
+relief 252 763 6 4 3 pad North Reach airlift 3
+relief 82 933 6 4 3 pad North Reach airlift 4
+relief 252 933 6 4 3 pad North Reach airlift 5
+relief 422 933 6 4 3 pad North Reach airlift 6
+relief 82 1103 6 4 3 pad North Reach airlift 7
+relief 252 1103 6 4 3 pad North Reach airlift 8
+relief 422 1103 6 4 3 pad North Reach airlift 9
+relief 592 83 6 4 4 pad New Commons airlift 1
+relief 764 83 6 4 4 pad New Commons airlift 2
+relief 932 83 6 4 4 pad New Commons airlift 3
+relief 1102 83 6 4 4 pad New Commons airlift 4
+relief 592 253 6 4 4 pad New Commons airlift 5
+relief 762 253 6 4 4 pad New Commons airlift 6
+relief 932 253 6 4 4 pad New Commons airlift 7
+relief 1100 251 6 4 4 pad New Commons airlift 8
+relief 932 423 6 4 4 pad New Commons airlift 9
+relief 1076 425 6 4 4 pad New Commons airlift 10
+relief 1270 83 6 4 5 pad Far Heights airlift 1
+relief 1442 83 6 4 5 pad Far Heights airlift 2
+relief 1272 253 6 4 5 pad Far Heights airlift 3
+relief 1442 253 6 4 5 pad Far Heights airlift 4
+relief 1272 423 6 4 5 pad Far Heights airlift 5
+relief 1442 423 6 4 5 pad Far Heights airlift 6
+relief 82 83 6 4 6 pad Low Wharf airlift 1
+relief 252 83 6 4 6 pad Low Wharf airlift 2
+relief 422 83 6 4 6 pad Low Wharf airlift 3
+relief 82 253 6 4 6 pad Low Wharf airlift 4
+relief 252 253 6 4 6 pad Low Wharf airlift 5
+relief 422 253 6 4 6 pad Low Wharf airlift 6
+relief 82 423 6 4 6 pad Low Wharf airlift 7
+relief 252 423 6 4 6 pad Low Wharf airlift 8
+presets 48 2ff0b1b8
+ships 0 811c9dc5
+landing 800 1175
+stage 0 South Quarter
+  focus 866 974 box 531 602 1154 1199
+  fractures 3 fc41a67e
+  pools 25497 83187 36596 472baa1f 219c18f0 75394110
+  civs 1369 68550 2692e7c9
+stage 1 High Market
+  focus 595 628 box 274 318 978 934
+  fractures 3 549aaaf6
+  pools 21639 69593 30698 300d276b 24b9ccca 2d53c81c
+  civs 1489 74050 0a643e7f
+stage 2 Far Yards
+  focus 1348 894 box 1057 595 1599 1199
+  fractures 4 c525c80b
+  pools 29361 96033 47791 2b6c99cf 377ea146 68a76139
+  civs 1578 79500 7d7d2c3f
+stage 3 North Reach
+  focus 239 928 box 0 590 557 1199
+  fractures 4 962e023d
+  pools 28153 92277 43403 b5aad0c4 fa9ebc6a 74b9a364
+  civs 1705 85000 c6d2b88e
+stage 4 New Commons
+  focus 852 247 box 537 0 1132 614
+  fractures 5 340ca14a
+  pools 26912 88606 40895 2a5b7aca 01c3f725 aaf67400
+  civs 1810 90500 09986903
+stage 5 Far Heights
+  focus 1346 307 box 1064 0 1599 607
+  fractures 5 f145bc64
+  pools 29763 98149 48655 9bd49565 7f686dd3 3c99ad9a
+  civs 1908 95950 53917bb6
+stage 6 Low Wharf
+  focus 248 271 box 0 0 555 604
+  fractures 6 0d294c0a
+  pools 28757 94063 43983 b8aa388f 42ad90c2 b7b8b305
+  civs 2043 101450 6c8baae7

@@ -1,0 +1,293 @@
+size 2600 2600
+tiles 499b93c5
+stage_of fb466c8a
+bldg_at 82314c8f
+buildings 109410 d0e1536b
+relief 1102 1953 6 4 0 pad Old Quarter airlift 1
+relief 1272 1953 6 4 0 pad Old Quarter airlift 2
+relief 1442 1953 6 4 0 pad Old Quarter airlift 3
+relief 1580 1993 6 4 0 pad Old Quarter airlift 4
+relief 932 2123 6 4 0 pad Old Quarter airlift 5
+relief 1102 2123 6 4 0 pad Old Quarter airlift 6
+relief 1272 2123 6 4 0 pad Old Quarter airlift 7
+relief 1442 2123 6 4 0 pad Old Quarter airlift 8
+relief 1612 2123 6 4 0 pad Old Quarter airlift 9
+relief 932 2293 6 4 0 pad Old Quarter airlift 10
+relief 1102 2293 6 4 0 pad Old Quarter airlift 11
+relief 1272 2293 6 4 0 pad Old Quarter airlift 12
+relief 1442 2293 6 4 0 pad Old Quarter airlift 13
+relief 1612 2293 6 4 0 pad Old Quarter airlift 14
+relief 932 2463 6 4 0 pad Old Quarter airlift 15
+relief 1102 2463 6 4 0 pad Old Quarter airlift 16
+relief 1272 2463 6 4 0 pad Old Quarter airlift 17
+relief 1442 2463 6 4 0 pad Old Quarter airlift 18
+relief 1612 2461 6 4 0 pad Old Quarter airlift 19
+relief 1638 1143 6 4 1 pad Upper Bank airlift 1
+relief 1754 1143 6 4 1 pad Upper Bank airlift 2
+relief 1442 1273 6 4 1 pad Upper Bank airlift 3
+relief 1612 1273 6 4 1 pad Upper Bank airlift 4
+relief 1782 1273 6 4 1 pad Upper Bank airlift 5
+relief 1940 1281 6 4 1 pad Upper Bank airlift 6
+relief 1284 1437 6 4 1 pad Upper Bank airlift 7
+relief 1442 1443 6 4 1 pad Upper Bank airlift 8
+relief 1612 1443 6 4 1 pad Upper Bank airlift 9
+relief 1782 1443 6 4 1 pad Upper Bank airlift 10
+relief 1952 1443 6 4 1 pad Upper Bank airlift 11
+relief 1288 1615 6 4 1 pad Upper Bank airlift 12
+relief 1442 1613 6 4 1 pad Upper Bank airlift 13
+relief 1612 1613 6 4 1 pad Upper Bank airlift 14
+relief 1782 1613 6 4 1 pad Upper Bank airlift 15
+relief 1952 1613 6 4 1 pad Upper Bank airlift 16
+relief 1276 1783 6 4 1 pad Upper Bank airlift 17
+relief 1442 1783 6 4 1 pad Upper Bank airlift 18
+relief 1612 1783 6 4 1 pad Upper Bank airlift 19
+relief 1782 1783 6 4 1 pad Upper Bank airlift 20
+relief 1952 1783 6 4 1 pad Upper Bank airlift 21
+relief 1782 1953 6 4 1 pad Upper Bank airlift 22
+relief 768 1105 6 4 2 pad Inner Cross airlift 1
+relief 762 1273 6 4 2 pad Inner Cross airlift 2
+relief 932 1273 6 4 2 pad Inner Cross airlift 3
+relief 1102 1273 6 4 2 pad Inner Cross airlift 4
+relief 626 1443 6 4 2 pad Inner Cross airlift 5
+relief 762 1443 6 4 2 pad Inner Cross airlift 6
+relief 932 1443 6 4 2 pad Inner Cross airlift 7
+relief 1102 1443 6 4 2 pad Inner Cross airlift 8
+relief 592 1613 6 4 2 pad Inner Cross airlift 9
+relief 762 1613 6 4 2 pad Inner Cross airlift 10
+relief 932 1613 6 4 2 pad Inner Cross airlift 11
+relief 1102 1613 6 4 2 pad Inner Cross airlift 12
+relief 592 1783 6 4 2 pad Inner Cross airlift 13
+relief 762 1783 6 4 2 pad Inner Cross airlift 14
+relief 932 1783 6 4 2 pad Inner Cross airlift 15
+relief 1102 1783 6 4 2 pad Inner Cross airlift 16
+relief 762 1953 6 4 2 pad Inner Cross airlift 17
+relief 932 1953 6 4 2 pad Inner Cross airlift 18
+relief 82 1815 6 4 3 pad Lantern Row airlift 1
+relief 256 1787 6 4 3 pad Lantern Row airlift 2
+relief 422 1783 6 4 3 pad Lantern Row airlift 3
+relief 82 1953 6 4 3 pad Lantern Row airlift 4
+relief 252 1953 6 4 3 pad Lantern Row airlift 5
+relief 422 1953 6 4 3 pad Lantern Row airlift 6
+relief 592 1953 6 4 3 pad Lantern Row airlift 7
+relief 82 2123 6 4 3 pad Lantern Row airlift 8
+relief 252 2123 6 4 3 pad Lantern Row airlift 9
+relief 422 2123 6 4 3 pad Lantern Row airlift 10
+relief 592 2123 6 4 3 pad Lantern Row airlift 11
+relief 762 2123 6 4 3 pad Lantern Row airlift 12
+relief 82 2293 6 4 3 pad Lantern Row airlift 13
+relief 252 2293 6 4 3 pad Lantern Row airlift 14
+relief 422 2293 6 4 3 pad Lantern Row airlift 15
+relief 592 2293 6 4 3 pad Lantern Row airlift 16
+relief 762 2293 6 4 3 pad Lantern Row airlift 17
+relief 82 2463 6 4 3 pad Lantern Row airlift 18
+relief 252 2463 6 4 3 pad Lantern Row airlift 19
+relief 422 2463 6 4 3 pad Lantern Row airlift 20
+relief 592 2463 6 4 3 pad Lantern Row airlift 21
+relief 762 2463 6 4 3 pad Lantern Row airlift 22
+relief 1952 1953 6 4 4 pad High Wharf airlift 1
+relief 2122 1953 6 4 4 pad High Wharf airlift 2
+relief 2292 1953 6 4 4 pad High Wharf airlift 3
+relief 2454 1967 6 4 4 pad High Wharf airlift 4
+relief 1782 2123 6 4 4 pad High Wharf airlift 5
+relief 1952 2123 6 4 4 pad High Wharf airlift 6
+relief 2122 2123 6 4 4 pad High Wharf airlift 7
+relief 2292 2123 6 4 4 pad High Wharf airlift 8
+relief 2462 2123 6 4 4 pad High Wharf airlift 9
+relief 1782 2293 6 4 4 pad High Wharf airlift 10
+relief 1952 2293 6 4 4 pad High Wharf airlift 11
+relief 2122 2293 6 4 4 pad High Wharf airlift 12
+relief 2292 2293 6 4 4 pad High Wharf airlift 13
+relief 2462 2293 6 4 4 pad High Wharf airlift 14
+relief 1782 2463 6 4 4 pad High Wharf airlift 15
+relief 1952 2463 6 4 4 pad High Wharf airlift 16
+relief 2122 2463 6 4 4 pad High Wharf airlift 17
+relief 2292 2463 6 4 4 pad High Wharf airlift 18
+relief 2462 2463 6 4 4 pad High Wharf airlift 19
+relief 2122 1273 6 4 5 pad Grey Quarter airlift 1
+relief 2292 1273 6 4 5 pad Grey Quarter airlift 2
+relief 2462 1273 6 4 5 pad Grey Quarter airlift 3
+relief 2122 1443 6 4 5 pad Grey Quarter airlift 4
+relief 2292 1443 6 4 5 pad Grey Quarter airlift 5
+relief 2462 1443 6 4 5 pad Grey Quarter airlift 6
+relief 2122 1613 6 4 5 pad Grey Quarter airlift 7
+relief 2292 1613 6 4 5 pad Grey Quarter airlift 8
+relief 2462 1613 6 4 5 pad Grey Quarter airlift 9
+relief 2122 1783 6 4 5 pad Grey Quarter airlift 10
+relief 2292 1783 6 4 5 pad Grey Quarter airlift 11
+relief 2462 1781 6 4 5 pad Grey Quarter airlift 12
+relief 82 933 6 4 6 pad Upper Wharf airlift 1
+relief 252 933 6 4 6 pad Upper Wharf airlift 2
+relief 422 933 6 4 6 pad Upper Wharf airlift 3
+relief 592 933 6 4 6 pad Upper Wharf airlift 4
+relief 82 1103 6 4 6 pad Upper Wharf airlift 5
+relief 252 1103 6 4 6 pad Upper Wharf airlift 6
+relief 422 1103 6 4 6 pad Upper Wharf airlift 7
+relief 592 1103 6 4 6 pad Upper Wharf airlift 8
+relief 82 1273 6 4 6 pad Upper Wharf airlift 9
+relief 252 1273 6 4 6 pad Upper Wharf airlift 10
+relief 422 1273 6 4 6 pad Upper Wharf airlift 11
+relief 592 1273 6 4 6 pad Upper Wharf airlift 12
+relief 82 1443 6 4 6 pad Upper Wharf airlift 13
+relief 252 1443 6 4 6 pad Upper Wharf airlift 14
+relief 422 1443 6 4 6 pad Upper Wharf airlift 15
+relief 82 1613 6 4 6 pad Upper Wharf airlift 16
+relief 252 1613 6 4 6 pad Upper Wharf airlift 17
+relief 422 1613 6 4 6 pad Upper Wharf airlift 18
+relief 1118 623 6 4 7 pad High Bank airlift 1
+relief 1274 595 6 4 7 pad High Bank airlift 2
+relief 1442 593 6 4 7 pad High Bank airlift 3
+relief 1612 593 6 4 7 pad High Bank airlift 4
+relief 774 769 6 4 7 pad High Bank airlift 5
+relief 932 763 6 4 7 pad High Bank airlift 6
+relief 1102 763 6 4 7 pad High Bank airlift 7
+relief 1272 763 6 4 7 pad High Bank airlift 8
+relief 1442 763 6 4 7 pad High Bank airlift 9
+relief 1612 763 6 4 7 pad High Bank airlift 10
+relief 762 933 6 4 7 pad High Bank airlift 11
+relief 932 933 6 4 7 pad High Bank airlift 12
+relief 1102 933 6 4 7 pad High Bank airlift 13
+relief 1272 933 6 4 7 pad High Bank airlift 14
+relief 1442 933 6 4 7 pad High Bank airlift 15
+relief 1612 933 6 4 7 pad High Bank airlift 16
+relief 932 1103 6 4 7 pad High Bank airlift 17
+relief 1102 1103 6 4 7 pad High Bank airlift 18
+relief 1272 1103 6 4 7 pad High Bank airlift 19
+relief 1442 1103 6 4 7 pad High Bank airlift 20
+relief 1272 1273 6 4 7 pad High Bank airlift 21
+relief 1794 629 6 4 8 pad Upper Gate airlift 1
+relief 1950 621 6 4 8 pad Upper Gate airlift 2
+relief 2124 605 6 4 8 pad Upper Gate airlift 3
+relief 2292 593 6 4 8 pad Upper Gate airlift 4
+relief 2462 593 6 4 8 pad Upper Gate airlift 5
+relief 1782 763 6 4 8 pad Upper Gate airlift 6
+relief 1952 763 6 4 8 pad Upper Gate airlift 7
+relief 2122 763 6 4 8 pad Upper Gate airlift 8
+relief 2292 763 6 4 8 pad Upper Gate airlift 9
+relief 2462 763 6 4 8 pad Upper Gate airlift 10
+relief 1782 933 6 4 8 pad Upper Gate airlift 11
+relief 1952 933 6 4 8 pad Upper Gate airlift 12
+relief 2122 933 6 4 8 pad Upper Gate airlift 13
+relief 2292 933 6 4 8 pad Upper Gate airlift 14
+relief 2462 933 6 4 8 pad Upper Gate airlift 15
+relief 1952 1103 6 4 8 pad Upper Gate airlift 16
+relief 2122 1103 6 4 8 pad Upper Gate airlift 17
+relief 2292 1103 6 4 8 pad Upper Gate airlift 18
+relief 2462 1103 6 4 8 pad Upper Gate airlift 19
+relief 762 83 6 4 9 pad Lower Green airlift 1
+relief 932 83 6 4 9 pad Lower Green airlift 2
+relief 1102 83 6 4 9 pad Lower Green airlift 3
+relief 1272 83 6 4 9 pad Lower Green airlift 4
+relief 1442 83 6 4 9 pad Lower Green airlift 5
+relief 1612 83 6 4 9 pad Lower Green airlift 6
+relief 762 253 6 4 9 pad Lower Green airlift 7
+relief 932 253 6 4 9 pad Lower Green airlift 8
+relief 1102 253 6 4 9 pad Lower Green airlift 9
+relief 1272 253 6 4 9 pad Lower Green airlift 10
+relief 1442 253 6 4 9 pad Lower Green airlift 11
+relief 1612 253 6 4 9 pad Lower Green airlift 12
+relief 780 419 6 4 9 pad Lower Green airlift 13
+relief 932 423 6 4 9 pad Lower Green airlift 14
+relief 1102 423 6 4 9 pad Lower Green airlift 15
+relief 1272 423 6 4 9 pad Lower Green airlift 16
+relief 1442 423 6 4 9 pad Lower Green airlift 17
+relief 1612 423 6 4 9 pad Lower Green airlift 18
+relief 932 593 6 4 9 pad Lower Green airlift 19
+relief 82 83 6 4 10 pad Bell Cross airlift 1
+relief 252 83 6 4 10 pad Bell Cross airlift 2
+relief 422 83 6 4 10 pad Bell Cross airlift 3
+relief 592 83 6 4 10 pad Bell Cross airlift 4
+relief 82 253 6 4 10 pad Bell Cross airlift 5
+relief 252 253 6 4 10 pad Bell Cross airlift 6
+relief 422 253 6 4 10 pad Bell Cross airlift 7
+relief 592 253 6 4 10 pad Bell Cross airlift 8
+relief 82 423 6 4 10 pad Bell Cross airlift 9
+relief 252 423 6 4 10 pad Bell Cross airlift 10
+relief 422 423 6 4 10 pad Bell Cross airlift 11
+relief 592 423 6 4 10 pad Bell Cross airlift 12
+relief 82 593 6 4 10 pad Bell Cross airlift 13
+relief 252 593 6 4 10 pad Bell Cross airlift 14
+relief 422 593 6 4 10 pad Bell Cross airlift 15
+relief 592 593 6 4 10 pad Bell Cross airlift 16
+relief 762 593 6 4 10 pad Bell Cross airlift 17
+relief 82 763 6 4 10 pad Bell Cross airlift 18
+relief 252 763 6 4 10 pad Bell Cross airlift 19
+relief 422 763 6 4 10 pad Bell Cross airlift 20
+relief 592 763 6 4 10 pad Bell Cross airlift 21
+relief 1782 83 6 4 11 pad Far Yards airlift 1
+relief 1952 83 6 4 11 pad Far Yards airlift 2
+relief 2122 83 6 4 11 pad Far Yards airlift 3
+relief 2292 83 6 4 11 pad Far Yards airlift 4
+relief 2462 83 6 4 11 pad Far Yards airlift 5
+relief 1782 253 6 4 11 pad Far Yards airlift 6
+relief 1952 253 6 4 11 pad Far Yards airlift 7
+relief 2122 253 6 4 11 pad Far Yards airlift 8
+relief 2292 253 6 4 11 pad Far Yards airlift 9
+relief 2462 253 6 4 11 pad Far Yards airlift 10
+relief 1782 423 6 4 11 pad Far Yards airlift 11
+relief 1952 423 6 4 11 pad Far Yards airlift 12
+relief 2122 423 6 4 11 pad Far Yards airlift 13
+relief 2292 423 6 4 11 pad Far Yards airlift 14
+relief 2462 423 6 4 11 pad Far Yards airlift 15
+presets 169 b32ac5f2
+ships 0 811c9dc5
+landing 1300 2575
+stage 0 Old Quarter
+  focus 1287 2269 box 829 1828 1733 2599
+  fractures 7 0999ab4d
+  pools 61824 198244 94423 bf8bf057 cb41b39a b52b505e
+  civs 2809 140850 7060b50a
+stage 1 Upper Bank
+  focus 1652 1595 box 1279 1113 1993 2075
+  fractures 7 e0da151e
+  pools 53644 179412 79676 4d301365 2a3fec75 5018a402
+  civs 3022 152100 e5b49e8e
+stage 2 Inner Cross
+  focus 922 1589 box 497 1088 1295 2062
+  fractures 8 0eb443f9
+  pools 54199 175800 79153 0b9c1336 76acf1ea d9617d93
+  civs 3270 163400 4499ab5e
+stage 3 Lantern Row
+  focus 416 2217 box 0 1768 866 2599
+  fractures 8 6a034635
+  pools 69740 227571 106817 ca7666be b4601ab7 1bddf616
+  civs 3498 174650 87f9cbca
+stage 4 High Wharf
+  focus 2161 2262 box 1719 1870 2599 2599
+  fractures 9 5ca82960
+  pools 62359 201691 95919 a9112d97 95611294 18b56670
+  civs 3705 185900 9595e615
+stage 5 Grey Quarter
+  focus 2311 1576 box 1970 1168 2599 2003
+  fractures 9 e9bfe769
+  pools 47042 152642 74199 95ec7db0 6f1889cf 31f5bc3f
+  civs 3934 197200 eb0870db
+stage 6 Upper Wharf
+  focus 320 1342 box 0 879 777 1820
+  fractures 10 cfea74e4
+  pools 61166 202037 93163 ac0be4b1 c1494447 9ad81011
+  civs 4169 208450 45c135ce
+stage 7 High Bank
+  focus 1258 917 box 700 551 1718 1346
+  fractures 10 fb6a5117
+  pools 62656 202936 92156 db2067c3 ed212ad9 efb677c6
+  civs 4376 219750 879681f0
+stage 8 Upper Gate
+  focus 2164 911 box 1703 555 2599 1307
+  fractures 11 64afe657
+  pools 59702 193520 90277 f44fa3a1 9012d490 51d8d325
+  civs 4598 231000 d454a0e4
+stage 9 Lower Green
+  focus 1174 302 box 692 0 1644 665
+  fractures 11 c417051e
+  pools 57758 185562 84519 e4f29b67 3fde1a50 bac09848
+  civs 4844 242250 cef72e66
+stage 10 Bell Cross
+  focus 383 478 box 0 0 833 937
+  fractures 12 00e58d9a
+  pools 75340 245781 114385 cf4731cf 358ad698 d0611709
+  civs 5062 253550 1116450c
+stage 11 Far Yards
+  focus 2103 296 box 1631 0 2599 649
+  fractures 12 34b691a2
+  pools 63129 203617 97496 cf4f4e3a 54d5fe56 f821747f
+  civs 5309 264800 89bcd400

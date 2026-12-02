@@ -1,0 +1,70 @@
+size 1200 900
+tiles 70ec0ee7
+stage_of 1918522e
+bldg_at 23f71b34
+buildings 10419 0cf44716
+relief 32 60 6 4 2 pier Pier 1
+relief 26 228 6 4 2 pier Pier 2
+relief -11 372 6 4 4 pier Pier 3
+relief 0 536 6 4 0 pier Pier 4
+relief 36 686 6 4 0 pier Pier 5
+relief 20 828 6 4 0 pier Pier 6
+relief 122 413 6 4 0 pad The Middle Docks airlift 1
+relief 252 423 6 4 0 pad The Middle Docks airlift 2
+relief 420 437 6 4 0 pad The Middle Docks airlift 3
+relief 252 593 6 4 0 pad The Middle Docks airlift 4
+relief 422 593 6 4 0 pad The Middle Docks airlift 5
+relief 252 763 6 4 0 pad The Middle Docks airlift 6
+relief 422 763 6 4 0 pad The Middle Docks airlift 7
+relief 592 423 6 4 1 pad The North Docks airlift 1
+relief 762 423 6 4 1 pad The North Docks airlift 2
+relief 592 593 6 4 1 pad The North Docks airlift 3
+relief 762 593 6 4 1 pad The North Docks airlift 4
+relief 592 763 6 4 1 pad The North Docks airlift 5
+relief 762 763 6 4 1 pad The North Docks airlift 6
+relief 252 83 6 4 2 pad The South Docks airlift 1
+relief 422 83 6 4 2 pad The South Docks airlift 2
+relief 592 83 6 4 2 pad The South Docks airlift 3
+relief 252 253 6 4 2 pad The South Docks airlift 4
+relief 422 253 6 4 2 pad The South Docks airlift 5
+relief 592 253 6 4 2 pad The South Docks airlift 6
+relief 932 445 6 4 3 pad Ropewalk Terrace airlift 1
+relief 1102 423 6 4 3 pad Ropewalk Terrace airlift 2
+relief 932 593 6 4 3 pad Ropewalk Terrace airlift 3
+relief 1102 593 6 4 3 pad Ropewalk Terrace airlift 4
+relief 932 763 6 4 3 pad Ropewalk Terrace airlift 5
+relief 1102 763 6 4 3 pad Ropewalk Terrace airlift 6
+relief 762 83 6 4 4 pad Gull Steps airlift 1
+relief 932 83 6 4 4 pad Gull Steps airlift 2
+relief 1102 83 6 4 4 pad Gull Steps airlift 3
+relief 762 253 6 4 4 pad Gull Steps airlift 4
+relief 932 253 6 4 4 pad Gull Steps airlift 5
+relief 1102 253 6 4 4 pad Gull Steps airlift 6
+presets 89 6df4934e
+ships 18 80513314
+landing 167 536
+stage 0 The Middle Docks
+  focus 302 647 box 0 335 491 899
+  fractures 3 a5f39e4f
+  pools 10298 63179 25124 e0fe9256 d53bb23e c1e7389e
+  civs 1082 54000 364988b1
+stage 1 The North Docks
+  focus 665 642 box 476 342 865 899
+  fractures 3 fd66959a
+  pools 14505 68782 33078 0dd9f1fc 0d04549f a92762f7
+  civs 1166 58300 5e35f0e8
+stage 2 The South Docks
+  focus 413 204 box 0 0 684 462
+  fractures 4 e15bdbb4
+  pools 16079 81597 36054 afb1c85e 6e16e16a 8882ac4e
+  civs 1262 62650 7992de5b
+stage 3 Ropewalk Terrace
+  focus 1028 669 box 824 399 1199 899
+  fractures 4 6a02a596
+  pools 13277 63558 30779 0d463057 f123b768 0bc6326e
+  civs 1345 66950 cadca41c
+stage 4 Gull Steps
+  focus 944 209 box 672 0 1199 464
+  fractures 5 9b2e41e5
+  pools 17814 83550 39211 7e452f3d e05db016 aac51359
+  civs 1415 71300 2b19b589

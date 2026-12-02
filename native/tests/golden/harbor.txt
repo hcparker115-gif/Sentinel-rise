@@ -1,0 +1,194 @@
+size 2380 1715
+tiles 92611ae8
+stage_of c05998a7
+bldg_at eee5a903
+buildings 42274 b915bac0
+relief 52 60 6 4 2 pier Pier 1
+relief 47 225 6 4 2 pier Pier 2
+relief 6 388 6 4 2 pier Pier 3
+relief 20 535 6 4 0 pier Pier 4
+relief 61 704 6 4 0 pier Pier 5
+relief 35 869 6 4 0 pier Pier 6
+relief 13 1009 6 4 0 pier Pier 7
+relief 42 1154 6 4 3 pier Pier 8
+relief 64 1304 6 4 3 pier Pier 9
+relief 32 1448 6 4 3 pier Pier 10
+relief 10 1609 6 4 3 pier Pier 11
+relief 420 593 6 4 0 pad The Middle Docks airlift 1
+relief 592 593 6 4 0 pad The Middle Docks airlift 2
+relief 762 593 6 4 0 pad The Middle Docks airlift 3
+relief 422 763 6 4 0 pad The Middle Docks airlift 4
+relief 592 763 6 4 0 pad The Middle Docks airlift 5
+relief 762 763 6 4 0 pad The Middle Docks airlift 6
+relief 272 939 6 4 0 pad The Middle Docks airlift 7
+relief 422 933 6 4 0 pad The Middle Docks airlift 8
+relief 592 933 6 4 0 pad The Middle Docks airlift 9
+relief 762 933 6 4 0 pad The Middle Docks airlift 10
+relief 280 1091 6 4 0 pad The Middle Docks airlift 11
+relief 422 1103 6 4 0 pad The Middle Docks airlift 12
+relief 592 1103 6 4 0 pad The Middle Docks airlift 13
+relief 762 1103 6 4 0 pad The Middle Docks airlift 14
+relief 932 593 6 4 1 pad The North Docks airlift 1
+relief 1102 593 6 4 1 pad The North Docks airlift 2
+relief 1272 593 6 4 1 pad The North Docks airlift 3
+relief 1412 619 6 4 1 pad The North Docks airlift 4
+relief 932 763 6 4 1 pad The North Docks airlift 5
+relief 1100 763 6 4 1 pad The North Docks airlift 6
+relief 1272 763 6 4 1 pad The North Docks airlift 7
+relief 1422 761 6 4 1 pad The North Docks airlift 8
+relief 932 933 6 4 1 pad The North Docks airlift 9
+relief 1102 933 6 4 1 pad The North Docks airlift 10
+relief 1272 933 6 4 1 pad The North Docks airlift 11
+relief 1440 933 6 4 1 pad The North Docks airlift 12
+relief 932 1103 6 4 1 pad The North Docks airlift 13
+relief 1102 1103 6 4 1 pad The North Docks airlift 14
+relief 1272 1103 6 4 1 pad The North Docks airlift 15
+relief 1442 1103 6 4 1 pad The North Docks airlift 16
+relief 422 83 6 4 2 pad The South Docks airlift 1
+relief 592 83 6 4 2 pad The South Docks airlift 2
+relief 762 83 6 4 2 pad The South Docks airlift 3
+relief 932 83 6 4 2 pad The South Docks airlift 4
+relief 422 253 6 4 2 pad The South Docks airlift 5
+relief 592 253 6 4 2 pad The South Docks airlift 6
+relief 762 253 6 4 2 pad The South Docks airlift 7
+relief 932 253 6 4 2 pad The South Docks airlift 8
+relief 272 417 6 4 2 pad The South Docks airlift 9
+relief 422 423 6 4 2 pad The South Docks airlift 10
+relief 592 423 6 4 2 pad The South Docks airlift 11
+relief 762 423 6 4 2 pad The South Docks airlift 12
+relief 932 423 6 4 2 pad The South Docks airlift 13
+relief 422 1273 6 4 3 pad Ropewalk Terrace airlift 1
+relief 592 1273 6 4 3 pad Ropewalk Terrace airlift 2
+relief 762 1273 6 4 3 pad Ropewalk Terrace airlift 3
+relief 288 1463 6 4 3 pad Ropewalk Terrace airlift 4
+relief 424 1443 6 4 3 pad Ropewalk Terrace airlift 5
+relief 592 1443 6 4 3 pad Ropewalk Terrace airlift 6
+relief 762 1443 6 4 3 pad Ropewalk Terrace airlift 7
+relief 274 1613 6 4 3 pad Ropewalk Terrace airlift 8
+relief 422 1613 6 4 3 pad Ropewalk Terrace airlift 9
+relief 592 1613 6 4 3 pad Ropewalk Terrace airlift 10
+relief 762 1613 6 4 3 pad Ropewalk Terrace airlift 11
+relief 932 1273 6 4 4 pad Gull Steps airlift 1
+relief 1102 1273 6 4 4 pad Gull Steps airlift 2
+relief 1272 1273 6 4 4 pad Gull Steps airlift 3
+relief 1442 1273 6 4 4 pad Gull Steps airlift 4
+relief 932 1443 6 4 4 pad Gull Steps airlift 5
+relief 1102 1443 6 4 4 pad Gull Steps airlift 6
+relief 1272 1443 6 4 4 pad Gull Steps airlift 7
+relief 1442 1443 6 4 4 pad Gull Steps airlift 8
+relief 932 1613 6 4 4 pad Gull Steps airlift 9
+relief 1102 1613 6 4 4 pad Gull Steps airlift 10
+relief 1272 1613 6 4 4 pad Gull Steps airlift 11
+relief 1442 1613 6 4 4 pad Gull Steps airlift 12
+relief 1102 83 6 4 5 pad The Chandlery airlift 1
+relief 1272 83 6 4 5 pad The Chandlery airlift 2
+relief 1442 83 6 4 5 pad The Chandlery airlift 3
+relief 1612 83 6 4 5 pad The Chandlery airlift 4
+relief 1102 253 6 4 5 pad The Chandlery airlift 5
+relief 1272 253 6 4 5 pad The Chandlery airlift 6
+relief 1442 253 6 4 5 pad The Chandlery airlift 7
+relief 1612 253 6 4 5 pad The Chandlery airlift 8
+relief 1102 423 6 4 5 pad The Chandlery airlift 9
+relief 1272 423 6 4 5 pad The Chandlery airlift 10
+relief 1442 423 6 4 5 pad The Chandlery airlift 11
+relief 1612 423 6 4 5 pad The Chandlery airlift 12
+relief 1766 455 6 4 6 pad Lamp Terrace airlift 1
+relief 1612 593 6 4 6 pad Lamp Terrace airlift 2
+relief 1782 593 6 4 6 pad Lamp Terrace airlift 3
+relief 1952 593 6 4 6 pad Lamp Terrace airlift 4
+relief 1612 763 6 4 6 pad Lamp Terrace airlift 5
+relief 1782 763 6 4 6 pad Lamp Terrace airlift 6
+relief 1952 763 6 4 6 pad Lamp Terrace airlift 7
+relief 2122 763 6 4 6 pad Lamp Terrace airlift 8
+relief 1612 933 6 4 6 pad Lamp Terrace airlift 9
+relief 1782 933 6 4 6 pad Lamp Terrace airlift 10
+relief 1952 933 6 4 6 pad Lamp Terrace airlift 11
+relief 1612 1103 6 4 6 pad Lamp Terrace airlift 12
+relief 1782 1103 6 4 6 pad Lamp Terrace airlift 13
+relief 1612 1273 6 4 7 pad Saltwind airlift 1
+relief 1782 1273 6 4 7 pad Saltwind airlift 2
+relief 1936 1283 6 4 7 pad Saltwind airlift 3
+relief 1612 1443 6 4 7 pad Saltwind airlift 4
+relief 1782 1443 6 4 7 pad Saltwind airlift 5
+relief 1952 1443 6 4 7 pad Saltwind airlift 6
+relief 1612 1613 6 4 7 pad Saltwind airlift 7
+relief 1782 1613 6 4 7 pad Saltwind airlift 8
+relief 1952 1613 6 4 7 pad Saltwind airlift 9
+relief 2122 1613 6 4 7 pad Saltwind airlift 10
+relief 1782 83 6 4 8 pad The Long Stair airlift 1
+relief 1952 83 6 4 8 pad The Long Stair airlift 2
+relief 2122 83 6 4 8 pad The Long Stair airlift 3
+relief 2290 83 6 4 8 pad The Long Stair airlift 4
+relief 1782 253 6 4 8 pad The Long Stair airlift 5
+relief 1952 253 6 4 8 pad The Long Stair airlift 6
+relief 2122 253 6 4 8 pad The Long Stair airlift 7
+relief 2292 253 6 4 8 pad The Long Stair airlift 8
+relief 1952 423 6 4 8 pad The Long Stair airlift 9
+relief 2122 423 6 4 8 pad The Long Stair airlift 10
+relief 2292 423 6 4 8 pad The Long Stair airlift 11
+relief 2122 593 6 4 8 pad The Long Stair airlift 12
+relief 2292 593 6 4 8 pad The Long Stair airlift 13
+relief 2282 737 6 4 8 pad The Long Stair airlift 14
+relief 2122 933 6 4 9 pad The Heights airlift 1
+relief 2292 933 6 4 9 pad The Heights airlift 2
+relief 1952 1103 6 4 9 pad The Heights airlift 3
+relief 2122 1103 6 4 9 pad The Heights airlift 4
+relief 2292 1103 6 4 9 pad The Heights airlift 5
+relief 2122 1273 6 4 9 pad The Heights airlift 6
+relief 2292 1273 6 4 9 pad The Heights airlift 7
+relief 2122 1443 6 4 9 pad The Heights airlift 8
+relief 2292 1443 6 4 9 pad The Heights airlift 9
+relief 2292 1613 6 4 9 pad The Heights airlift 10
+presets 324 76190993
+ships 33 679ff594
+landing 331 869
+stage 0 The Middle Docks
+  focus 557 860 box 0 507 851 1159
+  fractures 5 6f75c317
+  pools 22381 123444 50429 0da67fd8 90bbb57d d384eba8
+  civs 2043 102050 3542bb6e
+stage 1 The North Docks
+  focus 1129 857 box 838 492 1468 1165
+  fractures 5 b9ef9bc7
+  pools 29497 132111 57915 fb75f306 4abebd36 4be90238
+  civs 2192 110200 989b1f3e
+stage 2 The South Docks
+  focus 619 285 box 0 0 978 606
+  fractures 6 e8ddc890
+  pools 28067 146943 64314 d477da8a 0e177b60 6cbd2f8f
+  civs 2356 118400 7265c66f
+stage 3 Ropewalk Terrace
+  focus 558 1443 box 0 1145 865 1714
+  fractures 6 49167c27
+  pools 22413 123164 55123 6fcb59b4 302b0bbf dbc5663e
+  civs 2519 126550 d4b5c91b
+stage 4 Gull Steps
+  focus 1159 1435 box 850 1130 1468 1714
+  fractures 7 e6b7413d
+  pools 27994 128729 60387 1e629356 f73b47a2 4d7408f1
+  civs 2703 134700 8ff5a1cc
+stage 5 The Chandlery
+  focus 1320 273 box 960 0 1715 619
+  fractures 7 aa872956
+  pools 33286 147602 69314 6eb537b8 92773ce0 582cc3fe
+  civs 2862 142850 78c535ee
+stage 6 Lamp Terrace
+  focus 1738 795 box 1411 402 2182 1137
+  fractures 8 1543cebc
+  pools 30579 136073 61278 03f92342 494f39e1 6ead9777
+  civs 3011 151050 97dcd640
+stage 7 Saltwind
+  focus 1755 1453 box 1444 1117 2197 1714
+  fractures 8 2542328a
+  pools 27255 126500 59531 f50c6364 5027c455 4d24381b
+  civs 3171 159200 6efcd3ef
+stage 8 The Long Stair
+  focus 2071 323 box 1683 0 2379 757
+  fractures 9 97ff2c43
+  pools 35330 162492 75297 432ffd3d c4c3db16 49e30271
+  civs 3357 167350 8394f222
+stage 9 The Heights
+  focus 2182 1204 box 1851 736 2379 1714
+  fractures 9 b2677b9d
+  pools 28763 131996 61734 9b032fe5 33b085df 280cd7e7
+  civs 3501 175550 a677cfaf

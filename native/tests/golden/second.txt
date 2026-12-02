@@ -1,0 +1,69 @@
+size 1000 1000
+tiles d886f81c
+stage_of 89593c61
+bldg_at 0586a543
+buildings 31047 11b6bfb5
+relief 497 497 6 6 0 anchor The Anchor
+relief 436 279 6 4 0 pad The Inner Rings airlift 1
+relief 554 285 6 4 0 pad The Inner Rings airlift 2
+relief 280 445 6 4 0 pad The Inner Rings airlift 3
+relief 592 423 6 4 0 pad The Inner Rings airlift 4
+relief 746 455 6 4 0 pad The Inner Rings airlift 5
+relief 286 557 6 4 0 pad The Inner Rings airlift 6
+relief 422 593 6 4 0 pad The Inner Rings airlift 7
+relief 592 593 6 4 0 pad The Inner Rings airlift 8
+relief 722 563 6 4 0 pad The Inner Rings airlift 9
+relief 458 739 6 4 0 pad The Inner Rings airlift 10
+relief 568 725 6 4 0 pad The Inner Rings airlift 11
+relief 932 593 6 4 1 pad The North Arc airlift 1
+relief 762 763 6 4 1 pad The North Arc airlift 2
+relief 932 763 6 4 1 pad The North Arc airlift 3
+relief 592 933 6 4 1 pad The North Arc airlift 4
+relief 762 933 6 4 1 pad The North Arc airlift 5
+relief 932 933 6 4 1 pad The North Arc airlift 6
+relief 82 593 6 4 2 pad The East Arc airlift 1
+relief 82 763 6 4 2 pad The East Arc airlift 2
+relief 252 763 6 4 2 pad The East Arc airlift 3
+relief 82 933 6 4 2 pad The East Arc airlift 4
+relief 252 933 6 4 2 pad The East Arc airlift 5
+relief 422 933 6 4 2 pad The East Arc airlift 6
+relief 592 83 6 4 3 pad The South Arc airlift 1
+relief 762 83 6 4 3 pad The South Arc airlift 2
+relief 932 83 6 4 3 pad The South Arc airlift 3
+relief 762 253 6 4 3 pad The South Arc airlift 4
+relief 932 253 6 4 3 pad The South Arc airlift 5
+relief 932 423 6 4 3 pad The South Arc airlift 6
+relief 82 83 6 4 4 pad The West Arc airlift 1
+relief 252 83 6 4 4 pad The West Arc airlift 2
+relief 422 83 6 4 4 pad The West Arc airlift 3
+relief 82 253 6 4 4 pad The West Arc airlift 4
+relief 252 253 6 4 4 pad The West Arc airlift 5
+relief 82 423 6 4 4 pad The West Arc airlift 6
+presets 30 6790561b
+ships 0 811c9dc5
+landing 500 500
+stage 0 The Inner Rings
+  focus 507 506 box 230 229 791 786
+  fractures 3 6b2b63ed
+  pools 25653 48741 17476 d7cc23ee a7e8a00c 2cdbd439
+  civs 994 50000 bd80d640
+stage 1 The North Arc
+  focus 790 775 box 501 486 999 999
+  fractures 3 02292ad0
+  pools 34895 64804 30001 301626d6 92ca59aa c86f0ebc
+  civs 1079 54000 6ab76ac6
+stage 2 The East Arc
+  focus 224 780 box 0 500 514 999
+  fractures 4 b7fcbf58
+  pools 35997 65798 30798 eb940dcb 4a1fa614 64b2721f
+  civs 1159 58000 5c82c94f
+stage 3 The South Arc
+  focus 773 215 box 485 0 999 499
+  fractures 4 574bfc8d
+  pools 35720 65373 30462 aa3ba673 8ef876ce d8586f16
+  civs 1239 62000 fd6cc142
+stage 4 The West Arc
+  focus 216 228 box 0 0 501 512
+  fractures 5 9de0f563
+  pools 36446 65732 30806 60c5164f 2d6c7a3f 5933931f
+  civs 1316 66000 c434ab9a

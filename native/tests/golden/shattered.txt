@@ -1,0 +1,46 @@
+size 1100 1000
+tiles adf6afc9
+stage_of 3f351bbe
+bldg_at d7524ea3
+buildings 2230 836fd77d
+relief 410 453 6 4 0 pad West Ward airlift 1
+relief 418 569 6 4 0 pad West Ward airlift 2
+relief 252 763 6 4 0 pad West Ward airlift 3
+relief 422 763 6 4 0 pad West Ward airlift 4
+relief 82 593 6 4 1 pad Inner Yards airlift
+relief 422 253 6 4 2 pad High Green airlift 1
+relief 570 259 6 4 2 pad High Green airlift 2
+relief 932 423 6 4 3 pad North Row airlift 1
+relief 766 609 6 4 3 pad North Row airlift 2
+relief 932 593 6 4 3 pad North Row airlift 3
+relief 754 751 6 4 3 pad North Row airlift 4
+relief 948 737 6 4 3 pad North Row airlift 5
+relief 948 83 6 4 4 pad East Row airlift
+presets 20 bf7bf79d
+ships 0 811c9dc5
+landing 343 748
+stage 0 West Ward
+  focus 358 679 box 50 447 693 999
+  fractures 3 8b22d2a0
+  pools 4811 16420 6865 137ac9df d9613cb3 4ad93fbf
+  civs 1103 55000 75b9802a
+stage 1 Inner Yards
+  focus 115 559 box 0 105 323 999
+  fractures 3 1ebb478a
+  pools 1294 5279 2025 3146872f cd02b133 46288b65
+  civs 1188 59400 d5e543f9
+stage 2 High Green
+  focus 444 239 box 0 0 743 503
+  fractures 4 59fd723d
+  pools 3295 11664 4871 143e3796 a9ad2c2f ce3e95a3
+  civs 1275 63800 1243a95c
+stage 3 North Row
+  focus 918 584 box 607 330 1099 999
+  fractures 4 6674f9c5
+  pools 4815 17910 7327 77b89fc0 eaec374c 935f1095
+  civs 1360 68200 c0874a11
+stage 4 East Row
+  focus 979 136 box 675 0 1099 396
+  fractures 5 fbb08103
+  pools 405 1625 408 395e1620 d85fba47 985c8999
+  civs 1444 72600 e694cdfe

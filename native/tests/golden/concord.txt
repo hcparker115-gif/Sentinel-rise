@@ -1,0 +1,107 @@
+size 1400 1400
+tiles 95201abe
+stage_of 66767949
+bldg_at 85f0de7f
+buildings 31112 ff5be01d
+relief 614 779 6 4 0 pad Old Bank airlift 1
+relief 762 763 6 4 0 pad Old Bank airlift 2
+relief 904 763 6 4 0 pad Old Bank airlift 3
+relief 592 933 6 4 0 pad Old Bank airlift 4
+relief 762 933 6 4 0 pad Old Bank airlift 5
+relief 932 933 6 4 0 pad Old Bank airlift 6
+relief 592 1103 6 4 0 pad Old Bank airlift 7
+relief 762 1103 6 4 0 pad Old Bank airlift 8
+relief 932 1103 6 4 0 pad Old Bank airlift 9
+relief 592 1273 6 4 0 pad Old Bank airlift 10
+relief 762 1273 6 4 0 pad Old Bank airlift 11
+relief 932 1273 6 4 0 pad Old Bank airlift 12
+relief 1102 763 6 4 1 pad Old Row airlift 1
+relief 1272 763 6 4 1 pad Old Row airlift 2
+relief 1102 933 6 4 1 pad Old Row airlift 3
+relief 1272 933 6 4 1 pad Old Row airlift 4
+relief 1102 1103 6 4 1 pad Old Row airlift 5
+relief 1272 1103 6 4 1 pad Old Row airlift 6
+relief 1102 1273 6 4 1 pad Old Row airlift 7
+relief 1270 1273 6 4 1 pad Old Row airlift 8
+relief 82 941 6 4 2 pad Grey Hollow airlift 1
+relief 254 945 6 4 2 pad Grey Hollow airlift 2
+relief 420 953 6 4 2 pad Grey Hollow airlift 3
+relief 82 1103 6 4 2 pad Grey Hollow airlift 4
+relief 252 1103 6 4 2 pad Grey Hollow airlift 5
+relief 422 1103 6 4 2 pad Grey Hollow airlift 6
+relief 82 1273 6 4 2 pad Grey Hollow airlift 7
+relief 252 1273 6 4 2 pad Grey Hollow airlift 8
+relief 422 1273 6 4 2 pad Grey Hollow airlift 9
+relief 264 463 6 4 3 pad Far Reach airlift 1
+relief 414 455 6 4 3 pad Far Reach airlift 2
+relief 82 593 6 4 3 pad Far Reach airlift 3
+relief 252 593 6 4 3 pad Far Reach airlift 4
+relief 422 593 6 4 3 pad Far Reach airlift 5
+relief 558 609 6 4 3 pad Far Reach airlift 6
+relief 82 763 6 4 3 pad Far Reach airlift 7
+relief 252 763 6 4 3 pad Far Reach airlift 8
+relief 422 763 6 4 3 pad Far Reach airlift 9
+relief 592 83 6 4 4 pad Lower Mews airlift 1
+relief 762 83 6 4 4 pad Lower Mews airlift 2
+relief 914 87 6 4 4 pad Lower Mews airlift 3
+relief 592 253 6 4 4 pad Lower Mews airlift 4
+relief 762 253 6 4 4 pad Lower Mews airlift 5
+relief 932 253 6 4 4 pad Lower Mews airlift 6
+relief 592 423 6 4 4 pad Lower Mews airlift 7
+relief 762 423 6 4 4 pad Lower Mews airlift 8
+relief 932 423 6 4 4 pad Lower Mews airlift 9
+relief 762 593 6 4 4 pad Lower Mews airlift 10
+relief 932 593 6 4 4 pad Lower Mews airlift 11
+relief 1102 83 6 4 5 pad Far Cross airlift 1
+relief 1272 83 6 4 5 pad Far Cross airlift 2
+relief 1102 253 6 4 5 pad Far Cross airlift 3
+relief 1272 253 6 4 5 pad Far Cross airlift 4
+relief 1102 423 6 4 5 pad Far Cross airlift 5
+relief 1272 423 6 4 5 pad Far Cross airlift 6
+relief 1102 593 6 4 5 pad Far Cross airlift 7
+relief 1272 593 6 4 5 pad Far Cross airlift 8
+relief 82 83 6 4 6 pad New Yards airlift 1
+relief 252 83 6 4 6 pad New Yards airlift 2
+relief 422 83 6 4 6 pad New Yards airlift 3
+relief 82 253 6 4 6 pad New Yards airlift 4
+relief 252 253 6 4 6 pad New Yards airlift 5
+relief 422 253 6 4 6 pad New Yards airlift 6
+relief 82 423 6 4 6 pad New Yards airlift 7
+presets 49 588d7cd8
+ships 0 811c9dc5
+landing 700 1375
+stage 0 Old Bank
+  focus 752 1098 box 478 735 1039 1399
+  fractures 3 5dd68b96
+  pools 31348 103164 47137 8f0bad48 6f5161f4 f7923209
+  civs 1410 70000 9673ec9c
+stage 1 Old Row
+  focus 1183 1007 box 907 649 1399 1399
+  fractures 3 3be661e5
+  pools 33961 113365 56620 250deb1e 8b4ffeac a5f5bb33
+  civs 1509 75600 bcd950f7
+stage 2 Grey Hollow
+  focus 253 1181 box 0 928 546 1399
+  fractures 4 6c8ca6e9
+  pools 25040 81409 38343 c828ecde 139e861c de77e054
+  civs 1622 81200 d72a3eb4
+stage 3 Far Reach
+  focus 282 716 box 0 457 654 968
+  fractures 4 7a077882
+  pools 27666 93786 42930 d600351c 05353b1d 7ee8213e
+  civs 1747 86800 e7a83fe5
+stage 4 Lower Mews
+  focus 744 385 box 455 0 1014 748
+  fractures 5 1c4616c0
+  pools 32702 110405 50996 bf4775ba fb344bc8 c0930406
+  civs 1862 92400 0354ef0e
+stage 5 Far Cross
+  focus 1175 305 box 893 0 1399 663
+  fractures 5 e3cfaa02
+  pools 30854 102664 49270 532a6cd0 e148ef17 1a91fe6a
+  civs 1951 98000 ea251ea9
+stage 6 New Yards
+  focus 266 222 box 0 0 610 482
+  fractures 6 f244bc53
+  pools 26566 88093 40661 b6216870 2b6e7ee9 4eebbada
+  civs 2063 103600 87578063

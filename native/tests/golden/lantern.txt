@@ -1,0 +1,32 @@
+size 500 500
+tiles c54b7dc0
+stage_of ba35f2a7
+bldg_at e53bbce2
+buildings 3937 c48c1dc7
+relief 252 253 6 4 0 pad Lower Cross airlift 1
+relief 82 423 6 4 0 pad Lower Cross airlift 2
+relief 252 423 6 4 0 pad Lower Cross airlift 3
+relief 422 423 6 4 0 pad Lower Cross airlift 4
+relief 252 81 6 4 1 pad Inner Heights airlift 1
+relief 422 83 6 4 1 pad Inner Heights airlift 2
+relief 422 253 6 4 1 pad Inner Heights airlift 3
+relief 82 83 6 4 2 pad Bell Heights airlift 1
+relief 82 253 6 4 2 pad Bell Heights airlift 2
+presets 6 05efc96d
+ships 0 811c9dc5
+landing 250 475
+stage 0 Lower Cross
+  focus 249 398 box 0 244 499 499
+  fractures 3 a3e58bf1
+  pools 9867 32749 14510 d3cb3df0 beb2e792 1d1e80b6
+  civs 417 20850 033e083b
+stage 1 Inner Heights
+  focus 385 159 box 244 0 499 384
+  fractures 3 51cc15ce
+  pools 8507 27333 12167 867f3bb0 3e202ae1 deda8cca
+  civs 451 22500 abc567a8
+stage 2 Bell Heights
+  focus 115 158 box 0 0 255 379
+  fractures 4 742ea324
+  pools 8209 27378 12544 e0cae3fe 89c76035 5eb5b59e
+  civs 482 24200 2bf452df

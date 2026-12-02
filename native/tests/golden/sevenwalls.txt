@@ -1,0 +1,174 @@
+size 1800 1800
+tiles 06f15a87
+stage_of a04874fe
+bldg_at cb2a1fd6
+buildings 50011 eb7424d2
+relief 897 897 6 6 0 anchor The Keep
+relief 602 595 6 4 0 pad High Gate airlift 1
+relief 762 593 6 4 0 pad High Gate airlift 2
+relief 932 593 6 4 0 pad High Gate airlift 3
+relief 1102 607 6 4 0 pad High Gate airlift 4
+relief 592 763 6 4 0 pad High Gate airlift 5
+relief 762 763 6 4 0 pad High Gate airlift 6
+relief 932 763 6 4 0 pad High Gate airlift 7
+relief 1102 763 6 4 0 pad High Gate airlift 8
+relief 592 933 6 4 0 pad High Gate airlift 9
+relief 762 933 6 4 0 pad High Gate airlift 10
+relief 1102 933 6 4 0 pad High Gate airlift 11
+relief 592 1103 6 4 0 pad High Gate airlift 12
+relief 762 1103 6 4 0 pad High Gate airlift 13
+relief 932 1103 6 4 0 pad High Gate airlift 14
+relief 1102 1103 6 4 0 pad High Gate airlift 15
+relief 82 593 6 4 1 pad Lantern Heights airlift 1
+relief 252 593 6 4 1 pad Lantern Heights airlift 2
+relief 422 593 6 4 1 pad Lantern Heights airlift 3
+relief 82 763 6 4 1 pad Lantern Heights airlift 4
+relief 252 763 6 4 1 pad Lantern Heights airlift 5
+relief 422 763 6 4 1 pad Lantern Heights airlift 6
+relief 82 933 6 4 1 pad Lantern Heights airlift 7
+relief 252 933 6 4 1 pad Lantern Heights airlift 8
+relief 422 933 6 4 1 pad Lantern Heights airlift 9
+relief 82 1103 6 4 1 pad Lantern Heights airlift 10
+relief 252 1103 6 4 1 pad Lantern Heights airlift 11
+relief 422 1103 6 4 1 pad Lantern Heights airlift 12
+relief 1272 591 6 4 2 pad Upper Market airlift 1
+relief 1442 593 6 4 2 pad Upper Market airlift 2
+relief 1612 597 6 4 2 pad Upper Market airlift 3
+relief 1776 593 6 4 2 pad Upper Market airlift 4
+relief 1272 763 6 4 2 pad Upper Market airlift 5
+relief 1442 763 6 4 2 pad Upper Market airlift 6
+relief 1612 763 6 4 2 pad Upper Market airlift 7
+relief 1776 763 6 4 2 pad Upper Market airlift 8
+relief 1272 933 6 4 2 pad Upper Market airlift 9
+relief 1442 933 6 4 2 pad Upper Market airlift 10
+relief 1612 933 6 4 2 pad Upper Market airlift 11
+relief 1776 933 6 4 2 pad Upper Market airlift 12
+relief 1272 1103 6 4 2 pad Upper Market airlift 13
+relief 1442 1103 6 4 2 pad Upper Market airlift 14
+relief 1612 1103 6 4 2 pad Upper Market airlift 15
+relief 1776 1103 6 4 2 pad Upper Market airlift 16
+relief 606 77 6 4 3 pad Upper Mews airlift 1
+relief 762 83 6 4 3 pad Upper Mews airlift 2
+relief 932 83 6 4 3 pad Upper Mews airlift 3
+relief 1102 83 6 4 3 pad Upper Mews airlift 4
+relief 600 257 6 4 3 pad Upper Mews airlift 5
+relief 762 253 6 4 3 pad Upper Mews airlift 6
+relief 932 253 6 4 3 pad Upper Mews airlift 7
+relief 1102 253 6 4 3 pad Upper Mews airlift 8
+relief 598 421 6 4 3 pad Upper Mews airlift 9
+relief 762 423 6 4 3 pad Upper Mews airlift 10
+relief 932 423 6 4 3 pad Upper Mews airlift 11
+relief 1102 423 6 4 3 pad Upper Mews airlift 12
+relief 610 1277 6 4 4 pad West Wharf airlift 1
+relief 762 1273 6 4 4 pad West Wharf airlift 2
+relief 932 1273 6 4 4 pad West Wharf airlift 3
+relief 1102 1273 6 4 4 pad West Wharf airlift 4
+relief 608 1437 6 4 4 pad West Wharf airlift 5
+relief 762 1443 6 4 4 pad West Wharf airlift 6
+relief 932 1443 6 4 4 pad West Wharf airlift 7
+relief 1102 1443 6 4 4 pad West Wharf airlift 8
+relief 608 1617 6 4 4 pad West Wharf airlift 9
+relief 762 1613 6 4 4 pad West Wharf airlift 10
+relief 932 1613 6 4 4 pad West Wharf airlift 11
+relief 1102 1613 6 4 4 pad West Wharf airlift 12
+relief 594 1777 6 4 4 pad West Wharf airlift 13
+relief 762 1777 6 4 4 pad West Wharf airlift 14
+relief 932 1777 6 4 4 pad West Wharf airlift 15
+relief 1102 1777 6 4 4 pad West Wharf airlift 16
+relief 82 1273 6 4 5 pad Outer Ward airlift 1
+relief 252 1273 6 4 5 pad Outer Ward airlift 2
+relief 422 1273 6 4 5 pad Outer Ward airlift 3
+relief 82 1443 6 4 5 pad Outer Ward airlift 4
+relief 252 1443 6 4 5 pad Outer Ward airlift 5
+relief 422 1443 6 4 5 pad Outer Ward airlift 6
+relief 82 1613 6 4 5 pad Outer Ward airlift 7
+relief 252 1613 6 4 5 pad Outer Ward airlift 8
+relief 422 1613 6 4 5 pad Outer Ward airlift 9
+relief 82 1777 6 4 5 pad Outer Ward airlift 10
+relief 252 1777 6 4 5 pad Outer Ward airlift 11
+relief 422 1777 6 4 5 pad Outer Ward airlift 12
+relief 82 83 6 4 6 pad North Mews airlift 1
+relief 252 83 6 4 6 pad North Mews airlift 2
+relief 422 83 6 4 6 pad North Mews airlift 3
+relief 82 253 6 4 6 pad North Mews airlift 4
+relief 252 253 6 4 6 pad North Mews airlift 5
+relief 422 253 6 4 6 pad North Mews airlift 6
+relief 82 423 6 4 6 pad North Mews airlift 7
+relief 252 423 6 4 6 pad North Mews airlift 8
+relief 422 421 6 4 6 pad North Mews airlift 9
+relief 1272 1273 6 4 7 pad New Wharf airlift 1
+relief 1442 1273 6 4 7 pad New Wharf airlift 2
+relief 1612 1271 6 4 7 pad New Wharf airlift 3
+relief 1776 1273 6 4 7 pad New Wharf airlift 4
+relief 1272 1443 6 4 7 pad New Wharf airlift 5
+relief 1442 1443 6 4 7 pad New Wharf airlift 6
+relief 1612 1443 6 4 7 pad New Wharf airlift 7
+relief 1776 1443 6 4 7 pad New Wharf airlift 8
+relief 1272 1613 6 4 7 pad New Wharf airlift 9
+relief 1442 1613 6 4 7 pad New Wharf airlift 10
+relief 1612 1613 6 4 7 pad New Wharf airlift 11
+relief 1776 1613 6 4 7 pad New Wharf airlift 12
+relief 1272 1777 6 4 7 pad New Wharf airlift 13
+relief 1442 1777 6 4 7 pad New Wharf airlift 14
+relief 1612 1777 6 4 7 pad New Wharf airlift 15
+relief 1776 1777 6 4 7 pad New Wharf airlift 16
+relief 1272 83 6 4 8 pad Upper Gate airlift 1
+relief 1442 83 6 4 8 pad Upper Gate airlift 2
+relief 1612 83 6 4 8 pad Upper Gate airlift 3
+relief 1776 83 6 4 8 pad Upper Gate airlift 4
+relief 1272 253 6 4 8 pad Upper Gate airlift 5
+relief 1442 253 6 4 8 pad Upper Gate airlift 6
+relief 1612 253 6 4 8 pad Upper Gate airlift 7
+relief 1776 253 6 4 8 pad Upper Gate airlift 8
+relief 1272 423 6 4 8 pad Upper Gate airlift 9
+relief 1442 423 6 4 8 pad Upper Gate airlift 10
+relief 1612 423 6 4 8 pad Upper Gate airlift 11
+relief 1776 423 6 4 8 pad Upper Gate airlift 12
+presets 81 96e46dbb
+ships 0 811c9dc5
+landing 900 900
+stage 0 High Gate
+  focus 885 898 box 579 580 1197 1218
+  fractures 4 9551ad4b
+  pools 38232 125922 57582 f859244c 5cdd9458 9a1f7255
+  civs 1800 90000 16487567
+stage 1 Lantern Heights
+  focus 295 882 box 0 580 603 1192
+  fractures 4 d5e378d5
+  pools 28504 91358 42946 a1b78d5b 88435c96 b880da08
+  civs 1944 97200 e58428f1
+stage 2 Upper Market
+  focus 1490 887 box 1179 577 1799 1204
+  fractures 5 a1e0cd52
+  pools 28984 98921 43639 109cd80a f542537c a905be2e
+  civs 2087 104400 34f72b49
+stage 3 Upper Mews
+  focus 909 291 box 599 0 1216 607
+  fractures 5 b11bc091
+  pools 28272 95188 45803 7b6a6dab 1c667bd3 022af75e
+  civs 2242 111600 d54b3192
+stage 4 West Wharf
+  focus 922 1507 box 595 1181 1227 1799
+  fractures 6 856ec7f7
+  pools 28337 95141 41826 719c4b0f 81568aa5 950cf186
+  civs 2372 118800 6eedefd0
+stage 5 Outer Ward
+  focus 302 1485 box 0 1177 626 1799
+  fractures 6 b197b867
+  pools 39498 129829 59076 6e3a6c3e 8f16e0ea c3199c90
+  civs 2513 126000 c06e9460
+stage 6 North Mews
+  focus 302 293 box 0 0 611 597
+  fractures 7 c64eac25
+  pools 36407 125052 57714 7bc013c9 9512b1ab 9a9a9d5c
+  civs 2681 133200 b0ea3b44
+stage 7 New Wharf
+  focus 1509 1490 box 1205 1173 1799 1799
+  fractures 7 4bf41222
+  pools 35788 125092 54288 c971296b 92c07208 2a206bf5
+  civs 2815 140400 41333535
+stage 8 Upper Gate
+  focus 1513 293 box 1203 0 1799 603
+  fractures 8 4776a547
+  pools 34260 124155 55239 4cbfbf75 b96bffa6 baeb4b70
+  civs 2947 147600 d7942d49

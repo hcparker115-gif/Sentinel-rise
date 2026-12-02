@@ -1,0 +1,53 @@
+size 900 900
+tiles 40ce2ddb
+stage_of e91bec72
+bldg_at 6494ce14
+buildings 12290 121b8c5f
+relief 447 447 6 6 3 anchor The Keep
+relief 592 453 6 4 0 pad Far Reach airlift 1
+relief 770 443 6 4 0 pad Far Reach airlift 2
+relief 452 593 6 4 0 pad Far Reach airlift 3
+relief 592 593 6 4 0 pad Far Reach airlift 4
+relief 762 593 6 4 0 pad Far Reach airlift 5
+relief 440 771 6 4 0 pad Far Reach airlift 6
+relief 592 763 6 4 0 pad Far Reach airlift 7
+relief 762 763 6 4 0 pad Far Reach airlift 8
+relief 74 449 6 4 1 pad Outer Quarter airlift 1
+relief 256 443 6 4 1 pad Outer Quarter airlift 2
+relief 82 593 6 4 1 pad Outer Quarter airlift 3
+relief 252 593 6 4 1 pad Outer Quarter airlift 4
+relief 82 763 6 4 1 pad Outer Quarter airlift 5
+relief 252 763 6 4 1 pad Outer Quarter airlift 6
+relief 452 79 6 4 2 pad Inner Mews airlift 1
+relief 592 83 6 4 2 pad Inner Mews airlift 2
+relief 762 83 6 4 2 pad Inner Mews airlift 3
+relief 444 259 6 4 2 pad Inner Mews airlift 4
+relief 592 253 6 4 2 pad Inner Mews airlift 5
+relief 762 253 6 4 2 pad Inner Mews airlift 6
+relief 82 83 6 4 3 pad Inner Gate airlift 1
+relief 252 83 6 4 3 pad Inner Gate airlift 2
+relief 82 253 6 4 3 pad Inner Gate airlift 3
+relief 252 253 6 4 3 pad Inner Gate airlift 4
+presets 20 7cc03421
+ships 0 811c9dc5
+landing 450 450
+stage 0 Far Reach
+  focus 673 677 box 442 443 899 899
+  fractures 3 e3cad0c7
+  pools 20832 71331 34353 26d4b9bf dbdf0faa c80080fd
+  civs 1016 50650 e54837f3
+stage 1 Outer Quarter
+  focus 225 673 box 0 442 455 899
+  fractures 3 e8e87c89
+  pools 20334 72264 34770 588d3790 9b5bf86a 95dfb8ba
+  civs 1090 54700 48d4cc82
+stage 2 Inner Mews
+  focus 674 223 box 444 0 899 456
+  fractures 4 19364a7b
+  pools 20387 71698 34403 a3a62eca efa993f1 2f5c31b8
+  civs 1179 58750 eef76a5c
+stage 3 Inner Gate
+  focus 226 220 box 0 0 456 453
+  fractures 4 2646f790
+  pools 20333 71184 34443 540726b1 052f89a9 49ea8b08
+  civs 1246 62800 3555268c

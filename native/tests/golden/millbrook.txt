@@ -1,0 +1,49 @@
+size 700 900
+tiles 6578269a
+stage_of 668ab89a
+bldg_at d6dd549b
+buildings 9822 5ba3b623
+relief 346 886 8 4 0 gate Relief gate
+relief 422 593 6 4 0 pad The South Farms airlift 1
+relief 592 593 6 4 0 pad The South Farms airlift 2
+relief 422 763 6 4 0 pad The South Farms airlift 3
+relief 592 763 6 4 0 pad The South Farms airlift 4
+relief 74 445 6 4 1 pad Railside airlift 1
+relief 256 439 6 4 1 pad Railside airlift 2
+relief 82 593 6 4 1 pad Railside airlift 3
+relief 252 593 6 4 1 pad Railside airlift 4
+relief 82 763 6 4 1 pad Railside airlift 5
+relief 252 763 6 4 1 pad Railside airlift 6
+relief 422 83 6 4 2 pad The Low Suburbs airlift 1
+relief 592 83 6 4 2 pad The Low Suburbs airlift 2
+relief 422 253 6 4 2 pad The Low Suburbs airlift 3
+relief 592 253 6 4 2 pad The Low Suburbs airlift 4
+relief 422 419 6 4 2 pad The Low Suburbs airlift 5
+relief 592 423 6 4 2 pad The Low Suburbs airlift 6
+relief 82 83 6 4 3 pad Millbrook airlift 1
+relief 252 83 6 4 3 pad Millbrook airlift 2
+relief 82 253 6 4 3 pad Millbrook airlift 3
+relief 252 253 6 4 3 pad Millbrook airlift 4
+presets 104 ad9b83f2
+ships 0 811c9dc5
+landing 350 840
+stage 0 The South Farms
+  focus 521 703 box 327 467 699 899
+  fractures 3 9edbdfb5
+  pools 8783 61447 30545 c0b37874 8de8f948 3209d225
+  civs 793 39400 52f1586b
+stage 1 Railside
+  focus 174 678 box 0 437 372 899
+  fractures 3 f2feef3e
+  pools 10261 65464 31023 587a6ede 55ebcbf0 e8d731ee
+  civs 842 42550 9dc13025
+stage 2 The Low Suburbs
+  focus 525 241 box 328 0 699 480
+  fractures 4 a4e3eadc
+  pools 14760 62372 27666 469b0c00 d872c911 262fdac5
+  civs 911 45700 ee143d34
+stage 3 Millbrook
+  focus 175 210 box 0 0 371 449
+  fractures 4 11c59218
+  pools 14078 58576 27573 59a36978 7efe6caa e96a113b
+  civs 987 48850 6341941c
