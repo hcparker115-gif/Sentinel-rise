@@ -198,13 +198,13 @@ void street_grid(Te &e, HtFn &&ht, int bridge_every = 0, int sx0 = 12, int sx1 =
 // `ts` / `pa`: wavy horizontal / vertical bands (rivers, canals).
 void hband(Te &e, double t, double amp, int width, double freq, int v = WATER) {
 	for (int o = 0; o < e.W; o++) {
-		const int d = js::iround(t + std::sin(o * freq + t) * amp + std::sin(o * freq * 3.1) * amp * 0.3);
+		const int d = js::iround(t + fdlibm::sin(o * freq + t) * amp + fdlibm::sin(o * freq * 3.1) * amp * 0.3);
 		for (int r = 0; r < width; r++) e.set(o, d + r, v);
 	}
 }
 void vband(Te &e, double t, double amp, int width, double freq, int v = WATER) {
 	for (int o = 0; o < e.H; o++) {
-		const int d = js::iround(t + std::sin(o * freq + t) * amp + std::sin(o * freq * 2.7) * amp * 0.3);
+		const int d = js::iround(t + fdlibm::sin(o * freq + t) * amp + fdlibm::sin(o * freq * 2.7) * amp * 0.3);
 		for (int r = 0; r < width; r++) e.set(d + r, o, v);
 	}
 }
@@ -269,7 +269,7 @@ Layout gen_gatefield(const MapDef &m, Te &a) {
 		}
 		if (g > 12) {
 			for (int M = 0; M < t; M++) {
-				const int $ = g + js::iround(std::sin(M * 0.021 + h) * 5 + std::sin(M * 0.007 + h * 2) * 4);
+				const int $ = g + js::iround(fdlibm::sin(M * 0.021 + h) * 5 + fdlibm::sin(M * 0.007 + h * 2) * 4);
 				for (int T = 0; T < 5; T++) {
 					const int W = a.at(M, $ + T);
 					if (W != -1) a.set(M, $ + T, W == ROAD ? BRIDGE : WATER);
@@ -317,10 +317,10 @@ Layout gen_harbor(const MapDef &m, Te &n) {
 	const int s = js::iround(t * 0.126);
 	const int a = std::max(60, js::iround(260 * std::min(1.0, t / 2380.0)));
 	n.fill(0, 0, t, i, GROUND);
-	auto o = [&](int f) { return s + js::iround(std::sin(f * 0.011) * 26 + std::sin(f * 0.045) * 5); };
+	auto o = [&](int f) { return s + js::iround(fdlibm::sin(f * 0.011) * 26 + fdlibm::sin(f * 0.045) * 5); };
 	std::vector<int> d;
 	for (int f = s + 130; f < t - 60; f += 80 + n.ri(30)) d.push_back(f);
-	auto r = [&](int f, int y) { return d[f] + js::iround(std::sin(y * 0.02 + f * 2) * 9 + std::sin(y * 0.09 + f) * 2); };
+	auto r = [&](int f, int y) { return d[f] + js::iround(fdlibm::sin(y * 0.02 + f * 2) * 9 + fdlibm::sin(y * 0.09 + f) * 2); };
 	std::vector<int> c;
 	for (int f = 6; f < i - 6; f += 10 + n.ri(4)) c.push_back(f);
 	for (int f : c) n.fill(o(f), f, t - 2, f + 2, ROAD);
@@ -385,7 +385,7 @@ Layout gen_harbor(const MapDef &m, Te &n) {
 		l.push_back({y + 3, f - 3});
 	}
 	for (int f = 4; f < i - 4; f++) {
-		const int y = 6 + js::iround(std::sin((double(f) / i) * PI * 3) * 6);
+		const int y = 6 + js::iround(fdlibm::sin((double(f) / i) * PI * 3) * 6);
 		if (f % 37 > 3) n.fill(y, f, y + 2, f + 1, CLIFF);
 	}
 	n.border();
@@ -417,7 +417,7 @@ Layout gen_anchor(const MapDef &m, Te &a) {
 				} else {
 					const int y = h < 220 ? 12 : h < 520 ? 24 : 48;
 					const double g = n(y);
-					const double v = std::atan2(u, l);
+					const double v = fdlibm::atan2(u, l);
 					const double M = std::fabs(js::mod(js::mod(v, g) + g, g) - g / 2);
 					if (std::fabs(g / 2 - M) * h < 1.6) mval = ROAD;
 				}
@@ -445,7 +445,7 @@ Layout gen_anchor(const MapDef &m, Te &a) {
 		const int c = rr < 300 ? 6 : 12;
 		for (int l = 0; l < c; l++) {
 			const double u = ((l + 0.5) / c) * PI * 2;
-			out.presets.push_back({js::iround(s + std::cos(u) * (rr - 4)) - 1, js::iround(s + std::sin(u) * (rr - 4)) - 1});
+			out.presets.push_back({js::iround(s + fdlibm::cos(u) * (rr - 4)) - 1, js::iround(s + fdlibm::sin(u) * (rr - 4)) - 1});
 		}
 	}
 	a.border();
@@ -509,8 +509,8 @@ Layout gen_delta(const MapDef &m, Te &s) {
 Layout gen_canyon(const MapDef &m, Te &s) {
 	const int t = m.w, i = m.h;
 	s.fill(0, 0, t, i, CLIFF);
-	auto a = [&](double o) { return t / 2.0 + std::sin(o * 0.004) * t * 0.18 + std::sin(o * 0.017) * t * 0.04; };
-	auto n = [&](double o) { return t * 0.28 + std::sin(o * 0.009 + 1) * t * 0.06; };
+	auto a = [&](double o) { return t / 2.0 + fdlibm::sin(o * 0.004) * t * 0.18 + fdlibm::sin(o * 0.017) * t * 0.04; };
+	auto n = [&](double o) { return t * 0.28 + fdlibm::sin(o * 0.009 + 1) * t * 0.06; };
 	for (int o = 0; o < i; o++) {
 		const double d = a(o), r = n(o);
 		s.fill(js::iround(d - r), o, js::iround(d + r), o + 1, GROUND);
@@ -553,8 +553,8 @@ Layout gen_isles(const MapDef &m, Te &s) {
 	for (const Isle &r : n)
 		for (int c = r.y - r.r - 10; c < r.y + r.r + 10; c++)
 			for (int l = r.x - r.r - 10; l < r.x + r.r + 10; l++) {
-				const double u = std::atan2(c - r.y, l - r.x);
-				if (js::hypot(l - r.x, c - r.y) < r.r * (0.85 + 0.15 * std::sin(u * 5 + r.x))) s.set(l, c, GROUND);
+				const double u = fdlibm::atan2(c - r.y, l - r.x);
+				if (js::hypot(l - r.x, c - r.y) < r.r * (0.85 + 0.15 * fdlibm::sin(u * 5 + r.x))) s.set(l, c, GROUND);
 			}
 	street_grid(s, [&](double, double) { return 1 + s.ri(3); });
 	s.prune();
@@ -604,13 +604,13 @@ Layout gen_highland(const MapDef &m, Te &s) {
 		for (int k = 0; k < extra; k++) d.push_back(s.rnd() * PI * 2);
 		const double r = 0.4 / o;
 		for (double c = 0; c < PI * 2; c += r) {
-			const double l = o + std::sin(c * 6 + o) * 6;
+			const double l = o + fdlibm::sin(c * 6 + o) * 6;
 			bool u = false;
 			for (double h : d)
 				if (std::fabs(js::mod(c - h + PI * 3, PI * 2) - PI) * o < 3) { u = true; break; }
 			for (double h = -1.5; h <= 1.5; h += 0.5) {
-				const int mm = js::iround(ax + std::cos(c) * (l + h));
-				const int b = js::iround(ay + std::sin(c) * (l + h));
+				const int mm = js::iround(ax + fdlibm::cos(c) * (l + h));
+				const int b = js::iround(ay + fdlibm::sin(c) * (l + h));
 				if (s.at(mm, b) != -1) s.set(mm, b, u ? ROAD : CLIFF);
 			}
 		}
@@ -632,7 +632,7 @@ Layout gen_sprawl(const MapDef &m, Te &s) {
 		const int c = 8 + s.ri(25);
 		for (int l = r - c; l < r + c; l++)
 			for (int u = d - c; u < d + c; u++)
-				if (js::hypot(u - d, l - r) < c * (0.8 + 0.2 * std::sin(u * 0.3))) s.set(u, l, WATER);
+				if (js::hypot(u - d, l - r) < c * (0.8 + 0.2 * fdlibm::sin(u * 0.3))) s.set(u, l, WATER);
 	}
 	struct Walker { double x, y, a; int life; };
 	std::vector<Walker> a;
@@ -652,8 +652,8 @@ Layout gen_sprawl(const MapDef &m, Te &s) {
 		a.pop_back();
 		for (; o.life > 0; o.life--) {
 			o.a += (s.rnd() - 0.5) * 0.25;
-			o.x += std::cos(o.a);
-			o.y += std::sin(o.a);
+			o.x += fdlibm::cos(o.a);
+			o.y += fdlibm::sin(o.a);
 			if (o.x < 3 || o.y < 3 || o.x > t - 4 || o.y > i - 4) break;
 			const int d = js::iround(o.x), r = js::iround(o.y);
 			s.fill(d, r, d + 2, r + 2, s.at(d, r) == WATER ? BRIDGE : ROAD);
@@ -698,7 +698,7 @@ Layout gen_fortress(const MapDef &m, Te &s) {
 			for (int u = ax - r - 1; u <= ax + r + 1; u++) {
 				const int cheb = std::max(std::abs(u - ax), std::abs(l - ay));
 				if (cheb != r && cheb != r + 1) continue;
-				const double h = std::atan2(l - ay, u - ax);
+				const double h = fdlibm::atan2(l - ay, u - ax);
 				bool gate = false;
 				for (int f = 0; f < c; f++) {
 					const double b = (double(f) / c) * PI * 2 + d * 0.4;
@@ -774,10 +774,10 @@ void districts(const Te &e, IPoint start, int count, Rng &s, std::vector<uint8_t
 	for (int y = 0; y < count; y++) rank[h[y]] = uint8_t(y);
 	stage_of.assign(size_t(a) * n, 0);
 	for (int f = 0; f < n; f++) {
-		const double sf = std::sin(f * 0.05) * 6;
+		const double sf = fdlibm::sin(f * 0.05) * 6;
 		for (int y = 0; y < a; y++) {
 			const double g = y + sf;
-			const double v = f + std::sin(y * 0.05) * 6;
+			const double v = f + fdlibm::sin(y * 0.05) * 6;
 			int M = 0;
 			double $ = INF;
 			for (int T = 0; T < count; T++) {

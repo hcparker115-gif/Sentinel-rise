@@ -5,7 +5,7 @@
    "units": "B",
    "hive": "ze",
    "structures": "_",
-   "squad_slots": "st",
+   "unit_levels": "st",
    "squad_order": "Fe",
    "variants": "Tt",
    "upgrade_stats": "rt",
@@ -92783,7 +92783,7 @@
    "desc": "Builds mobile artillery and APCs."
   }
  },
- "squad_slots": {
+ "unit_levels": {
   "rifle": 1,
   "engineer": 1,
   "gunner": 1,

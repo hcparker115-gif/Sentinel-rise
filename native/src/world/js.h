@@ -4,7 +4,11 @@
 #pragma once
 
 #include <cmath>
+#include <cstdlib>
 #include <cstdint>
+#include "fdlibm.h"
+#include <cstdio>
+#include <string>
 
 namespace sentinel::js {
 
@@ -31,6 +35,37 @@ inline double hypot(double a, double b) {
 	if (m == 0) return 0;
 	const double x = a / m, y = b / m;
 	return std::sqrt(x * x + y * y) * m;
+}
+
+const double PI_ = 3.141592653589793;
+
+// Number -> string as JS template literals print it (integers and short decimals).
+inline std::string num(double x) {
+	char b[32];
+	if (x == std::floor(x) && std::fabs(x) < 1e15) snprintf(b, sizeof b, "%.0f", x);
+	else {
+		for (int p = 1; p <= 17; p++) {
+			snprintf(b, sizeof b, "%.*g", p, x);
+			if (std::strtod(b, nullptr) == x) break;
+		}
+	}
+	return b;
+}
+// Number.prototype.toLocaleString() in en-US: thousands separators, at most 3 decimals.
+inline std::string locale(double x) {
+	char b[48];
+	snprintf(b, sizeof b, "%.3f", std::fabs(x));
+	std::string s = b;
+	size_t dot = s.find('.');
+	std::string frac = s.substr(dot + 1);
+	while (!frac.empty() && frac.back() == '0') frac.pop_back();
+	std::string ip = s.substr(0, dot), o;
+	for (size_t i = 0; i < ip.size(); i++) {
+		if (i && (ip.size() - i) % 3 == 0) o += ',';
+		o += ip[i];
+	}
+	if (!frac.empty()) o += "." + frac;
+	return (x < 0 && o != "0" ? "-" : "") + o;
 }
 
 // Mulberry32, the original's seeded RNG (`ua`).
