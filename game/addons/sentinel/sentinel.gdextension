@@ -12,3 +12,5 @@ windows.debug.x86_64 = "res://addons/sentinel/bin/libsentinel.windows.template_d
 windows.release.x86_64 = "res://addons/sentinel/bin/libsentinel.windows.template_release.x86_64.dll"
 macos.debug = "res://addons/sentinel/bin/libsentinel.macos.template_debug.framework"
 macos.release = "res://addons/sentinel/bin/libsentinel.macos.template_release.framework"
+web.debug.wasm32 = "res://addons/sentinel/bin/libsentinel.web.template_debug.wasm32.nothreads.wasm"
+web.release.wasm32 = "res://addons/sentinel/bin/libsentinel.web.template_release.wasm32.nothreads.wasm"

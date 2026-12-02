@@ -53,17 +53,12 @@ static func button_styles(t: Theme, name: String, bg: Color, border: Color, pad 
 
 static func make_theme() -> Theme:
 	var t := Theme.new()
-	var base := SystemFont.new()
-	base.font_names = PackedStringArray(["Inter", "Segoe UI", "Roboto", "Noto Sans", "DejaVu Sans", "sans-serif"])
-	t.default_font = base
+	# Bundled fonts (Inter: SIL OFL; DejaVu: Bitstream Vera licence; see fonts/),
+	# so every platform, the web included, looks the same and has every glyph.
+	t.default_font = _font("Inter-Regular.otf", "DejaVuSans.ttf")
 	t.default_font_size = 15
-	var disp := SystemFont.new()
-	disp.font_names = PackedStringArray(["Rajdhani", "Bahnschrift", "DIN Alternate", "Arial Narrow", "Noto Sans", "DejaVu Sans"])
-	disp.font_weight = 700
-	display_font = disp
-	var mono := SystemFont.new()
-	mono.font_names = PackedStringArray(["SF Mono", "Consolas", "DejaVu Sans Mono", "monospace"])
-	mono_font = mono
+	display_font = _font("DejaVuSans-Bold.ttf", "DejaVuSans.ttf")
+	mono_font = _font("DejaVuSansMono.ttf", "DejaVuSans.ttf")
 	t.set_color("font_color", "Label", TEXT)
 	button_styles(t, "Button", PANEL2, LINE)
 	button_styles(t, "Primary", Color("#1d3557"), BLUE)
@@ -100,14 +95,15 @@ static func make_theme() -> Theme:
 
 static var _bold: Font
 
-static func base_bold() -> Font:
-	if _bold:
-		return _bold
-	var f := SystemFont.new()
-	f.font_names = PackedStringArray(["Inter", "Segoe UI", "Roboto", "Noto Sans", "DejaVu Sans", "sans-serif"])
-	f.font_weight = 700
-	_bold = f
+static func _font(file: String, fallback: String) -> Font:
+	var f: FontFile = load("res://fonts/" + file)
+	f.fallbacks = [load("res://fonts/" + fallback)]
 	return f
+
+static func base_bold() -> Font:
+	if not _bold:
+		_bold = _font("Inter-Bold.otf", "DejaVuSans-Bold.ttf")
+	return _bold
 
 # ---------------------------------------------------------------- builders
 

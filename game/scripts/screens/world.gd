@@ -13,7 +13,8 @@ const LAYOUT_COLOR := {
 	"canyon": "#8a5a3a", "isles": "#1e5a7a", "highland": "#6a6a4a", "sprawl": "#4a6a3a", "fortress": "#6a4a4a",
 }
 const THUMB := 112
-const WORKERS := 3
+# Worker tasks run inline on the no-threads web build, so take one a frame there.
+var WORKERS := 1 if OS.has_feature("web") else 3
 const BRIGHT := 1.9  # averaged tile colours are dark at thumbnail scale
 
 static var G := {"x": 0.0, "y": 0.0, "i": 0, "j": 0, "cell": 64.0}

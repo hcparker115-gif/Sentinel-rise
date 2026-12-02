@@ -6,3 +6,4 @@ native/third_party/
 game/addons/sentinel/bin/
 game/.godot/
 .sconsign.dblite
+build/

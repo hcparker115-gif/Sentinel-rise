@@ -242,6 +242,8 @@ class Synth extends AudioStreamPlayer:
 		s.mix_rate = RATE
 		s.buffer_length = 0.15
 		stream = s
+		# The web build defaults to sample playback, which a generated stream cannot use.
+		playback_type = AudioServer.PLAYBACK_TYPE_STREAM
 		volume_db = -4
 		play()
 		gen = get_stream_playback()

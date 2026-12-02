@@ -37,7 +37,8 @@ func build(_args: Dictionary) -> void:
 	nb.add_theme_font_size_override("font_size", 17)
 	menu.add_child(nb)
 	menu.add_child(_menu_button("How to play", func(): Game.go("howto", {"back": "title"})))
-	menu.add_child(_menu_button("Quit", func(): get_tree().quit()))
+	if not OS.has_feature("web"):
+		menu.add_child(_menu_button("Quit", func(): get_tree().quit()))
 	box.add_child(menu)
 	add_child(box)
 
