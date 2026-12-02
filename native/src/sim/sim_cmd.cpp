@@ -95,7 +95,7 @@ std::string Sim::build(const std::string &t, int i, int s, bool a) {  // ws
 	return "";
 }
 
-static std::vector<IPoint> line_cells(int e, int t, int i, int s) {  // xs
+std::vector<IPoint> line_cells(int e, int t, int i, int s) {  // xs
 	std::vector<IPoint> a = {{e, t}};
 	int n = e, o = t, d = 0;
 	const int r = (i > e) - (i < e), c = (s > t) - (s < t), l = std::abs(i - e), u = std::abs(s - t);

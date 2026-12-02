@@ -1,3 +1,5 @@
+#include <cctype>
+#include <cstdio>
 // Content tables, plus the rules the original keeps as code next to its data:
 // gear synergies (`dt[].apply`), Hive mutations (`Ht[].apply`) and Hive combos
 // (`ct[].apply`), and the forge build compiler (`Ja`).
@@ -186,6 +188,10 @@ void Content::load(const json::Value &root) {
 			m.stages.push_back({int(s["civs"].num(0)), int(s["fractures"].num(0)), int(s["budget"].num(0))});
 		missions.push_back(m);
 	}
+	layouts = strings(root["layouts"]);
+	syllables = strings(root["name_syllables"]);
+	suffixes = strings(root["name_suffixes"]);
+	for (const auto &[k, v] : root["layout_names"].obj) layout_names[k] = v.str();
 	for (const auto &[k, v] : root["unit_levels"].obj) squad_slots[k] = v.num(1);
 	for (const auto &[k, v] : root["hive_weights"].obj) hive_loot[k] = v.num(0.5);
 	for (const auto &[k, v] : root["powers"].obj)
@@ -448,6 +454,81 @@ void Content::register_builds(const std::vector<Build> &builds) {
 	for (auto it = units.begin(); it != units.end();)
 		it = it->first.rfind("forge:", 0) == 0 ? units.erase(it) : std::next(it);
 	for (const Build &b : builds) units["forge:" + b.id] = compile(b);
+}
+
+} // namespace sentinel
+
+namespace sentinel {
+
+namespace {
+
+int32_t to_int32(double v) {
+	if (!std::isfinite(v)) return 0;
+	double m = std::fmod(std::trunc(v), 4294967296.0);
+	if (m < 0) m += 4294967296.0;
+	return int32_t(uint32_t(m));
+}
+
+// `Ns`: a 3-D hash in [0, 1). Same double arithmetic as the original.
+double hash3(double e, double t, double i) {
+	uint32_t s = uint32_t(to_int32(e * 374761393.0 + t * 668265263.0 + i * 2147483647.0));
+	s = (s ^ (s >> 13)) * 1274126177u;
+	s ^= s >> 16;
+	return double(s) / 4294967296.0;
+}
+
+std::string lower(std::string s) {
+	for (char &c : s) c = char(std::tolower(static_cast<unsigned char>(c)));
+	return s;
+}
+
+} // namespace
+
+MissionDef Content::world_region(double e, int t, int i) const {
+	auto s = [&](int m) { return hash3(e + m * 7919.0, t, i); };
+	const int a = std::max(std::abs(t), std::abs(i));
+	const std::string n = layouts[size_t(std::floor(s(1) * layouts.size()))];
+	const int o = int(std::min(3200.0, 400 + a * 110 + std::floor(s(2) * 600)));
+	int d = o, r = int(js::round(o * (0.7 + s(3) * 0.6)));
+	if (n == "canyon") {
+		d = int(std::max(300.0, js::round(o * 0.3)));
+		r = std::min(3200, o * 2);
+	}
+	const int c = int(std::max(3.0, std::min(14.0, js::round(double(d) * r / 38e4) + 2)));
+	std::string l = syllables[size_t(std::floor(s(4) * syllables.size()))] + syllables[size_t(std::floor(s(5) * syllables.size()))];
+	if (!l.empty()) l[0] = char(std::toupper(static_cast<unsigned char>(l[0])));
+	l += suffixes[size_t(std::floor(s(6) * suffixes.size()))];
+	const double u = 1 + a * 0.12, h = std::min(0.4, 0.04 + a * 0.02);
+	const std::string ln = layout_names.count(n) ? layout_names.at(n) : n;
+	MissionDef m;
+	auto num = [](double v) {  // JS number to string for integers / short decimals
+		char b[32];
+		std::snprintf(b, sizeof b, "%.15g", v);
+		return std::string(b);
+	};
+	m.id = "world." + num(e) + "." + std::to_string(t) + "." + std::to_string(i);
+	m.name = ln + " \xe2\x80\xa2 " + (a ? std::to_string(a) + " regions out" : std::string("home"));
+	m.place = l;
+	m.layout = n;
+	m.seed = std::floor(s(7) * 1e9);
+	m.w = d;
+	m.h = r;
+	m.brief = "A " + lower(ln) + " " + std::to_string(d) + "\xc3\x97" + std::to_string(r) + " tiles across, in " + std::to_string(c) +
+			  " districts, " + std::to_string(a) + " region" + (a == 1 ? "" : "s") + " from home. The Hive here is " +
+			  num(js::round(u * 100)) + "% as tough as at home.";
+	m.who = "Field survey";
+	m.line = a ? "Further out, the fractures run deeper." : "Home ground. Hold it and the roads open.";
+	m.burst = std::min(8, 3 + a / 4);
+	m.diff = u;
+	m.mix = {{"grunt", 1}, {"runner", 0.3}, {"spitter", 0.2 + h / 2}, {"bulwark", h / 2}, {"carrier", h / 3}};
+	// `ae`
+	const double T = double(d) * r / c, I = std::max(5e3, js::round(T * 0.25 / 50) * 50), S = std::max(3.0, js::round(T / 85e3));
+	for (int k = 0; k < c; k++)
+		m.stages.push_back({int(js::round(I * (1 + k * 0.08) / 50) * 50), int(S + std::floor(k / 2.0)),
+			k ? int(1200 + k * 120 + js::round(T / 1e3)) : 0});
+	m.emit = 4.5;
+	m.slots = std::min(16, 4 + c);
+	return m;
 }
 
 } // namespace sentinel

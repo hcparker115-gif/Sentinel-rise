@@ -1,5 +1,9 @@
 #include "mission.h"
 
+#include "../sim/rules.h"
+
+#include <godot_cpp/classes/image.hpp>
+
 #include <godot_cpp/classes/file_access.hpp>
 #include <godot_cpp/classes/theme_db.hpp>
 #include <godot_cpp/classes/time.hpp>
@@ -58,11 +62,8 @@ bool SentinelMission::load_content(const String &path) {
 
 int SentinelMission::mission_count() { return g_content ? int(g_content->missions.size()) : 0; }
 
-Dictionary SentinelMission::mission_info(int i) {
+static Dictionary info_of(const MissionDef &m) {
 	Dictionary d;
-	if (!g_content || i < 0 || i >= mission_count()) return d;
-	const MissionDef &m = g_content->missions[size_t(i)];
-	d["index"] = i;
 	d["id"] = G_(m.id);
 	d["name"] = G_(m.name);
 	d["place"] = G_(m.place);
@@ -74,6 +75,8 @@ Dictionary SentinelMission::mission_info(int i) {
 	d["h"] = m.h;
 	d["slots"] = m.slots;
 	d["diff"] = num(m.diff);
+	d["burst"] = m.burst;
+	d["emit"] = m.emit;
 	Array stages;
 	for (auto &s : m.stages) {
 		Dictionary sd;
@@ -89,23 +92,186 @@ Dictionary SentinelMission::mission_info(int i) {
 	return d;
 }
 
+Dictionary SentinelMission::mission_info(int i) {
+	if (!g_content || i < 0 || i >= mission_count()) return Dictionary();
+	Dictionary d = info_of(g_content->missions[size_t(i)]);
+	d["index"] = i;
+	return d;
+}
+
+Dictionary SentinelMission::world_region(int64_t seed, int i, int j) {
+	if (!g_content) return Dictionary();
+	Dictionary d = info_of(g_content->world_region(double(seed), i, j));
+	d["i"] = i;
+	d["j"] = j;
+	return d;
+}
+
+Dictionary SentinelMission::region_preview(int64_t seed, int i, int j, int size) {
+	Dictionary d;
+	if (!g_content) return d;
+	const MissionDef m = g_content->world_region(double(seed), i, j);
+	const Map map = generate(m.map_def());
+	static const uint32_t TILE[15] = {0x121418, 0x2c3139, 0x60646b, 0x14251a, 0x0a1524, 0x132116, 0x1b2716, 0x2a2a2e,
+		0x26252a, 0x2c3139, 0x2c3139, 0x3a2d14, 0x252a31, 0x2b2922, 0x2e2924};
+	const double k = double(std::max(map.w, map.h)) / size;
+	const int w = std::max(1, int(map.w / k)), h = std::max(1, int(map.h / k));
+	PackedByteArray px;
+	px.resize(int64_t(w) * h * 4);
+	uint8_t *p = px.ptrw();
+	// Average each cell's tile colours (buildings lightened by height) so dense blocks read as texture.
+	for (int y = 0; y < h; y++)
+		for (int x = 0; x < w; x++) {
+			const int x0 = int(x * k), x1 = std::max(x0 + 1, int((x + 1) * k)), y0 = int(y * k), y1 = std::max(y0 + 1, int((y + 1) * k));
+			const int sx = std::max(1, (x1 - x0) / 4), sy = std::max(1, (y1 - y0) / 4);
+			double r = 0, g = 0, b = 0;
+			int n = 0;
+			for (int ty = y0; ty < y1 && ty < map.h; ty += sy)
+				for (int tx = x0; tx < x1 && tx < map.w; tx += sx) {
+					const size_t idx = size_t(ty) * map.w + tx;
+					const int t = map.tiles[idx];
+					uint32_t c = t < 15 ? TILE[t] : 0x222222;
+					if (t == BLDG && map.bldg_at[idx] >= 0) {
+						const int ht = std::min(5, map.buildings[size_t(map.bldg_at[idx])].ht);
+						const uint32_t roof[6] = {0x565a61, 0x60646b, 0x6b6f76, 0x767a81, 0x81858c, 0x8c9097};
+						c = roof[ht];
+					}
+					r += (c >> 16) & 255;
+					g += (c >> 8) & 255;
+					b += c & 255;
+					n++;
+				}
+			uint8_t *q = p + (size_t(y) * w + x) * 4;
+			q[0] = uint8_t(r / std::max(1, n));
+			q[1] = uint8_t(g / std::max(1, n));
+			q[2] = uint8_t(b / std::max(1, n));
+			q[3] = 255;
+		}
+	d["image"] = Image::create_from_data(w, h, false, Image::FORMAT_RGBA8, px);
+	d["w"] = map.w;
+	d["h"] = map.h;
+	d["landing"] = Vector2(map.landing.x, map.landing.y);
+	Array stages;
+	for (const Stage &s : map.stages) {
+		Dictionary sd;
+		sd["name"] = G_(s.name);
+		sd["box"] = Rect2(s.box.x0, s.box.y0, s.box.x1 - s.box.x0, s.box.y1 - s.box.y0);
+		PackedVector2Array fr;
+		for (const IPoint &f : s.fractures) fr.push_back(Vector2(f.x, f.y));
+		sd["fractures"] = fr;
+		int civs = 0;
+		for (const CivGroup &c : s.civs) civs += c.n;
+		sd["civs"] = civs;
+		stages.push_back(sd);
+	}
+	d["stages"] = stages;
+	d["buildings"] = int(map.buildings.size());
+	return d;
+}
+
+static Build build_of(const Dictionary &b) {
+	Build o;
+	o.id = S_(String(b.get("id", "")));
+	o.name = S_(String(b.get("name", "")));
+	o.frame = S_(String(b.get("frame", "rifle")));
+	o.weapon = S_(String(b.get("weapon", "")));
+	o.gear = S_(String(b.get("gear", "")));
+	o.tier = int(b.get("tier", 1));
+	const Array ammo = b.get("ammo", Array()), mods = b.get("mods", Array());
+	for (int64_t i = 0; i < ammo.size(); i++) o.ammo.push_back(S_(String(ammo[i])));
+	for (int64_t i = 0; i < mods.size(); i++) o.mods.push_back(S_(String(mods[i])));
+	return o;
+}
+
+void SentinelMission::set_builds(const Array &builds) {
+	if (!g_content) return;
+	std::vector<Build> v;
+	for (int64_t i = 0; i < builds.size(); i++) v.push_back(build_of(builds[i]));
+	g_content->register_builds(v);
+}
+
+static const char *KIT_FIELDS[] = {"splash", "pierce", "split", "bounce", "chain", "burn", "cryo", "acid", "crit", "critMul",
+	"leech", "pull", "nova", "armor", "regen", "aura", "thorns", "martyr", "execute", "blessed", "shatter", "killBlast",
+	"doubleTap", "bomblets"};
+
+static Dictionary unit_dict(const UnitDef &u) {
+	Dictionary d;
+	d["id"] = G_(u.id);
+	d["name"] = G_(u.name);
+	d["role"] = G_(u.role);
+	d["desc"] = G_(u.desc);
+	d["color"] = G_(u.color);
+	d["core"] = G_(u.core);
+	d["frame"] = G_(u.frame);
+	d["hp"] = u.hp;
+	d["speed"] = u.speed;
+	d["range"] = u.range;
+	d["dmg"] = u.dmg;
+	d["rate"] = u.rate;
+	d["cost"] = u.cost;
+	d["radius"] = u.radius;
+	d["hero"] = u.hero;
+	d["melee"] = u.melee;
+	d["shell"] = u.shell;
+	d["splash"] = num(u.splash);
+	d["pierce"] = num(u.pierce);
+	d["train"] = num(u.train);
+	d["squad"] = num(u.squad);
+	d["level"] = num(u.level);
+	d["min_range"] = num(u.minRange);
+	d["has_ability"] = u.has_ability;
+	d["ability"] = G_(u.ability.name);
+	d["ability_desc"] = G_(u.ability.desc);
+	d["ability_cd"] = u.ability.cd;
+	if (u.kit) {
+		Dictionary k;
+		for (const char *f : KIT_FIELDS) {
+			double *v = u.kit->field(f);
+			if (v) k[f] = *v;
+		}
+		k["color"] = G_(u.kit->color);
+		k["combos"] = strings(u.kit->combos);
+		k["parts"] = strings(u.kit->parts);
+		d["kit"] = k;
+	}
+	return d;
+}
+
+Dictionary SentinelMission::forge_preview(const Dictionary &b) {
+	if (!g_content) return Dictionary();
+	return unit_dict(g_content->compile(build_of(b)));
+}
+
+int SentinelMission::unit_level(const String &type) { return g_content ? g_content->unit_level(S_(type)) : 1; }
+
 void SentinelMission::setup(int mi, const PackedStringArray &squads, int level, double supply, const Dictionary &upgrades) {
 	if (!g_content) {
 		UtilityFunctions::push_error("SentinelMission: call load_content() first");
 		return;
 	}
 	ERR_FAIL_INDEX(mi, mission_count());
+	setup_def(g_content->missions[size_t(mi)], squads, level, supply, upgrades);
+}
+
+void SentinelMission::setup_world(int64_t seed, int i, int j, const PackedStringArray &squads, int level, double supply,
+	const Dictionary &upgrades) {
+	ERR_FAIL_COND_MSG(!g_content, "SentinelMission: call load_content() first");
+	setup_def(g_content->world_region(double(seed), i, j), squads, level, supply, upgrades);
+}
+
+void SentinelMission::setup_def(const MissionDef &def, const PackedStringArray &squads, int level, double supply,
+	const Dictionary &upgrades) {
 	std::vector<std::string> sq;
 	for (int64_t i = 0; i < squads.size(); i++) sq.push_back(S_(squads[i]));
 	std::unordered_map<std::string, double> up;
 	const Array keys = upgrades.keys();
 	for (int64_t i = 0; i < keys.size(); i++) up[S_(String(keys[i]))] = double(upgrades[keys[i]]);
 	sim = std::make_unique<Sim>();
-	sim->init(*g_content, g_content->missions[size_t(mi)], sq, level, supply, up);
+	sim->init(*g_content, def, sq, level, supply, up);
 	view.bake(*sim);
-	// Opening camera, as the original's mission screen sets it.
-	const Sim::Zone a = sim->rally();
-	view.cam = {a.x + a.w / 2.0, a.y + a.h / 2.0 - (sim->map.layout == "gatefield" ? 30 : 0), 0.25};
+	// Opening camera, as the original's mission screen sets it (on the landing zone, `ls`).
+	const IPoint a{sim->map.landing.x, sim->map.landing.y};
+	view.cam = {a.x + 0.5, a.y + 0.5 - (sim->map.layout == "gatefield" ? 30 : 0), 0.25};
 	if (sim->map.layout == "harbor") view.cam.x += 40;
 	ui = ViewUI();
 	paused = false;
@@ -181,6 +347,8 @@ Dictionary SentinelMission::state() {
 	d["evacuated"] = int64_t(g.evacuated);
 	d["fractured"] = int64_t(g.fractured);
 	d["mutated"] = int64_t(g.mutated);
+	d["saved_before"] = int64_t(g.savedBefore);
+	d["wave_people"] = int64_t(g.wavePeople);
 	d["hive_n"] = g.hiveN;
 	d["loot"] = g.loot;
 	d["wave_end"] = g.waveEnd;
@@ -206,6 +374,29 @@ Dictionary SentinelMission::state() {
 	cd["saved_all"] = int64_t(c.savedAll);
 	d["census"] = cd;
 	d["genome"] = strings(g.genome);
+	PackedStringArray strains, hc;
+	for (auto &id : g.genome) {
+		const Combo *c = g.C->mutation(id);
+		strains.push_back(G_(c ? c->name : id));
+	}
+	for (const Combo *c : unlocked_combos(*g.C, g.genome)) hc.push_back(G_(c->name));
+	d["strains"] = strains;
+	d["hive_combos"] = hc;
+	d["apex_in"] = std::max(0.0, std::ceil(80 - g.apexT));
+	d["apex_kills"] = int64_t(g.apexKills);
+	d["live_evacs"] = int(g.live_evacs().size());
+	d["razed"] = int(g.razed.size());
+	d["stage_name"] = g.stage < int(g.map.stages.size()) ? G_(g.map.stages[size_t(g.stage)].name) : String();
+	PackedStringArray sn;
+	for (auto &ms : g.map.stages) sn.push_back(G_(ms.name));
+	d["stage_names"] = sn;
+	d["map_w"] = g.map.w;
+	d["map_h"] = g.map.h;
+	d["fractures_open"] = [&] {
+		int n = 0;
+		for (auto &e : g.enemies) n += e->fracture;
+		return n;
+	}();
 	d["enemies"] = int(g.enemies.size());
 	d["civ_groups"] = int(g.civs.size());
 	d["fires"] = int(g.fires.snapshot().size());
@@ -335,39 +526,49 @@ int SentinelMission::structure_at(int x, int y) {
 	if (!sim) return -1;
 	for (auto &s : sim->structs)
 		if (x >= s->tx && x < s->tx + s->w && y >= s->ty && y < s->ty + s->h) return s->id;
-	const int r = sim->roof_at(x, y);
-	if (r >= 0)
-		for (auto &s : sim->structs)
-			if (s->roof == r) return s->id;
 	return -1;
+}
+
+Dictionary SentinelMission::pick(Vector2 screen) {
+	Dictionary d;
+	if (!sim) return d;
+	const Vector2 a = screen_to_world(screen);
+	const double o = std::max(0.7, 8 / (24 * view.cam.z));
+	d["world"] = a;
+	std::vector<Unit *> us;
+	for (auto &u : sim->units)
+		if (u->hp > 0) us.push_back(u.get());
+	std::stable_sort(us.begin(), us.end(), [&](Unit *c, Unit *l) { return int(sim->X(c->type).hero) > int(sim->X(l->type).hero); });
+	for (Unit *c : us)
+		if (std::hypot(c->x - a.x, c->y - a.y) < std::max(o, sim->X(c->type).radius + 0.2)) {
+			d["kind"] = "u";
+			d["id"] = c->id;
+			return d;
+		}
+	for (auto &c : sim->enemies)
+		if (std::hypot(c->x - a.x, c->y - a.y) < g_content->hive.at(c->type).radius + (c->fracture ? 2.5 : 0.35)) {
+			d["kind"] = "e";
+			d["id"] = c->id;
+			return d;
+		}
+	d["kind"] = "g";
+	d["id"] = 0;
+	return d;
+}
+
+Array SentinelMission::line_tiles(const String &type, int x0, int y0, int x1, int y1) {
+	Array a;
+	if (!sim) return a;
+	const std::string t = S_(type);
+	for (const IPoint &p : line_cells(x0, y0, x1, y1)) a.push_back(Vector3i(p.x, p.y, sim->can_build(t, p.x, p.y).empty() ? 1 : 0));
+	return a;
 }
 
 int SentinelMission::roof_at(int x, int y) { return sim ? sim->roof_at(x, y) : -1; }
 
 Dictionary SentinelMission::unit_def(const String &type) {
-	Dictionary d;
-	if (!sim) return d;
-	const UnitDef &u = sim->X(S_(type));
-	d["id"] = G_(u.id);
-	d["name"] = G_(u.name);
-	d["role"] = G_(u.role);
-	d["desc"] = G_(u.desc);
-	d["color"] = G_(u.color);
-	d["hp"] = u.hp;
-	d["speed"] = u.speed;
-	d["range"] = u.range;
-	d["dmg"] = u.dmg;
-	d["rate"] = u.rate;
-	d["cost"] = u.cost;
-	d["hero"] = u.hero;
-	d["train"] = num(u.train);
-	d["squad"] = num(u.squad);
-	d["min_range"] = num(u.minRange);
-	d["has_ability"] = u.has_ability;
-	d["ability"] = G_(u.ability.name);
-	d["ability_desc"] = G_(u.ability.desc);
-	d["ability_cd"] = u.ability.cd;
-	return d;
+	if (!sim) return g_content && g_content->units.count(S_(type)) ? unit_dict(g_content->units.at(S_(type))) : Dictionary();
+	return unit_dict(sim->X(S_(type)));
 }
 
 Dictionary SentinelMission::struct_def(const String &type) {
@@ -517,6 +718,14 @@ void SentinelMission::_bind_methods() {
 	ClassDB::bind_static_method("SentinelMission", D_METHOD("mission_count"), &SentinelMission::mission_count);
 	ClassDB::bind_static_method("SentinelMission", D_METHOD("mission_info", "index"), &SentinelMission::mission_info);
 
+	ClassDB::bind_static_method("SentinelMission", D_METHOD("world_region", "seed", "i", "j"), &SentinelMission::world_region);
+	ClassDB::bind_static_method("SentinelMission", D_METHOD("region_preview", "seed", "i", "j", "size"), &SentinelMission::region_preview);
+	ClassDB::bind_static_method("SentinelMission", D_METHOD("set_builds", "builds"), &SentinelMission::set_builds);
+	ClassDB::bind_static_method("SentinelMission", D_METHOD("forge_preview", "build"), &SentinelMission::forge_preview);
+	ClassDB::bind_static_method("SentinelMission", D_METHOD("unit_level", "type"), &SentinelMission::unit_level);
+	ClassDB::bind_method(D_METHOD("setup_world", "seed", "i", "j", "squads", "level", "supply", "upgrades"), &SentinelMission::setup_world);
+	ClassDB::bind_method(D_METHOD("pick", "screen"), &SentinelMission::pick);
+	ClassDB::bind_method(D_METHOD("line_tiles", "type", "x0", "y0", "x1", "y1"), &SentinelMission::line_tiles);
 	ClassDB::bind_method(D_METHOD("setup", "mission", "squads", "level", "supply", "upgrades"), &SentinelMission::setup);
 	ClassDB::bind_method(D_METHOD("is_ready"), &SentinelMission::is_ready);
 	ClassDB::bind_method(D_METHOD("advance", "delta"), &SentinelMission::advance);

@@ -5,13 +5,19 @@ config_version=5
 
 config/name="Sentinel Rise"
 config/description="Hold the city. Evacuate the people. A remake built on Godot with a native C++ simulation."
-run/main_scene="res://scenes/smoke.tscn"
+run/main_scene="res://scenes/main.tscn"
 config/features=PackedStringArray("4.5", "GL Compatibility")
+
+[autoload]
+
+Game="*res://scripts/game.gd"
 
 [display]
 
 window/size/viewport_width=1600
 window/size/viewport_height=900
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
 
 [rendering]
 

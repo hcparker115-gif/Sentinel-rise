@@ -22,8 +22,19 @@ public:
 	static bool load_content(const godot::String &path);
 	static int mission_count();
 	static godot::Dictionary mission_info(int index);
+	// Endless world (`Ka`): the region's mission, bit-exact with the original.
+	static godot::Dictionary world_region(int64_t seed, int i, int j);
+	// The region's real generated city as a thumbnail plus its district layout.
+	// Slow for big regions (a full map generation): call it from a worker thread.
+	static godot::Dictionary region_preview(int64_t seed, int i, int j, int size);
+	// Forge: register the player's builds as "forge:<id>" units, preview one.
+	static void set_builds(const godot::Array &builds);
+	static godot::Dictionary forge_preview(const godot::Dictionary &build);
+	static int unit_level(const godot::String &type);
 
 	void setup(int mission, const godot::PackedStringArray &squads, int level, double supply, const godot::Dictionary &upgrades);
+	void setup_world(int64_t seed, int i, int j, const godot::PackedStringArray &squads, int level, double supply,
+		const godot::Dictionary &upgrades);
 	bool is_ready() const { return sim != nullptr; }
 	void advance(double dt);  // one frame of the original's loop (`hn.loop`): substeps of <= 0.06 s
 	void tick_fixed(double dt);  // exactly one sim tick (tests, replays)
@@ -46,6 +57,8 @@ public:
 
 	// Queries.
 	godot::Dictionary state();
+	godot::Dictionary pick(godot::Vector2 screen);  // `hn.pick`: {kind: "u"|"e"|"g", id, world}
+	godot::Array line_tiles(const godot::String &type, int x0, int y0, int x1, int y1);  // [Vector3i(x, y, ok)]
 	godot::Array units();
 	godot::Array structures();
 	godot::Array log_since(int index);
@@ -105,6 +118,8 @@ private:
 	bool paused = false;
 	double sim_ms = 0, draw_ms = 0;
 	int last_substeps = 0;
+	void setup_def(const MissionDef &def, const godot::PackedStringArray &squads, int level, double supply,
+		const godot::Dictionary &upgrades);
 };
 
 } // namespace sentinel

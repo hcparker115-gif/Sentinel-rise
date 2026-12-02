@@ -108,6 +108,9 @@ struct Content {
 	std::vector<std::string> trait_order;  // Ta keys
 	std::unordered_map<std::string, std::string> trait_names;
 	std::vector<MissionDef> missions;
+	std::vector<std::string> layouts, syllables, suffixes;  // Aa, xt, Ra
+	std::unordered_map<std::string, std::string> layout_names;  // Et
+	MissionDef world_region(double seed, int i, int j) const;  // Ka (+ ae)
 	std::unordered_map<std::string, double> squad_slots;  // st
 	std::unordered_map<std::string, double> hive_loot;    // Wi
 	struct Power { std::string name, key, desc; double cost = 0, cd = 0, level = 1; };
@@ -480,5 +483,7 @@ struct Sim {
 	std::vector<std::shared_ptr<Structure>> live_evacs() const;  // Pe
 	std::vector<int32_t> flow_seeds(const District &D);  // Pa
 };
+
+std::vector<IPoint> line_cells(int x0, int y0, int x1, int y1);  // xs: tiles of a wall line
 
 } // namespace sentinel
