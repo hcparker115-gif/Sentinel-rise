@@ -1,0 +1,1765 @@
+mission 6 veilfen level 12 squads rifle,gunner,grenadier,flametrooper,artillery,medic,engineer dt 0.05
+cmd 0 build evac 217 672 => -
+cmd 0 build barracks 221 676 => -
+cmd 0 build workshop 222 668 => -
+cmd 0 build turret 229 674 => -
+cmd 0 build turret 224 679 => -
+cmd 0 build flamer 217 679 => -
+cmd 0 build turret 211 674 => -
+cmd 0 build turret 214 666 => -
+cmd 0 build flamer 224 667 => -
+cmd 0 build mortar 209 666 => -
+cmd 0 build light 224 665 => -
+cmd 0 build roof 220 677 => -
+cmd 0 line barricade 208 686 216 688 => 11
+cmd 0 move 24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44 220 668 0 => 21
+cmd 0 start  => -
+cmd 7 move 24,25,26,27,28,29,30,31,32,33,34 61.5 658.5 1 => 11
+hash 19 fb0a6fbd t=1.00 hive=33/1551 civs=1002 units=24 supply=3071
+hash 39 be9906e3 t=2.00 hive=33/1553 civs=1002 units=24 supply=3071
+cmd 47 move 24,25,26,27,28,29,30,31,32,33,34 386.5 809.5 1 => 11
+cmd 50 ability 21 306.5 836.5 => -
+cmd 50 ability 22 306.5 836.5 => -
+cmd 50 ability 23 306.5 836.5 => -
+hash 59 22a6a258 t=3.00 hive=36/1721 civs=1002 units=24 supply=3071
+cmd 60 power gunship 306.5 836.5 => -
+hash 79 2b95e78c t=4.00 hive=36/1723 civs=1002 units=24 supply=3011
+cmd 87 move 24,25,26,27,28,29,30,31,32,33,34 306.5 836.5 1 => 11
+hash 99 3b6d9003 t=5.00 hive=41/1839 civs=1002 units=24 supply=3020
+cmd 100 train 1048 rifle => -
+hash 119 449f5b20 t=6.00 hive=40/1721 civs=1002 units=24 supply=2956
+cmd 127 move 24,25,26,27,28,29,30,31,32,33,34 61.5 658.5 1 => 11
+hash 139 57cacb85 t=7.00 hive=42/1874 civs=1002 units=24 supply=2957
+hash 159 30398e05 t=8.00 hive=40/1875 civs=1002 units=24 supply=2957
+cmd 167 move 24,25,26,27,28,29,30,31,32,33,34,35,36,37 386.5 809.5 1 => 14
+hash 179 d2b8b580 t=9.00 hive=42/2004 civs=1002 units=30 supply=2957
+cmd 180 power bomber 306.5 836.5 => -
+hash 199 241d9b74 t=10.00 hive=45/2039 civs=1002 units=30 supply=2874
+cmd 207 move 24,25,26,27,28,29,30,31,32,33,34,35,36,37 306.5 836.5 1 => 14
+hash 219 62c42e30 t=11.00 hive=43/2014 civs=1002 units=30 supply=2896
+hash 239 3626bbd9 t=12.00 hive=45/2154 civs=1002 units=30 supply=2896
+cmd 247 move 24,25,26,27,28,29,30,31,32,33,34,35,36,37 61.5 658.5 1 => 14
+cmd 250 ability 21 306.5 836.5 => "Bastion recharging 11s"
+cmd 250 ability 22 306.5 836.5 => -
+cmd 250 ability 23 306.5 836.5 => "Howl recharging 8s"
+cmd 250 attack 21,22,23 1133 => -
+hash 259 0fd4e9c9 t=13.00 hive=45/2164 civs=1002 units=30 supply=2897
+hash 279 bede2bf6 t=14.00 hive=51/2426 civs=1002 units=30 supply=2899
+cmd 287 move 24,25,26,27,28,29,30,31,32,33,34,35,36,37 386.5 809.5 1 => 14
+hash 299 d8b1161b t=15.00 hive=51/2307 civs=1002 units=30 supply=2905
+cmd 300 power gunship 306.5 836.5 => "Gunship orbit rearming 33s"
+hash 319 1fec9382 t=16.00 hive=51/2444 civs=1002 units=30 supply=2925
+cmd 327 move 24,25,26,27,28,29,30,31,32,33,34,35,36,37 306.5 836.5 1 => 14
+hash 339 26b2e32e t=17.00 hive=51/2457 civs=1002 units=30 supply=2925
+hash 359 da16a601 t=18.00 hive=54/2583 civs=1002 units=30 supply=2926
+cmd 367 move 24,25,26,27,28,29,30,31,32,33,34,35,36,37 61.5 658.5 1 => 14
+hash 379 9259ea49 t=19.00 hive=57/2733 civs=1002 units=30 supply=2927
+hash 399 01ca5d20 t=20.00 hive=57/2740 civs=1002 units=30 supply=2928
+cmd 400 train 1048 rifle => -
+cmd 407 move 24,25,26,27,28,29,30,31,32,33,34,35,36,37 386.5 809.5 1 => 14
+hash 419 ef3e3b41 t=21.00 hive=60/2923 civs=1002 units=30 supply=2861
+cmd 420 power bomber 306.5 836.5 => "Bomber run rearming 23s"
+hash 439 cbd7c058 t=22.00 hive=60/2938 civs=1002 units=30 supply=2865
+cmd 447 move 24,25,26,27,28,29,30,31,32,33,34,35,36,37 306.5 836.5 1 => 14
+cmd 450 ability 21 306.5 836.5 => "Bastion recharging 1s"
+cmd 450 ability 22 306.5 836.5 => -
+cmd 450 ability 23 306.5 836.5 => -
+hash 459 4595203b t=23.00 hive=66/3250 civs=1002 units=30 supply=2868
+hash 479 c303b61c t=24.00 hive=67/3284 civs=1002 units=36 supply=2873
+cmd 487 move 24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40 61.5 658.5 1 => 17
+hash 499 e8b2d861 t=25.00 hive=71/3434 civs=1002 units=36 supply=2874
+hash 519 2b88ea55 t=26.00 hive=72/3474 civs=1002 units=36 supply=2895
+cmd 527 move 24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40 386.5 809.5 1 => 17
+hash 539 4443d070 t=27.00 hive=73/3671 civs=1002 units=36 supply=2898
+cmd 540 power gunship 306.5 836.5 => "Gunship orbit rearming 21s"
+hash 559 add6934d t=28.00 hive=76/3836 civs=1002 units=36 supply=2898
+cmd 567 move 24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40 306.5 836.5 1 => 17
+hash 579 91d2a0b7 t=29.00 hive=76/3863 civs=1002 units=36 supply=2902
+hash 599 7ebb5fb9 t=30.00 hive=80/4066 civs=1002 units=36 supply=2907
+cmd 607 move 24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40 61.5 658.5 1 => 17
+hash 619 ce5b66d9 t=31.00 hive=78/4071 civs=1002 units=36 supply=2933
+hash 639 e6fad1b0 t=32.00 hive=84/4426 civs=1002 units=36 supply=2935
+cmd 647 move 24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40 386.5 809.5 1 => 17
+cmd 650 ability 21 306.5 836.5 => -
+cmd 650 ability 22 306.5 836.5 => -
+cmd 650 ability 23 306.5 836.5 => "Howl recharging 8s"
+hash 659 bb85bc94 t=33.00 hive=84/4466 civs=1002 units=36 supply=2936
+cmd 660 power bomber 306.5 836.5 => "Bomber run rearming 11s"
+hash 679 a864e848 t=34.00 hive=87/4635 civs=1002 units=36 supply=2941
+cmd 687 move 24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40 306.5 836.5 1 => 17
+hash 699 810e8724 t=35.00 hive=87/4656 civs=1002 units=36 supply=2944
+cmd 700 train 1048 rifle => -
+hash 719 24964125 t=36.00 hive=90/4849 civs=1002 units=36 supply=2876
+cmd 727 move 24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40 61.5 658.5 1 => 17
+hash 739 e98df13b t=37.00 hive=93/5086 civs=1002 units=36 supply=2878
+cmd 750 attack 21,22,23 1212 => -
+hash 759 6e5ef68a t=38.00 hive=94/5135 civs=1002 units=36 supply=2880
+cmd 767 move 24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42 386.5 809.5 1 => 19
+hash 779 1a203bf6 t=39.00 hive=99/5280 civs=1002 units=42 supply=2887
+cmd 780 power gunship 306.5 836.5 => "Gunship orbit rearming 10s"
+hash 799 388873dd t=40.00 hive=98/5316 civs=1002 units=42 supply=2891
+cmd 807 move 24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42 306.5 836.5 1 => 19
+hash 819 bb1c3420 t=41.00 hive=105/5586 civs=1002 units=42 supply=2920
+hash 839 b7d6cac6 t=42.00 hive=107/5630 civs=1002 units=42 supply=2924
+cmd 847 move 24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41 61.5 658.5 1 => 18
+cmd 850 ability 21 306.5 836.5 => "Bastion recharging 11s"
+cmd 850 ability 22 306.5 836.5 => -
+cmd 850 ability 23 306.5 836.5 => -
+hash 859 3fa637c5 t=43.00 hive=111/5769 civs=1002 units=42 supply=2926
+hash 879 88825976 t=44.00 hive=115/5819 civs=1002 units=42 supply=2933
+cmd 887 move 24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41 386.5 809.5 1 => 18
+hash 899 99862d99 t=45.00 hive=119/6006 civs=1002 units=42 supply=2939
+cmd 900 power bomber 306.5 836.5 => -
+cmd 900 refit 24,25 gunner => "In battle, soldiers refit within 14 tiles of a barracks, workshop or motor pool"
+hash 919 075916ce t=46.00 hive=123/6248 civs=1002 units=42 supply=2873
+cmd 927 move 24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,1118 306.5 836.5 1 => 18
+hash 939 30b1d68b t=47.00 hive=124/6307 civs=1002 units=42 supply=2877
+hash 959 a6573d0a t=48.00 hive=129/6569 civs=1002 units=42 supply=2884
+cmd 967 move 24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,1118 61.5 658.5 1 => 18
+hash 979 80f70420 t=49.00 hive=127/6520 civs=1002 units=42 supply=2891
+hash 999 6171bfa4 t=50.00 hive=131/6888 civs=1002 units=42 supply=2896
+cmd 1000 train 1048 rifle => -
+cmd 1007 move 24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,1118 386.5 809.5 1 => 18
+hash 1019 546decf4 t=51.00 hive=128/6779 civs=1002 units=42 supply=2837
+cmd 1020 power gunship 306.5 836.5 => -
+hash 1039 f7534cd5 t=52.00 hive=134/6989 civs=1002 units=42 supply=2784
+cmd 1047 move 24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,1118 306.5 836.5 1 => 18
+cmd 1050 ability 21 306.5 836.5 => "Bastion recharging 1s"
+cmd 1050 ability 22 306.5 836.5 => -
+cmd 1050 ability 23 306.5 836.5 => "Howl recharging 8s"
+hash 1059 d7ee9d6d t=53.00 hive=131/6590 civs=1002 units=42 supply=2813
+hash 1079 8e76d687 t=54.00 hive=133/6784 civs=1002 units=48 supply=2823
+cmd 1087 move 24,25,26,27,28,29,30,31,32,33,34,35,36,37,39,40,1118,1119,1120,1121 61.5 658.5 1 => 20
+hash 1099 5cef1e0d t=55.00 hive=136/6838 civs=1002 units=48 supply=2839
+hash 1119 581c621a t=56.00 hive=126/6466 civs=1002 units=48 supply=2890
+cmd 1127 move 24,25,26,27,28,29,30,31,32,33,34,35,36,37,39,40,1118,1119,1120,1121 386.5 809.5 1 => 20
+hash 1139 51889d0c t=57.00 hive=130/6726 civs=1002 units=48 supply=2893
+cmd 1140 power bomber 306.5 836.5 => "Bomber run rearming 24s"
+hash 1159 91e5414f t=58.00 hive=134/6970 civs=1002 units=48 supply=2894
+cmd 1167 move 24,25,26,27,28,29,30,31,32,33,34,35,36,37,39,40,1118,1119,1120,1121 306.5 836.5 1 => 20
+hash 1179 a51bfb2a t=59.00 hive=136/6867 civs=1002 units=48 supply=2915
+hash 1199 834133b5 t=60.00 hive=137/6849 civs=1002 units=48 supply=2929
+cmd 1207 move 24,25,26,27,28,29,30,31,32,33,34,35,36,37,39,40,1118,1119,1120,1121 61.5 658.5 1 => 20
+hash 1219 383ef0c2 t=61.00 hive=139/6974 civs=1002 units=48 supply=2960
+hash 1239 205aebee t=62.00 hive=144/7073 civs=1002 units=48 supply=2972
+cmd 1247 move 24,25,26,27,28,29,30,31,32,33,34,35,36,37,39,40,1118,1119,1120,1121 386.5 809.5 1 => 20
+cmd 1250 ability 22 306.5 836.5 => -
+cmd 1250 attack 22 1403 => -
+hash 1259 2bfea127 t=63.00 hive=145/7318 civs=1002 units=48 supply=2983
+cmd 1260 power gunship 306.5 836.5 => "Gunship orbit rearming 34s"
+hash 1279 81bc530b t=64.00 hive=149/7384 civs=1002 units=48 supply=3000
+cmd 1287 move 24,25,26,27,28,29,30,31,32,33,34,35,36,37,39,40,1118,1119,1120,1121 306.5 836.5 1 => 20
+hash 1299 6c4fb9a4 t=65.00 hive=143/7340 civs=1002 units=48 supply=3020
+cmd 1300 train 1048 rifle => -
+cmd 1300 hold 1335,1336,1337 => -
+hash 1319 f6b8ae61 t=66.00 hive=149/7415 civs=1002 units=48 supply=2961
+cmd 1327 move 24,25,26,27,28,29,30,31,32,33,34,35,36,37,39,40,1118,1119,1120,1121 61.5 658.5 1 => 20
+hash 1339 f097e572 t=67.00 hive=149/7584 civs=1002 units=48 supply=2973
+hash 1359 c461bfcd t=68.00 hive=152/7741 civs=1002 units=48 supply=2985
+cmd 1367 move 24,25,26,27,28,29,30,31,32,33,34,35,36,37,39,40,1118,1119,1120,1121,1122,1123,1158 386.5 809.5 1 => 23
+hash 1379 187388d3 t=69.00 hive=158/7873 civs=1002 units=54 supply=2989
+cmd 1380 power bomber 306.5 836.5 => "Bomber run rearming 12s"
+hash 1399 1ee8dffa t=70.00 hive=162/8040 civs=1002 units=54 supply=3002
+cmd 1407 move 24,25,26,27,28,29,30,31,32,33,34,35,36,37,39,40,1118,1119,1120,1121,1122,1123,1158 306.5 836.5 1 => 23
+hash 1419 b9d42ebd t=71.00 hive=159/7996 civs=1002 units=54 supply=3039
+hash 1439 829799ac t=72.00 hive=167/8286 civs=1002 units=54 supply=3056
+cmd 1447 move 24,25,26,27,28,29,30,31,32,33,34,35,36,37,39,40,1118,1119,1120,1121,1122,1123,1158 61.5 658.5 1 => 23
+cmd 1450 ability 22 306.5 836.5 => -
+hash 1459 f38661e0 t=73.00 hive=162/8324 civs=1002 units=54 supply=3073
+hash 1479 59baf1b7 t=74.00 hive=168/8579 civs=1002 units=54 supply=3076
+cmd 1487 move 24,25,26,27,28,29,30,31,32,33,34,35,36,37,39,40,1118,1119,1120,1121,1122,1123,1158 386.5 809.5 1 => 23
+hash 1499 1dc72d55 t=75.00 hive=172/8687 civs=1002 units=54 supply=3083
+cmd 1500 power gunship 306.5 836.5 => "Gunship orbit rearming 22s"
+hash 1519 ea69cc73 t=76.00 hive=177/8889 civs=1002 units=54 supply=3112
+cmd 1527 move 24,25,26,27,28,29,30,31,32,33,34,35,36,37,39,40,1118,1119,1120,1121,1122,1123,1158 306.5 836.5 1 => 23
+hash 1539 276697f4 t=77.00 hive=173/8942 civs=1002 units=54 supply=3130
+hash 1559 ea3ab0eb t=78.00 hive=174/8973 civs=1002 units=54 supply=3143
+cmd 1567 move 24,25,26,27,28,29,30,31,32,33,34,35,36,37,39,40,1118,1119,1120,1121,1122,1123,1158 61.5 658.5 1 => 23
+hash 1579 f70fef12 t=79.00 hive=175/8978 civs=1002 units=54 supply=3160
+hash 1599 b1bc240f t=80.00 hive=176/9226 civs=1002 units=54 supply=3169
+cmd 1600 train 1048 rifle => -
+cmd 1607 move 24,25,26,27,28,29,30,31,32,33,34,35,36,37,39,40,1118,1119,1120,1121,1122,1123,1158 386.5 809.5 1 => 23
+hash 1619 14ee9bca t=81.00 hive=180/9462 civs=1002 units=54 supply=3106
+cmd 1620 power bomber 306.5 836.5 => -
+hash 1639 cf625b6f t=82.00 hive=187/9533 civs=1002 units=54 supply=3024
+cmd 1647 move 24,25,26,27,28,29,30,31,32,33,34,35,36,37,39,40,1118,1119,1120,1121,1122,1123,1158 306.5 836.5 1 => 23
+cmd 1650 ability 22 306.5 836.5 => -
+hash 1659 8373fadd t=83.00 hive=188/9718 civs=1002 units=54 supply=3034
+hash 1679 82376235 t=84.00 hive=193/9752 civs=1002 units=60 supply=3045
+cmd 1687 move 24,25,26,27,28,29,30,31,32,33,34,35,36,37,39,40,1118,1119,1120,1121,1122,1123,1158,1159,1160,1161 61.5 658.5 1 => 26
+hash 1699 cf48b015 t=85.00 hive=193/9647 civs=1002 units=60 supply=3073
+cmd 1700 sell 224 665 => true
+hash 1719 522e69b9 t=86.00 hive=192/9488 civs=1002 units=60 supply=3140
+cmd 1727 move 24,25,26,27,28,29,30,31,32,33,34,35,36,37,39,40,1118,1119,1120,1121,1122,1123,1158,1159,1160,1161 386.5 809.5 1 => 26
+hash 1739 7a8024fd t=87.00 hive=194/9740 civs=1002 units=60 supply=3149
+cmd 1740 power gunship 306.5 836.5 => "Gunship orbit rearming 10s"
+cmd 1750 attack 22 1618 => -
+hash 1759 7a7c0c77 t=88.00 hive=196/9816 civs=1002 units=60 supply=3156
+cmd 1767 move 24,25,26,27,28,29,30,31,32,33,34,35,36,37,39,40,1119,1120,1121,1122,1123,1158,1159,1160,1161,1162 306.5 836.5 1 => 26
+hash 1779 e1f645d0 t=89.00 hive=201/10048 civs=1002 units=60 supply=3166
+hash 1799 bc6ca822 t=90.00 hive=202/10239 civs=1002 units=60 supply=3174
+cmd 1807 move 24,25,26,27,28,29,30,31,32,33,34,35,36,37,39,40,1119,1120,1122,1123,1158,1159,1160,1161,1162 61.5 658.5 1 => 25
+hash 1819 ed568ba6 t=91.00 hive=202/10258 civs=1002 units=60 supply=3199
+hash 1839 0dfd65a4 t=92.00 hive=205/10462 civs=1002 units=60 supply=3205
+cmd 1847 move 24,25,26,27,28,29,30,31,32,33,34,35,36,37,39,40,1122,1123,1158,1159,1160,1161,1162,1163 386.5 809.5 1 => 24
+cmd 1850 ability 22 306.5 836.5 => -
+hash 1859 3a3617d6 t=93.00 hive=205/10533 civs=1002 units=60 supply=3216
+cmd 1860 power bomber 306.5 836.5 => "Bomber run rearming 24s"
+hash 1879 f5335a0e t=94.00 hive=214/10870 civs=1002 units=60 supply=3225
+cmd 1887 move 24,25,26,27,28,29,30,31,32,33,34,35,36,37,39,40,1123,1159,1160,1161,1162,1163,1215 306.5 836.5 1 => 23
+hash 1899 e96dce59 t=95.00 hive=208/10477 civs=1002 units=60 supply=3258
+cmd 1900 train 1048 rifle => -
+hash 1919 3545c0e2 t=96.00 hive=211/10603 civs=1002 units=60 supply=3201
+cmd 1927 move 24,25,26,27,28,29,30,31,32,33,34,35,36,37,39,40,1159,1160,1161,1162,1163,1215,1216 61.5 658.5 1 => 23
+hash 1939 9a9e1779 t=97.00 hive=214/10592 civs=1002 units=60 supply=3211
+hash 1959 e87b3400 t=98.00 hive=218/10722 civs=1002 units=60 supply=3224
+cmd 1967 move 24,25,26,27,28,29,30,31,32,33,34,35,36,37,39,40,1160,1161,1162,1163,1215,1216,1217,1218,1219 386.5 809.5 1 => 25
+hash 1979 b4e6c351 t=99.00 hive=218/10892 civs=1002 units=66 supply=3236
+cmd 1980 power gunship 306.5 836.5 => -
+hash 1999 4e48ed08 t=100.00 hive=219/10774 civs=1002 units=66 supply=3195
+cmd 2007 move 24,25,26,27,28,29,30,31,32,33,34,35,36,37,39,40,1162,1163,1215,1216,1217,1218,1219,1220 306.5 836.5 1 => 24
+hash 2019 b1d43013 t=101.00 hive=222/10790 civs=1002 units=66 supply=3242
+hash 2039 9f6c176d t=102.00 hive=225/10887 civs=1002 units=66 supply=3268
+cmd 2047 move 24,25,26,27,28,29,30,31,32,33,34,35,36,37,39,40,1162,1163,1215,1216,1217,1218,1219,1220 61.5 658.5 1 => 24
+cmd 2050 ability 21 306.5 836.5 => -
+cmd 2050 ability 22 306.5 836.5 => -
+cmd 2050 ability 23 306.5 836.5 => -
+hash 2059 fc9a2d9c t=103.00 hive=230/10877 civs=1002 units=66 supply=3297
+hash 2079 b4db28dd t=104.00 hive=233/10923 civs=1002 units=66 supply=3326
+cmd 2087 move 24,25,26,27,28,29,30,31,32,33,34,35,36,37,39,40,1162,1163,1215,1216,1217,1218,1219,1220 386.5 809.5 1 => 24
+hash 2099 e1d4daf0 t=105.00 hive=236/11030 civs=1002 units=66 supply=3346
+cmd 2100 power bomber 306.5 836.5 => "Bomber run rearming 12s"
+hash 2119 2744770d t=106.00 hive=228/10725 civs=1002 units=66 supply=3420
+cmd 2127 move 24,25,26,27,28,29,30,31,32,33,34,35,36,37,39,40,1162,1163,1215,1216,1217,1218,1219,1220 306.5 836.5 1 => 24
+hash 2139 e3eda69e t=107.00 hive=229/10986 civs=1002 units=66 supply=3431
+hash 2159 d297befb t=108.00 hive=230/10936 civs=1002 units=66 supply=3452
+cmd 2167 move 24,25,26,27,28,29,30,31,32,33,34,35,36,37,39,40,1162,1163,1215,1216,1217,1218,1219,1220 61.5 658.5 1 => 24
+hash 2179 a1c56c3d t=109.00 hive=230/11074 civs=1002 units=66 supply=3464
+hash 2199 50237c6f t=110.00 hive=224/10983 civs=1002 units=66 supply=3500
+cmd 2200 train 1048 rifle => -
+cmd 2207 move 24,25,26,27,28,29,30,31,32,33,34,35,36,37,39,40,1163,1215,1216,1217,1218,1219,1220,1332 386.5 809.5 1 => 24
+hash 2219 a6c2a8d6 t=111.00 hive=232/11191 civs=1002 units=66 supply=3439
+cmd 2220 power gunship 306.5 836.5 => "Gunship orbit rearming 34s"
+hash 2239 8c554b73 t=112.00 hive=232/11194 civs=1002 units=66 supply=3454
+cmd 2247 move 24,25,26,27,28,29,30,31,32,33,34,35,36,37,39,40,1216,1218,1219,1220,1332,1333 306.5 836.5 1 => 22
+cmd 2250 ability 21 306.5 836.5 => "Bastion recharging 11s"
+cmd 2250 ability 22 306.5 836.5 => -
+cmd 2250 ability 23 306.5 836.5 => "Howl recharging 8s"
+cmd 2250 attack 21,22,23 1834 => -
+hash 2259 b7eb9348 t=113.00 hive=231/10933 civs=1002 units=66 supply=3498
+hash 2279 b64bbc9e t=114.00 hive=237/11062 civs=1002 units=72 supply=3510
+cmd 2287 move 24,25,26,27,28,29,30,31,32,33,34,35,36,37,39,40,1219,1220,1332,1333,1334,1335,1336,1337 61.5 658.5 1 => 24
+hash 2299 2ae52f89 t=115.00 hive=228/10560 civs=1002 units=72 supply=3545
+hash 2319 71c941dd t=116.00 hive=230/10723 civs=1002 units=72 supply=3583
+cmd 2327 move 24,25,26,27,28,29,30,31,32,33,34,35,36,37,39,40,1220,1332,1333,1334,1335,1336,1337,1450 386.5 809.5 1 => 24
+hash 2339 76e3e582 t=117.00 hive=229/10638 civs=1002 units=72 supply=3598
+cmd 2340 power bomber 306.5 836.5 => -
+hash 2359 e805ca96 t=118.00 hive=230/10703 civs=1002 units=72 supply=3516
+cmd 2367 move 24,25,26,27,28,29,30,31,32,33,34,35,36,37,39,40,1332,1333,1334,1335,1336,1337,1450 306.5 836.5 1 => 23
+hash 2379 7a5f2e91 t=119.00 hive=225/10367 civs=1002 units=72 supply=3528
+hash 2399 d8996d05 t=120.00 hive=228/10511 civs=1002 units=72 supply=3535
+cmd 2407 move 24,25,26,27,28,29,30,31,32,33,34,35,36,37,39,40,1334,1335,1336,1337,1450,1451 61.5 658.5 1 => 22
+hash 2419 39aa1392 t=121.00 hive=224/10177 civs=1002 units=72 supply=3573
+hash 2439 caef70b4 t=122.00 hive=222/10142 civs=1002 units=72 supply=3591
+cmd 2447 move 24,25,26,27,28,29,30,31,32,33,34,35,36,37,39,40,1334,1335,1336,1450,1451,1452 386.5 809.5 1 => 22
+cmd 2450 ability 21 306.5 836.5 => "Bastion recharging 1s"
+cmd 2450 ability 22 306.5 836.5 => -
+cmd 2450 ability 23 306.5 836.5 => -
+hash 2459 d295fdeb t=123.00 hive=217/10035 civs=1002 units=72 supply=3601
+cmd 2460 power gunship 306.5 836.5 => "Gunship orbit rearming 22s"
+hash 2479 b4868e5b t=124.00 hive=212/10009 civs=1002 units=72 supply=3621
+cmd 2487 move 24,25,26,27,28,29,30,31,32,33,34,35,36,37,39,40,1334,1335,1336,1450,1451,1452 306.5 836.5 1 => 22
+hash 2499 ee7866e5 t=125.00 hive=210/9973 civs=1002 units=72 supply=3627
+cmd 2500 train 1048 rifle => -
+hash 2519 6ba1e1ba t=126.00 hive=212/10134 civs=1002 units=72 supply=3564
+cmd 2527 move 24,25,26,27,28,29,30,31,32,33,34,35,36,37,39,40,1334,1335,1336,1450,1451,1452 61.5 658.5 1 => 22
+hash 2539 7e97db3c t=127.00 hive=215/10038 civs=1002 units=72 supply=3600
+hash 2559 6a6878d3 t=128.00 hive=217/10166 civs=1002 units=72 supply=3607
+cmd 2567 move 24,25,26,27,28,29,30,31,32,33,34,35,36,37,39,40,1334,1336,1451,1452,1453,1454,1455,1565 386.5 809.5 1 => 24
+hash 2579 b6510bcc t=129.00 hive=215/9825 civs=1002 units=78 supply=3636
+cmd 2580 power bomber 306.5 836.5 => "Bomber run rearming 24s"
+hash 2599 454324c5 t=130.00 hive=209/9630 civs=1002 units=78 supply=3650
+cmd 2607 move 24,25,26,27,28,29,30,31,32,33,34,35,36,37,39,40,1334,1451,1452,1453,1454,1455,1565 306.5 836.5 1 => 23
+hash 2619 bb99aed5 t=131.00 hive=209/9542 civs=1002 units=78 supply=3688
+hash 2639 ced3e0d7 t=132.00 hive=207/9390 civs=1002 units=78 supply=3702
+cmd 2647 move 24,25,26,27,28,29,30,31,32,34,35,36,37,39,40,1451,1452,1453,1454,1455,1565,1566 61.5 658.5 1 => 22
+cmd 2650 ability 21 306.5 836.5 => -
+hash 2659 103ccfd1 t=133.00 hive=209/9500 civs=1002 units=78 supply=3716
+hash 2679 a105fbe9 t=134.00 hive=208/9480 civs=1002 units=78 supply=3728
+cmd 2687 move 24,25,26,27,28,29,30,31,32,34,35,36,37,39,40,1452,1453,1454,1455,1565,1566,1567 386.5 809.5 1 => 22
+hash 2699 a39c5a95 t=135.00 hive=208/9468 civs=1002 units=78 supply=3738
+cmd 2700 power gunship 306.5 836.5 => "Gunship orbit rearming 10s"
+hash 2719 0a4ac2e4 t=136.00 hive=204/9235 civs=1002 units=78 supply=3774
+cmd 2727 move 24,25,26,27,28,29,30,31,32,34,36,37,39,40,1452,1453,1454,1455,1565,1566,1567 306.5 836.5 1 => 21
+hash 2739 3fe08ecc t=137.00 hive=203/9089 civs=1002 units=78 supply=3803
+cmd 2750 attack 21 1976 => -
+hash 2759 bad22808 t=138.00 hive=201/8730 civs=1002 units=78 supply=3827
+cmd 2767 move 24,25,26,27,28,29,30,31,32,34,36,37,39,40,1452,1453,1454,1455,1565,1566,1567 61.5 658.5 1 => 21
+hash 2779 b41df3b9 t=139.00 hive=198/8687 civs=1002 units=78 supply=3837
+hash 2799 a7f02860 t=140.00 hive=195/8535 civs=1002 units=78 supply=3852
+cmd 2800 train 1048 rifle => -
+cmd 2807 move 24,25,26,27,28,29,30,31,32,34,36,37,39,40,1452,1453,1455,1566,1567,1568 386.5 809.5 1 => 20
+hash 2819 7b968db5 t=141.00 hive=197/8652 civs=1002 units=78 supply=3785
+cmd 2820 power bomber 306.5 836.5 => "Bomber run rearming 11s"
+hash 2839 68fd84b9 t=142.00 hive=201/8681 civs=1002 units=78 supply=3791
+cmd 2847 move 24,25,26,27,28,29,30,31,32,34,36,37,39,40,1452,1455,1566,1568,1569 306.5 836.5 1 => 19
+hash 2859 4188c370 t=143.00 hive=198/8495 civs=1002 units=78 supply=3802
+hash 2879 b087ef1e t=144.00 hive=199/8254 civs=1002 units=84 supply=3822
+cmd 2887 move 24,25,26,27,28,29,30,31,32,34,36,37,39,40,1452,1455,1566,1568,1569,1570,1697,1698 61.5 658.5 1 => 22
+hash 2899 8e89db89 t=145.00 hive=202/8353 civs=1002 units=84 supply=3829
+hash 2919 c2152da6 t=146.00 hive=207/8511 civs=1002 units=84 supply=3856
+cmd 2927 move 24,25,26,27,28,29,30,31,32,34,36,37,39,40,1452,1455,1568,1569,1570,1697,1698,1699 386.5 809.5 1 => 22
+hash 2939 ec279349 t=147.00 hive=201/8330 civs=1002 units=84 supply=3865
+cmd 2940 power gunship 306.5 836.5 => -
+hash 2959 683d8ddf t=148.00 hive=201/8286 civs=1002 units=84 supply=3814
+cmd 2967 move 24,25,26,27,28,29,30,31,32,34,36,37,40,1452,1455,1569,1570,1697,1698,1699,1700 306.5 836.5 1 => 21
+hash 2979 d7a0e5c1 t=149.00 hive=201/8123 civs=1002 units=84 supply=3827
+hash 2999 6c618e2c t=150.00 hive=208/8230 civs=1002 units=84 supply=3839
+cmd 3007 move 24,25,26,27,28,29,30,31,32,34,36,37,40,1452,1455,1569,1570,1697,1698,1699,1700 61.5 658.5 1 => 21
+hash 3019 2c6ee812 t=151.00 hive=207/8164 civs=1002 units=84 supply=3866
+hash 3039 e7c9218d t=152.00 hive=203/8301 civs=1002 units=84 supply=3869
+cmd 3047 move 24,25,26,27,28,29,30,31,32,34,36,37,40,1569,1570,1697,1698,1700,1701 386.5 809.5 1 => 19
+hash 3059 74be853b t=153.00 hive=203/8256 civs=1002 units=84 supply=3871
+cmd 3060 power bomber 306.5 836.5 => -
+hash 3079 76846833 t=154.00 hive=210/8537 civs=1002 units=84 supply=3784
+cmd 3087 move 24,25,26,27,28,29,30,31,32,34,36,37,40,1569,1570,1697,1698,1700,1701 306.5 836.5 1 => 19
+hash 3099 ca52c60e t=155.00 hive=212/8405 civs=1002 units=84 supply=3795
+cmd 3100 train 1048 rifle => -
+hash 3119 8ee62d16 t=156.00 hive=213/8563 civs=1002 units=84 supply=3727
+cmd 3127 move 24,25,26,27,28,29,30,31,32,34,36,37,40,1697,1698,1701,1702,1839 61.5 658.5 1 => 18
+hash 3139 032d5663 t=157.00 hive=213/8504 civs=1002 units=84 supply=3730
+hash 3159 123ec770 t=158.00 hive=213/8509 civs=1002 units=84 supply=3738
+cmd 3167 move 24,25,26,27,28,29,30,31,32,34,36,37,40,1702,1839,1840,1841,1842,1843 386.5 809.5 1 => 19
+hash 3179 f37147f2 t=159.00 hive=217/8548 civs=1002 units=90 supply=3745
+cmd 3180 power gunship 306.5 836.5 => "Gunship orbit rearming 33s"
+hash 3199 56861acf t=160.00 hive=217/8475 civs=1002 units=90 supply=3750
+cmd 3207 move 24,25,26,27,28,29,30,31,32,34,36,37,40,1702,1839,1841,1842,1843,1844 306.5 836.5 1 => 19
+hash 3219 1bc4fa05 t=161.00 hive=222/8743 civs=1002 units=90 supply=3775
+hash 3239 bba5161e t=162.00 hive=220/8668 civs=1002 units=90 supply=3787
+cmd 3247 move 24,25,26,27,28,29,30,31,32,34,36,37,40,1702,1839,1841,1844,1927 61.5 658.5 1 => 18
+cmd 3250 attack none 2104 => -
+hash 3259 cf53b69c t=163.00 hive=218/8474 civs=1002 units=90 supply=3797
+hash 3279 34535872 t=164.00 hive=214/8456 civs=1002 units=90 supply=3807
+cmd 3287 move 24,25,26,27,28,29,30,31,32,34,36,37,40,1702,1839,1841,1844,1927 386.5 809.5 1 => 18
+hash 3299 8af35c3b t=165.00 hive=213/8457 civs=1002 units=90 supply=3815
+cmd 3300 power bomber 306.5 836.5 => "Bomber run rearming 23s"
+hash 3319 7c42f85d t=166.00 hive=216/8485 civs=1002 units=90 supply=3842
+cmd 3327 move 24,25,26,27,28,29,30,31,32,34,36,37,40,1702,1844,1927 306.5 836.5 1 => 16
+hash 3339 e6bc0334 t=167.00 hive=212/8363 civs=1002 units=90 supply=3854
+hash 3359 3e234148 t=168.00 hive=206/7946 civs=1002 units=90 supply=3882
+cmd 3367 move 25,26,27,28,29,30,31,32,34,36,37,40,1928,1930 61.5 658.5 1 => 14
+hash 3379 0c523631 t=169.00 hive=206/7931 civs=1002 units=90 supply=3891
+hash 3399 e5ebdba1 t=170.00 hive=203/7830 civs=1002 units=90 supply=3896
+cmd 3400 train 1048 rifle => -
+cmd 3407 move 25,26,27,28,29,30,31,32,34,36,37,40,1928,1930 386.5 809.5 1 => 14
+hash 3419 bd7be3a2 t=171.00 hive=209/8046 civs=1002 units=90 supply=3830
+cmd 3420 power gunship 306.5 836.5 => "Gunship orbit rearming 21s"
+hash 3439 0b075fde t=172.00 hive=200/7749 civs=1002 units=90 supply=3884
+cmd 3447 move 25,26,27,28,29,30,31,32,34,36,37,40,1928,1930 306.5 836.5 1 => 14
+cmd 3450 ability 22 306.5 836.5 => -
+cmd 3450 ability 23 306.5 836.5 => "Howl recharging 8s"
+hash 3459 1438861f t=173.00 hive=204/7779 civs=1002 units=90 supply=3890
+hash 3479 102de609 t=174.00 hive=206/7729 civs=1002 units=96 supply=3901
+cmd 3487 move 25,26,27,28,29,30,31,32,34,36,37,40,1928,1930,1931,1932,2000 61.5 658.5 1 => 17
+hash 3499 af73c007 t=175.00 hive=206/7738 civs=1002 units=96 supply=3919
+hash 3519 7b12a490 t=176.00 hive=205/7590 civs=1002 units=96 supply=3946
+cmd 3527 move 25,26,27,28,29,30,31,32,34,36,37,40,1931,1932,2000,2001 386.5 809.5 1 => 16
+hash 3539 8f1b0715 t=177.00 hive=201/7571 civs=1002 units=96 supply=3953
+cmd 3540 power bomber 306.5 836.5 => "Bomber run rearming 11s"
+hash 3559 36f6d7cd t=178.00 hive=201/7565 civs=1002 units=96 supply=3965
+cmd 3567 move 25,26,27,28,29,30,31,32,34,36,37,40,1931,1932,2001 306.5 836.5 1 => 15
+hash 3579 9e3a9b3a t=179.00 hive=205/7733 civs=1002 units=96 supply=3974
+hash 3599 c9d1c01c t=180.00 hive=198/7540 civs=1002 units=96 supply=3985
+cmd 3607 move 25,26,27,28,29,30,31,32,34,36,37,40,1931,1932,2002 61.5 658.5 1 => 15
+hash 3619 a764e841 t=181.00 hive=196/7369 civs=1002 units=96 supply=4016
+hash 3639 b64d550e t=182.00 hive=203/7578 civs=1002 units=96 supply=4021
+cmd 3647 move 25,26,27,28,29,30,31,32,34,36,37,40,1931,1932,2002 386.5 809.5 1 => 15
+cmd 3650 ability 21 306.5 836.5 => "Bastion recharging 11s"
+cmd 3650 ability 23 306.5 836.5 => -
+hash 3659 49be8631 t=183.00 hive=203/7528 civs=1002 units=96 supply=4031
+cmd 3660 power gunship 306.5 836.5 => "Gunship orbit rearming 9s"
+hash 3679 d4cfb4c6 t=184.00 hive=200/7560 civs=1002 units=96 supply=4037
+cmd 3687 move 25,26,27,28,29,30,32,34,36,37,40,1931,2002,2003 306.5 836.5 1 => 14
+hash 3699 3b895886 t=185.00 hive=194/7319 civs=1002 units=96 supply=4050
+cmd 3700 train 1048 rifle => -
+hash 3719 f6bc1123 t=186.00 hive=193/7350 civs=1002 units=96 supply=3990
+cmd 3727 move 25,26,27,28,29,30,32,34,36,37,40,2003,2004 61.5 658.5 1 => 13
+hash 3739 93d02d72 t=187.00 hive=197/7371 civs=1002 units=96 supply=4001
+cmd 3750 attack 21,23 2233 => -
+hash 3759 886e74f7 t=188.00 hive=198/7441 civs=1002 units=96 supply=4009
+cmd 3767 move 25,26,27,28,29,30,32,34,36,37,40,2004,2005,2077,2078 386.5 809.5 1 => 15
+hash 3779 120d386a t=189.00 hive=197/7460 civs=1002 units=102 supply=4017
+cmd 3780 power bomber 306.5 836.5 => -
+hash 3799 f284b8e9 t=190.00 hive=196/7228 civs=1002 units=102 supply=3945
+cmd 3807 move 25,26,27,28,29,30,32,34,36,37,40,2004,2005,2077,2078 306.5 836.5 1 => 15
+hash 3819 8a7c431f t=191.00 hive=192/6926 civs=1002 units=102 supply=3983
+hash 3839 d37cefb2 t=192.00 hive=194/7050 civs=1002 units=102 supply=4003
+cmd 3847 move 25,26,27,28,29,32,34,36,37,40,2079 61.5 658.5 1 => 11
+hash 3859 dac9ad89 t=193.00 hive=195/6962 civs=1002 units=102 supply=4019
+hash 3879 1c82b8d9 t=194.00 hive=199/7124 civs=1002 units=102 supply=4028
+cmd 3887 move 25,26,27,28,29,32,34 386.5 809.5 1 => 7
+hash 3899 9e304302 t=195.00 hive=192/6851 civs=1002 units=102 supply=4048
+cmd 3900 power gunship 306.5 836.5 => -
+hash 3919 21fbdb16 t=196.00 hive=194/7028 civs=1002 units=102 supply=4013
+cmd 3927 move 25,26,27,28,29 306.5 836.5 1 => 5
+hash 3939 5aad9114 t=197.00 hive=196/6985 civs=1002 units=102 supply=4025
+hash 3959 ef583e9a t=198.00 hive=193/6895 civs=1002 units=102 supply=4031
+cmd 3967 move 25,26,27,28,29 61.5 658.5 1 => 5
+hash 3979 5c9d6002 t=199.00 hive=201/7093 civs=1002 units=102 supply=4039
+hash 3999 866bb1c7 t=200.00 hive=198/6972 civs=1002 units=102 supply=4052
+cmd 4000 train 1048 rifle => -
+cmd 4007 move 25,26,27,28,29 386.5 809.5 1 => 5
+hash 4019 fa70a56f t=201.00 hive=193/6926 civs=1002 units=102 supply=3995
+cmd 4020 power bomber 306.5 836.5 => "Bomber run rearming 23s"
+hash 4039 d150180c t=202.00 hive=197/6930 civs=1002 units=102 supply=4014
+cmd 4047 move 25,26,27,28,29 306.5 836.5 1 => 5
+hash 4059 150a3b1f t=203.00 hive=197/6930 civs=1002 units=102 supply=4027
+hash 4079 89f89dfd t=204.00 hive=196/6895 civs=1002 units=108 supply=4046
+cmd 4087 move 25,26,27,28,29,32,34,36 61.5 658.5 1 => 8
+hash 4099 3f96ece0 t=205.00 hive=192/6775 civs=1002 units=108 supply=4054
+hash 4119 41c8e041 t=206.00 hive=190/6742 civs=1002 units=108 supply=4079
+cmd 4127 move 25,26,27,28,29,32,34 386.5 809.5 1 => 7
+hash 4139 fea78b67 t=207.00 hive=194/6927 civs=1002 units=108 supply=4089
+cmd 4140 power gunship 306.5 836.5 => "Gunship orbit rearming 33s"
+hash 4159 3c94f6b0 t=208.00 hive=192/6825 civs=1002 units=108 supply=4094
+cmd 4167 move 25,26,27,28,29 32.5 647.5 1 => 5
+hash 4179 45a8bb5e t=209.00 hive=205/7259 civs=1002 units=108 supply=4098
+hash 4199 2e739c7b t=210.00 hive=202/7166 civs=1002 units=108 supply=4103
+cmd 4207 move 25,26,27,28,29 32.5 647.5 1 => 5
+hash 4219 233f75a2 t=211.00 hive=200/7189 civs=1002 units=108 supply=4131
+hash 4239 a013be50 t=212.00 hive=205/7319 civs=1002 units=108 supply=4137
+cmd 4247 move 25,26,27,28,29 32.5 647.5 1 => 5
+cmd 4250 attack none 2379 => -
+hash 4259 41a318b5 t=213.00 hive=207/7394 civs=1002 units=108 supply=4139
+cmd 4260 power bomber 306.5 836.5 => "Bomber run rearming 11s"
+hash 4279 01e3b234 t=214.00 hive=207/7498 civs=1002 units=108 supply=4142
+cmd 4287 move 25,26,27,28,29 32.5 647.5 1 => 5
+hash 4299 e89f5636 t=215.00 hive=208/7526 civs=1002 units=108 supply=4148
+cmd 4300 train 1048 rifle => -
+hash 4319 e05669d6 t=216.00 hive=212/7622 civs=1002 units=108 supply=4080
+cmd 4327 move 25,26,27,28,29 32.5 647.5 1 => 5
+hash 4339 1fed503f t=217.00 hive=221/7851 civs=1002 units=108 supply=4089
+hash 4359 a9ef2b56 t=218.00 hive=217/7761 civs=1002 units=108 supply=4101
+cmd 4367 move 25,27,28,29,32,34,36,37 32.5 647.5 1 => 8
+hash 4379 15c4b0c8 t=219.00 hive=223/7979 civs=1002 units=114 supply=4109
+cmd 4380 power gunship 306.5 836.5 => "Gunship orbit rearming 21s"
+hash 4399 18511c2d t=220.00 hive=221/8015 civs=1002 units=114 supply=4121
+cmd 4407 move 25,28,32,34,36,37 32.5 647.5 1 => 6
+hash 4419 930df706 t=221.00 hive=222/8144 civs=1002 units=114 supply=4146
+hash 4439 f104698d t=222.00 hive=224/8254 civs=1002 units=114 supply=4151
+cmd 4447 move 25,32,34,36,37 32.5 647.5 1 => 5
+cmd 4450 ability 22 306.5 836.5 => -
+hash 4459 f9f4669e t=223.00 hive=225/8337 civs=1002 units=114 supply=4154
+hash 4479 bc259b12 t=224.00 hive=228/8529 civs=1002 units=114 supply=4159
+cmd 4487 move 25,32,34,36 32.5 647.5 1 => 4
+hash 4499 e946a71b t=225.00 hive=231/8601 civs=1002 units=114 supply=4161
+cmd 4500 power bomber 306.5 836.5 => -
+hash 4519 e0931c11 t=226.00 hive=229/8605 civs=1002 units=114 supply=4094
+cmd 4527 move 25,32,34,36 32.5 647.5 1 => 4
+hash 4539 8602720d t=227.00 hive=236/8727 civs=1002 units=114 supply=4098
+hash 4559 21aae7f5 t=228.00 hive=232/8556 civs=1002 units=114 supply=4124
+cmd 4567 move 25,32,34 32.5 647.5 1 => 3
+hash 4579 0fec547d t=229.00 hive=234/8725 civs=1002 units=114 supply=4134
+hash 4599 9713b8e8 t=230.00 hive=233/8650 civs=1002 units=114 supply=4140
+cmd 4600 train 1048 rifle => -
+cmd 4607 move 25,32,34 32.5 647.5 1 => 3
+hash 4619 a0befdf6 t=231.00 hive=236/8665 civs=1002 units=114 supply=4073
+cmd 4620 power gunship 306.5 836.5 => "Gunship orbit rearming 9s"
+hash 4639 e4fa3284 t=232.00 hive=241/8976 civs=1002 units=114 supply=4075
+cmd 4647 move 25,32,34 32.5 647.5 1 => 3
+cmd 4650 ability 21 306.5 836.5 => "Bastion recharging 1s"
+hash 4659 a294c60c t=233.00 hive=246/9259 civs=1002 units=114 supply=4086
+hash 4679 5484b91c t=234.00 hive=244/9335 civs=1002 units=120 supply=4094
+cmd 4687 move 25,32,34,36,37,40 32.5 647.5 1 => 6
+hash 4699 389efd07 t=235.00 hive=238/9163 civs=1002 units=120 supply=4106
+hash 4719 ed9b8b4f t=236.00 hive=240/9239 civs=1002 units=120 supply=4132
+cmd 4727 move 25,32,34,36,37,40 32.5 647.5 1 => 6
+hash 4739 bc2b0431 t=237.00 hive=247/9579 civs=1002 units=120 supply=4142
+cmd 4740 power bomber 306.5 836.5 => "Bomber run rearming 23s"
+cmd 4750 attack none 2538 => -
+hash 4759 36fc3d65 t=238.00 hive=242/9262 civs=1002 units=120 supply=4160
+cmd 4767 move 25,32,36,37,40 32.5 647.5 1 => 5
+hash 4779 3a4194aa t=239.00 hive=245/9424 civs=1002 units=120 supply=4163
+hash 4799 ea09d2b8 t=240.00 hive=247/9511 civs=1002 units=120 supply=4167
+cmd 4807 move 25,36,37,40 32.5 647.5 1 => 4
+hash 4819 bbe2e0ae t=241.00 hive=250/9614 civs=1002 units=120 supply=4189
+hash 4839 7c73e4a3 t=242.00 hive=256/9805 civs=1002 units=120 supply=4196
+cmd 4847 move 25,36,37,40 32.5 647.5 1 => 4
+hash 4859 24b5cd0b t=243.00 hive=256/9750 civs=1002 units=120 supply=4200
+cmd 4860 power gunship 306.5 836.5 => -
+hash 4879 bd1fd7a5 t=244.00 hive=258/9998 civs=1002 units=120 supply=4145
+cmd 4887 move 25,36,37,40 386.5 809.5 1 => 4
+hash 4899 769f549c t=245.00 hive=272/10161 civs=1002 units=120 supply=4162
+cmd 4900 train 1048 rifle => -
+hash 4919 92c4512f t=246.00 hive=272/10212 civs=1002 units=120 supply=4099
+cmd 4927 move 25,36 386.5 809.5 1 => 2
+hash 4939 7d519808 t=247.00 hive=275/10202 civs=1002 units=120 supply=4109
+hash 4959 a7a3dc1a t=248.00 hive=277/10287 civs=1002 units=120 supply=4114
+cmd 4967 move 25,36,37,40,2614 386.5 809.5 1 => 5
+hash 4979 8c46c897 t=249.00 hive=278/10467 civs=1002 units=126 supply=4128
+cmd 4980 power bomber 306.5 836.5 => "Bomber run rearming 11s"
+hash 4999 d4dac407 t=250.00 hive=277/10461 civs=1002 units=126 supply=4137
+cmd 5007 move 25,36,37,40,2615 386.5 809.5 1 => 5
+hash 5019 ab5e538f t=251.00 hive=279/10509 civs=1002 units=126 supply=4164
+hash 5039 1060b513 t=252.00 hive=283/10564 civs=1002 units=126 supply=4173
+cmd 5047 move 25,36,37 386.5 809.5 1 => 3
+hash 5059 004ad1ba t=253.00 hive=283/10690 civs=1002 units=126 supply=4181
+hash 5079 0a658aae t=254.00 hive=289/10866 civs=1002 units=126 supply=4187
+cmd 5087 move 36,37 386.5 809.5 1 => 2
+hash 5099 85bbcf29 t=255.00 hive=290/10806 civs=1002 units=126 supply=4193
+cmd 5100 power gunship 306.5 836.5 => "Gunship orbit rearming 33s"
+hash 5119 c4b85c5c t=256.00 hive=294/10914 civs=1002 units=126 supply=4218
+cmd 5127 move 36,37 386.5 809.5 1 => 2
+hash 5139 5e1e022b t=257.00 hive=306/11275 civs=1002 units=126 supply=4221
+hash 5159 ff2d8459 t=258.00 hive=309/11352 civs=1002 units=126 supply=4226
+cmd 5167 move 36,37 386.5 809.5 1 => 2
+hash 5179 3606acec t=259.00 hive=308/11459 civs=1002 units=126 supply=4228
+hash 5199 4a3d0bbf t=260.00 hive=308/11500 civs=1002 units=126 supply=4235
+cmd 5200 train 1048 rifle => -
+cmd 5207 move 36 386.5 809.5 1 => 1
+hash 5219 c88efa0d t=261.00 hive=317/11891 civs=1002 units=126 supply=4168
+cmd 5220 power bomber 306.5 836.5 => -
+hash 5239 76143487 t=262.00 hive=319/11958 civs=1002 units=126 supply=4079
+cmd 5247 move 36 386.5 809.5 1 => 1
+cmd 5250 attack none 2726 => -
+hash 5259 456a2297 t=263.00 hive=317/11842 civs=1002 units=126 supply=4087
+hash 5279 70476569 t=264.00 hive=308/11595 civs=1002 units=132 supply=4111
+cmd 5287 move 36,37,2730,2731 386.5 809.5 1 => 4
+hash 5299 7bca0bde t=265.00 hive=309/11722 civs=1002 units=132 supply=4118
+hash 5319 326e0852 t=266.00 hive=312/11850 civs=1002 units=132 supply=4147
+cmd 5327 move 36,37,2730,2732 386.5 809.5 1 => 4
+hash 5339 cc2a1d60 t=267.00 hive=305/11564 civs=1002 units=132 supply=4160
+cmd 5340 power gunship 306.5 836.5 => "Gunship orbit rearming 21s"
+hash 5359 a2cf89ff t=268.00 hive=307/11571 civs=1002 units=132 supply=4167
+cmd 5367 move 36,37,2730 386.5 809.5 1 => 3
+hash 5379 e523f974 t=269.00 hive=315/11950 civs=1002 units=132 supply=4169
+hash 5399 f4223345 t=270.00 hive=315/12061 civs=1002 units=132 supply=4173
+cmd 5407 move 36,37,2733 386.5 809.5 1 => 3
+hash 5419 fee6d35f t=271.00 hive=313/12055 civs=1002 units=132 supply=4201
+hash 5439 351685d3 t=272.00 hive=312/11919 civs=1002 units=132 supply=4211
+cmd 5447 move 36,37 386.5 809.5 1 => 2
+cmd 5450 ability 23 306.5 836.5 => "Howl recharging 8s"
+hash 5459 159c3770 t=273.00 hive=315/11977 civs=1002 units=132 supply=4223
+cmd 5460 power bomber 306.5 836.5 => "Bomber run rearming 23s"
+hash 5479 169775cf t=274.00 hive=316/12057 civs=1002 units=132 supply=4230
+cmd 5487 move 36 386.5 809.5 1 => 1
+hash 5499 6a93267c t=275.00 hive=315/12015 civs=1002 units=132 supply=4232
+cmd 5500 train 1048 rifle => -
+hash 5519 ad282445 t=276.00 hive=315/12045 civs=1002 units=132 supply=4174
+cmd 5527 move 36 386.5 809.5 1 => 1
+hash 5539 df1e598d t=277.00 hive=315/12149 civs=1002 units=132 supply=4179
+hash 5559 358c0608 t=278.00 hive=321/12295 civs=1002 units=132 supply=4195
+cmd 5567 move 36,37,2843,2844 386.5 809.5 1 => 4
+hash 5579 c77eafbb t=279.00 hive=316/12108 civs=1002 units=138 supply=4203
+cmd 5580 power gunship 306.5 836.5 => "Gunship orbit rearming 9s"
+hash 5599 d8f4f6ef t=280.00 hive=315/12139 civs=1002 units=138 supply=4207
+cmd 5607 move 36,37,2843,2844 386.5 809.5 1 => 4
+hash 5619 18e6b91f t=281.00 hive=314/12134 civs=1002 units=138 supply=4238
+hash 5639 a0d0494a t=282.00 hive=320/12341 civs=1002 units=138 supply=4245
+cmd 5647 move 36,37,2845 386.5 809.5 1 => 3
+cmd 5650 ability 21 306.5 836.5 => -
+hash 5659 864ef452 t=283.00 hive=324/12386 civs=1002 units=138 supply=4249
+hash 5679 d799f168 t=284.00 hive=322/12430 civs=1002 units=138 supply=4250
+cmd 5687 move 37 386.5 809.5 1 => 1
+hash 5699 9f914608 t=285.00 hive=324/12498 civs=1002 units=138 supply=4252
+cmd 5700 power bomber 306.5 836.5 => "Bomber run rearming 11s"
+hash 5719 443ddd20 t=286.00 hive=332/12801 civs=1002 units=138 supply=4279
+cmd 5727 move 37 386.5 809.5 1 => 1
+hash 5739 54e10a1f t=287.00 hive=327/12696 civs=1002 units=138 supply=4282
+cmd 5750 attack 21 2910 => -
+hash 5759 748ca2e8 t=288.00 hive=331/12875 civs=1002 units=138 supply=4285
+cmd 5767 move 37 386.5 809.5 1 => 1
+hash 5779 a28dc4d1 t=289.00 hive=332/12991 civs=1002 units=138 supply=4286
+hash 5799 c9f715ec t=290.00 hive=340/13198 civs=1002 units=138 supply=4293
+cmd 5800 train 1048 rifle => -
+cmd 5807 move 37 386.5 809.5 1 => 1
+hash 5819 c4ce43d9 t=291.00 hive=337/13036 civs=1002 units=138 supply=4233
+cmd 5820 power gunship 306.5 836.5 => -
+hash 5839 ba73cf65 t=292.00 hive=340/13095 civs=1002 units=138 supply=4176
+cmd 5847 move 37 386.5 809.5 1 => 1
+hash 5859 02f03dd2 t=293.00 hive=346/13180 civs=1002 units=138 supply=4189
+hash 5879 7b0f74fb t=294.00 hive=345/13251 civs=1002 units=144 supply=4195
+cmd 5887 move 37,2953,2954,2955 386.5 809.5 1 => 4
+hash 5899 e17ea76d t=295.00 hive=340/13139 civs=1002 units=144 supply=4206
+hash 5919 a2dc3938 t=296.00 hive=333/12771 civs=1002 units=144 supply=4253
+cmd 5927 move 37,2953,2954,2955 386.5 809.5 1 => 4
+hash 5939 5a8ab597 t=297.00 hive=334/12821 civs=1002 units=144 supply=4259
+cmd 5940 power bomber 306.5 836.5 => -
+hash 5959 83394716 t=298.00 hive=347/13105 civs=1002 units=144 supply=4179
+cmd 5967 move 37,2955,2956 386.5 809.5 1 => 3
+hash 5979 76b20479 t=299.00 hive=337/12688 civs=1002 units=144 supply=4201
+hash 5999 6b6e7062 t=300.00 hive=331/12710 civs=1002 units=144 supply=4216
+cmd 6007 move 2957 386.5 809.5 1 => 1
+hash 6019 88d957c9 t=301.00 hive=334/12836 civs=1002 units=144 supply=4388
+hash 6039 d9902501 t=302.00 hive=339/13063 civs=1002 units=144 supply=4391
+hash 6059 032be737 t=303.00 hive=342/13074 civs=1002 units=144 supply=4392
+cmd 6060 power gunship 61.5 658.5 => "Gunship orbit rearming 33s"
+hash 6079 89743b82 t=304.00 hive=344/13202 civs=1002 units=144 supply=4394
+hash 6099 1309ba2b t=305.00 hive=345/13180 civs=1002 units=144 supply=4399
+cmd 6100 train 1048 rifle => -
+hash 6119 a8f28e4f t=306.00 hive=351/13410 civs=1002 units=144 supply=4330
+hash 6139 64013fd7 t=307.00 hive=349/13371 civs=1002 units=144 supply=4334
+hash 6159 ba17b76c t=308.00 hive=352/13400 civs=1002 units=144 supply=4340
+cmd 6167 move 3056,3057,3058 408.5 818.5 1 => 3
+hash 6179 644bf8ec t=309.00 hive=353/13445 civs=1002 units=150 supply=4342
+cmd 6180 power bomber 61.5 658.5 => "Bomber run rearming 23s"
+hash 6199 014e74e2 t=310.00 hive=359/13656 civs=1002 units=150 supply=4345
+cmd 6207 move 3058,3059 408.5 818.5 1 => 2
+hash 6219 fec18427 t=311.00 hive=358/13534 civs=1002 units=150 supply=4372
+hash 6239 286c0246 t=312.00 hive=355/13501 civs=1002 units=150 supply=4383
+cmd 6250 attack none 3083 => -
+hash 6259 b4a88f46 t=313.00 hive=361/13585 civs=1002 units=150 supply=4392
+hash 6279 9979b5f9 t=314.00 hive=366/13754 civs=1002 units=150 supply=4398
+hash 6299 45007d77 t=315.00 hive=367/13734 civs=1002 units=150 supply=4400
+cmd 6300 power gunship 61.5 658.5 => "Gunship orbit rearming 21s"
+hash 6319 da753f68 t=316.00 hive=371/13805 civs=1002 units=150 supply=4422
+hash 6339 832c80b4 t=317.00 hive=368/13572 civs=1002 units=150 supply=4444
+hash 6359 71161bfe t=318.00 hive=375/13790 civs=1002 units=150 supply=4450
+hash 6379 af017142 t=319.00 hive=371/13663 civs=1002 units=150 supply=4456
+hash 6399 9c3e1694 t=320.00 hive=374/13792 civs=1002 units=150 supply=4463
+cmd 6400 train 1048 rifle => -
+hash 6419 afb80fc5 t=321.00 hive=380/14085 civs=1002 units=150 supply=4395
+cmd 6420 power bomber 61.5 658.5 => "Bomber run rearming 11s"
+hash 6439 8ce444e9 t=322.00 hive=382/14197 civs=1002 units=150 supply=4397
+hash 6459 53291b39 t=323.00 hive=384/14071 civs=1002 units=150 supply=4409
+hash 6479 e1210796 t=324.00 hive=384/13992 civs=1002 units=156 supply=4417
+cmd 6487 move 3150,3151,3152 408.5 818.5 1 => 3
+hash 6499 b1e30078 t=325.00 hive=383/14061 civs=1002 units=156 supply=4423
+hash 6519 b557484f t=326.00 hive=383/14145 civs=1002 units=156 supply=4449
+cmd 6527 move 3152,3153 408.5 818.5 1 => 2
+hash 6539 93198d76 t=327.00 hive=384/14121 civs=1002 units=156 supply=4453
+cmd 6540 power gunship 61.5 658.5 => "Gunship orbit rearming 9s"
+hash 6559 edb7ed91 t=328.00 hive=390/14226 civs=1002 units=156 supply=4460
+hash 6579 bdf15528 t=329.00 hive=391/14319 civs=1002 units=156 supply=4472
+hash 6599 0bfb1d1d t=330.00 hive=390/14414 civs=1002 units=156 supply=4474
+hash 6619 11c85204 t=331.00 hive=388/14362 civs=1002 units=156 supply=4501
+hash 6639 85634af0 t=332.00 hive=393/14488 civs=1002 units=156 supply=4508
+cmd 6650 ability 21 61.5 658.5 => "Bastion recharging 11s"
+hash 6659 db4980e2 t=333.00 hive=397/14617 civs=1002 units=156 supply=4518
+cmd 6660 power bomber 61.5 658.5 => -
+hash 6679 ae6283f3 t=334.00 hive=397/14598 civs=1002 units=156 supply=4438
+hash 6699 9f09809d t=335.00 hive=397/14581 civs=1002 units=156 supply=4440
+cmd 6700 train 1048 rifle => -
+hash 6719 1c8398a5 t=336.00 hive=391/14423 civs=1002 units=156 supply=4384
+hash 6739 7917ce9d t=337.00 hive=390/14511 civs=1002 units=156 supply=4396
+cmd 6750 attack none 3239 => -
+hash 6759 92908d58 t=338.00 hive=399/14656 civs=1002 units=156 supply=4399
+cmd 6767 move 3243,3244,3245 408.5 818.5 1 => 3
+hash 6779 9b5307aa t=339.00 hive=399/14568 civs=1002 units=162 supply=4403
+cmd 6780 power gunship 61.5 658.5 => -
+hash 6799 dcd7869f t=340.00 hive=394/14454 civs=1002 units=162 supply=4352
+cmd 6807 move 3248 408.5 818.5 1 => 1
+hash 6819 f1bb3756 t=341.00 hive=387/14095 civs=1002 units=162 supply=4403
+hash 6839 e90f1146 t=342.00 hive=386/14114 civs=1002 units=162 supply=4409
+hash 6859 c90487dc t=343.00 hive=387/14122 civs=1002 units=162 supply=4412
+hash 6879 c33bfcda t=344.00 hive=388/14011 civs=1002 units=162 supply=4425
+hash 6899 cddb0dad t=345.00 hive=393/14189 civs=1002 units=162 supply=4428
+cmd 6900 power bomber 61.5 658.5 => "Bomber run rearming 23s"
+hash 6919 78296489 t=346.00 hive=392/14291 civs=1002 units=162 supply=4450
+hash 6939 e212b110 t=347.00 hive=392/14206 civs=1002 units=162 supply=4456
+hash 6959 4dc2367e t=348.00 hive=393/14266 civs=1002 units=162 supply=4465
+hash 6979 be31b264 t=349.00 hive=402/14527 civs=1002 units=162 supply=4474
+hash 6999 3949e563 t=350.00 hive=397/14428 civs=1002 units=162 supply=4481
+cmd 7000 train 1048 rifle => -
+hash 7019 a9fe0436 t=351.00 hive=393/14319 civs=1002 units=162 supply=4417
+cmd 7020 power gunship 61.5 658.5 => "Gunship orbit rearming 33s"
+hash 7039 b5cbc951 t=352.00 hive=389/14200 civs=1002 units=162 supply=4428
+hash 7059 1c368fef t=353.00 hive=401/14604 civs=1002 units=162 supply=4430
+hash 7079 931d56ff t=354.00 hive=399/14454 civs=1002 units=168 supply=4438
+cmd 7087 move 3340,3341 408.5 818.5 1 => 2
+hash 7099 7afa3fb3 t=355.00 hive=388/14153 civs=1002 units=168 supply=4452
+hash 7119 ababe5d1 t=356.00 hive=380/14005 civs=1002 units=168 supply=4483
+hash 7139 90e1d58d t=357.00 hive=386/14412 civs=1002 units=168 supply=4486
+cmd 7140 power bomber 61.5 658.5 => "Bomber run rearming 11s"
+hash 7159 cd5a8305 t=358.00 hive=387/14372 civs=1002 units=168 supply=4490
+hash 7179 acb53693 t=359.00 hive=389/14330 civs=1002 units=168 supply=4497
+hash 7199 17e2dc09 t=360.00 hive=382/14392 civs=1002 units=168 supply=4517
+hash 7219 21909148 t=361.00 hive=378/10175 civs=1002 units=168 supply=4857
+hash 7239 40fbc195 t=362.00 hive=376/8103 civs=1002 units=168 supply=5012
+cmd 7250 attack none 3388 => -
+hash 7259 84fb80ae t=363.00 hive=366/6628 civs=1002 units=168 supply=5119
+hash 7279 e74f0691 t=364.00 hive=364/5742 civs=1002 units=168 supply=5186
+hash 7299 7afac895 t=365.00 hive=362/5110 civs=1002 units=168 supply=5237
+cmd 7300 train 1048 rifle => -
+hash 7319 f5811fb2 t=366.00 hive=348/4504 civs=1002 units=168 supply=5208
+hash 7339 7eec9383 t=367.00 hive=345/4107 civs=1002 units=168 supply=5234
+hash 7359 c4e37d15 t=368.00 hive=340/3762 civs=1002 units=168 supply=5263
+hash 7379 380efa1b t=369.00 hive=339/3492 civs=1002 units=174 supply=5279
+hash 7399 a3d21f12 t=370.00 hive=327/3191 civs=1002 units=174 supply=5299
+hash 7419 34afcd8a t=371.00 hive=315/2927 civs=1002 units=174 supply=5343
+hash 7439 c77b23a0 t=372.00 hive=312/2743 civs=1002 units=174 supply=5358
+hash 7459 18768d7c t=373.00 hive=310/2614 civs=1002 units=174 supply=5369
+hash 7479 83d7c456 t=374.00 hive=311/2444 civs=1002 units=174 supply=5383
+hash 7499 8c158a11 t=375.00 hive=301/2297 civs=1002 units=174 supply=5397
+hash 7519 897af74c t=376.00 hive=298/2198 civs=1002 units=174 supply=5423
+hash 7539 964946df t=377.00 hive=299/2053 civs=1002 units=174 supply=5437
+hash 7559 7e3956d8 t=378.00 hive=291/1970 civs=1002 units=174 supply=5441
+hash 7579 93957036 t=379.00 hive=288/1901 civs=1002 units=174 supply=5448
+hash 7599 afd9d78e t=380.00 hive=286/1844 civs=1002 units=174 supply=5453
+cmd 7600 train 1048 rifle => -
+hash 7619 332f0934 t=381.00 hive=280/1703 civs=1002 units=174 supply=5399
+hash 7639 1177e8eb t=382.00 hive=266/1543 civs=1002 units=174 supply=5408
+hash 7659 2713b2bb t=383.00 hive=270/1516 civs=1002 units=174 supply=5411
+hash 7679 61aa94c7 t=384.00 hive=265/1468 civs=1002 units=180 supply=5416
+hash 7699 05a3813b t=385.00 hive=257/1409 civs=1002 units=180 supply=5422
+hash 7719 e56246f7 t=386.00 hive=246/1338 civs=1002 units=180 supply=5446
+hash 7739 6225658c t=387.00 hive=241/1214 civs=1002 units=180 supply=5456
+cmd 7750 attack none 3472 => -
+hash 7759 7c532c7a t=388.00 hive=241/1172 civs=1002 units=180 supply=5460
+hash 7779 a1badc8a t=389.00 hive=231/1095 civs=1002 units=180 supply=5473
+hash 7799 19a68cd8 t=390.00 hive=232/1068 civs=1002 units=180 supply=5475
+hash 7819 b9f28fe6 t=391.00 hive=224/1036 civs=1002 units=180 supply=5497
+hash 7839 57c48e9b t=392.00 hive=217/998 civs=1002 units=180 supply=5500
+cmd 7850 ability 22 220.33523668294964 670.1476918792405 => -
+hash 7859 6f2ed4cf t=393.00 hive=211/930 civs=1002 units=180 supply=5504
+hash 7879 adca2854 t=394.00 hive=210/903 civs=1002 units=180 supply=5907
+hash 7899 4674f12c t=395.00 hive=205/811 civs=1002 units=180 supply=5914
+cmd 7900 train 1048 rifle => -
+hash 7919 9453d300 t=396.00 hive=198/758 civs=1002 units=180 supply=5848
+hash 7939 1499062c t=397.00 hive=198/741 civs=1002 units=180 supply=5850
+hash 7959 385952f6 t=398.00 hive=192/716 civs=1002 units=180 supply=5851
+hash 7979 e4302610 t=399.00 hive=185/685 civs=1002 units=186 supply=5853
+hash 7999 b3ca7581 t=400.00 hive=182/659 civs=1002 units=186 supply=5855
+hash 8019 0c771523 t=401.00 hive=175/641 civs=1002 units=186 supply=5876
+hash 8039 a066af4a t=402.00 hive=171/626 civs=1002 units=186 supply=5877
+cmd 8050 ability 22 222.16272187258454 669.7597702726049 => -
+cmd 8050 ability 23 223 670.5 => -
+hash 8059 32ad5d9c t=403.00 hive=170/597 civs=1002 units=186 supply=5880
+hash 8079 5e556dc9 t=404.00 hive=168/569 civs=1002 units=186 supply=5882
+hash 8099 bd141773 t=405.00 hive=164/558 civs=1002 units=186 supply=5883
+hash 8119 c94d1e86 t=406.00 hive=152/526 civs=1002 units=186 supply=5908
+hash 8139 0c439ba7 t=407.00 hive=151/517 civs=1002 units=186 supply=5909
+hash 8159 2fdde0ac t=408.00 hive=148/505 civs=1002 units=186 supply=5911
+hash 8179 180b8916 t=409.00 hive=141/488 civs=1002 units=186 supply=5912
+hash 8199 8c7b0c64 t=410.00 hive=134/469 civs=1002 units=186 supply=5914
+cmd 8200 train 1048 rifle => -
+hash 8219 30663370 t=411.00 hive=123/446 civs=1002 units=186 supply=5845
+hash 8239 546e4abd t=412.00 hive=76/400 civs=1002 units=186 supply=5848
+cmd 8250 ability 22 224.41272187258454 669.7597702726049 => -
+cmd 8250 ability 23 223 670.5 => "Howl recharging 8s"
+cmd 8250 attack 22,23 3523 => -
+hash 8259 078ddb7a t=413.00 hive=75/385 civs=1002 units=186 supply=5849
+hash 8279 2b832619 t=414.00 hive=73/376 civs=1002 units=192 supply=5849
+hash 8299 f6810759 t=415.00 hive=70/364 civs=1002 units=192 supply=5850
+hash 8319 e98ff502 t=416.00 hive=66/354 civs=1002 units=192 supply=5871
+hash 8339 dd907187 t=417.00 hive=65/343 civs=1002 units=192 supply=5872
+hash 8359 eb8c9f87 t=418.00 hive=63/329 civs=1002 units=192 supply=5872
+hash 8379 336a030b t=419.00 hive=59/321 civs=1002 units=192 supply=5873
+hash 8399 8eedb101 t=420.00 hive=56/314 civs=1002 units=192 supply=5873
+hash 8419 cb7f9b3d t=421.00 hive=54/302 civs=1002 units=192 supply=5893
+hash 8439 1c2f92fe t=422.00 hive=55/297 civs=1002 units=192 supply=5893
+cmd 8450 ability 21 223 670.5 => "Bastion recharging 1s"
+cmd 8450 ability 23 248.55769583549937 688.4961880867585 => -
+hash 8459 f379e75f t=423.00 hive=54/289 civs=1002 units=192 supply=5894
+hash 8479 0edd6230 t=424.00 hive=51/279 civs=1002 units=192 supply=5894
+hash 8499 b0f55a75 t=425.00 hive=49/269 civs=1002 units=192 supply=5895
+cmd 8500 train 1048 rifle => -
+hash 8519 fde3dcf1 t=426.00 hive=45/255 civs=1002 units=192 supply=5826
+hash 8539 5f303d8a t=427.00 hive=46/253 civs=1002 units=192 supply=5826
+hash 8559 722ed8d0 t=428.00 hive=45/250 civs=1002 units=192 supply=5826
+hash 8579 f6be6bae t=429.00 hive=45/247 civs=1002 units=198 supply=5826
+hash 8599 96bb5fd5 t=430.00 hive=43/237 civs=1002 units=198 supply=5827
+hash 8619 b8cb850a t=431.00 hive=43/229 civs=1002 units=198 supply=5847
+hash 8639 ca213a65 t=432.00 hive=42/222 civs=1002 units=198 supply=5847
+cmd 8650 ability 21 223 670.5 => -
+hash 8659 eeac7cdb t=433.00 hive=38/212 civs=1002 units=198 supply=5848
+hash 8679 71bb165d t=434.00 hive=37/205 civs=1002 units=198 supply=5848
+hash 8699 ad89012a t=435.00 hive=37/198 civs=1002 units=198 supply=5848
+hash 8719 d04d246b t=436.00 hive=36/189 civs=1002 units=198 supply=5869
+hash 8739 69a74763 t=437.00 hive=34/182 civs=1002 units=198 supply=5870
+cmd 8750 attack 21 3540 => -
+hash 8759 19a07131 t=438.00 hive=33/175 civs=1002 units=198 supply=5870
+hash 8779 2d94f30e t=439.00 hive=32/172 civs=1002 units=198 supply=5870
+hash 8799 e3a09c1e t=440.00 hive=31/166 civs=1002 units=198 supply=5870
+cmd 8800 train 1048 rifle => -
+hash 8819 002d9bbd t=441.00 hive=31/161 civs=1002 units=198 supply=5801
+hash 8839 407eb387 t=442.00 hive=30/158 civs=1002 units=198 supply=5801
+cmd 8850 ability 21 233.5425323271005 676.775286067238 => "Bastion recharging 11s"
+hash 8859 8c79e1d2 t=443.00 hive=30/149 civs=1002 units=198 supply=5801
+hash 8879 77971683 t=444.00 hive=27/137 civs=1002 units=204 supply=5802
+hash 8899 8b711a77 t=445.00 hive=28/135 civs=1002 units=204 supply=5802
+hash 8919 4c5c6902 t=446.00 hive=27/132 civs=1002 units=204 supply=5822
+hash 8939 214c75ad t=447.00 hive=28/131 civs=1002 units=204 supply=5822
+hash 8959 9808a1c1 t=448.00 hive=28/128 civs=1002 units=204 supply=5822
+hash 8979 7fe7af29 t=449.00 hive=28/129 civs=1002 units=204 supply=5822
+hash 8999 77979583 t=450.00 hive=28/127 civs=1002 units=204 supply=5823
+hash 9019 df850667 t=451.00 hive=23/108 civs=1002 units=204 supply=5843
+hash 9039 b997972d t=452.00 hive=24/107 civs=1002 units=204 supply=5844
+cmd 9050 ability 21 251.4847826301717 689.9671331248857 => "Bastion recharging 1s"
+hash 9059 5fa83c8b t=453.00 hive=24/104 civs=1002 units=204 supply=5844
+hash 9079 5c2375ca t=454.00 hive=23/96 civs=1002 units=204 supply=5845
+hash 9099 de7b0187 t=455.00 hive=21/93 civs=1002 units=204 supply=5845
+cmd 9100 train 1048 rifle => -
+hash 9119 3fa6b943 t=456.00 hive=21/92 civs=1002 units=204 supply=5775
+hash 9139 1b7b11fc t=457.00 hive=22/93 civs=1002 units=204 supply=5775
+hash 9159 b20e85a2 t=458.00 hive=21/90 civs=1002 units=204 supply=5776
+hash 9179 51682374 t=459.00 hive=19/86 civs=1002 units=210 supply=5776
+hash 9199 230cad4f t=460.00 hive=19/84 civs=1002 units=210 supply=5776
+hash 9219 d412b21a t=461.00 hive=19/83 civs=1002 units=210 supply=5797
+hash 9239 a4bfc572 t=462.00 hive=19/82 civs=1002 units=210 supply=5797
+cmd 9250 ability 21 255.03947044742574 702.9895209248716 => -
+cmd 9250 ability 22 223 670.5 => -
+cmd 9250 attack 21,22 3554 => -
+hash 9259 9a0b8474 t=463.00 hive=20/84 civs=1002 units=210 supply=5797
+hash 9279 67bdb1e2 t=464.00 hive=20/83 civs=1002 units=210 supply=5797
+hash 9299 7f7f92a0 t=465.00 hive=20/82 civs=1002 units=210 supply=5797
+hash 9319 f3cb4689 t=466.00 hive=20/81 civs=1002 units=210 supply=5817
+hash 9339 f7878fb9 t=467.00 hive=20/81 civs=1002 units=210 supply=5817
+hash 9359 0fc6c4b7 t=468.00 hive=20/80 civs=1002 units=210 supply=5817
+hash 9379 a12d6f17 t=469.00 hive=20/77 civs=1002 units=210 supply=5818
+hash 9399 b9985b36 t=470.00 hive=20/78 civs=1002 units=210 supply=5818
+cmd 9400 train 1048 rifle => -
+hash 9419 8c4ab449 t=471.00 hive=19/73 civs=1002 units=210 supply=5748
+hash 9439 b60d4e82 t=472.00 hive=19/71 civs=1002 units=210 supply=5748
+cmd 9450 ability 21 234.46615433686128 690.2971513481434 => "Bastion recharging 11s"
+cmd 9450 ability 22 200.17476681495884 648.3813034462639 => -
+cmd 9450 ability 23 223 670.5 => "Howl recharging 8s"
+hash 9459 d748c39d t=473.00 hive=19/70 civs=1002 units=210 supply=5748
+hash 9479 81dbae63 t=474.00 hive=19/69 civs=1002 units=216 supply=5749
+hash 9499 8bd210a6 t=475.00 hive=20/66 civs=1002 units=216 supply=5749
+hash 9519 65ed4bdb t=476.00 hive=18/61 civs=1002 units=216 supply=5769
+hash 9539 1c2f29b0 t=477.00 hive=18/61 civs=1002 units=216 supply=5769
+hash 9559 6b9a17a9 t=478.00 hive=18/57 civs=1002 units=216 supply=5769
+hash 9579 8bc9b596 t=479.00 hive=17/55 civs=1002 units=216 supply=5769
+hash 9599 6967f949 t=480.00 hive=17/50 civs=1002 units=216 supply=5770
+hash 9619 6cb03f26 t=481.00 hive=17/51 civs=1002 units=216 supply=5790
+hash 9639 2bfcdcc2 t=482.00 hive=16/48 civs=1002 units=216 supply=5790
+cmd 9650 ability 21 212.98330123702561 679.516375384249 => "Bastion recharging 1s"
+cmd 9650 ability 22 203.17476681495884 648.3813034462639 => -
+cmd 9650 ability 23 223 670.5 => -
+hash 9659 6f6dda3a t=483.00 hive=16/48 civs=1002 units=216 supply=5790
+hash 9679 c895e470 t=484.00 hive=15/45 civs=1002 units=216 supply=5790
+hash 9699 1bb7a035 t=485.00 hive=15/45 civs=1002 units=216 supply=5790
+cmd 9700 train 1048 rifle => -
+hash 9719 86240cde t=486.00 hive=15/45 civs=1002 units=216 supply=5720
+hash 9739 8a797b58 t=487.00 hive=15/45 civs=1002 units=216 supply=5720
+cmd 9750 attack 21,22,23 3577 => -
+hash 9759 f76f84c2 t=488.00 hive=16/47 civs=1002 units=216 supply=5720
+hash 9779 7a6904c6 t=489.00 hive=16/47 civs=1002 units=222 supply=5720
+hash 9799 f918af8f t=490.00 hive=15/39 civs=1002 units=222 supply=5720
+hash 9819 6c95a5e5 t=491.00 hive=14/37 civs=1002 units=222 supply=5740
+hash 9839 fb5feff4 t=492.00 hive=14/37 civs=1002 units=222 supply=5740
+cmd 9850 ability 21 195.32131323828963 662.4092799357102 => -
+cmd 9850 ability 22 188.40570187009308 647.5000000002296 => -
+cmd 9850 ability 23 209.30674328694857 655.623110429896 => "Howl recharging 8s"
+hash 9859 0425794c t=493.00 hive=13/35 civs=1002 units=222 supply=5740
+hash 9879 c9b9ae8a t=494.00 hive=12/33 civs=1002 units=222 supply=5740
+hash 9899 c968af0b t=495.00 hive=12/33 civs=1002 units=222 supply=5740
+hash 9919 2218fa8f t=496.00 hive=13/33 civs=1002 units=222 supply=5761
+hash 9939 03e75685 t=497.00 hive=11/27 civs=1002 units=222 supply=5762
+hash 9959 a45bdab3 t=498.00 hive=11/27 civs=1002 units=222 supply=5762
+hash 9979 bab153a3 t=499.00 hive=11/27 civs=1002 units=222 supply=5762
+hash 9999 8b233ef9 t=500.00 hive=10/27 civs=1002 units=222 supply=5763
+cmd 10000 train 1048 rifle => -
+hash 10019 db37d3df t=501.00 hive=10/26 civs=1002 units=222 supply=5693
+hash 10039 7b591f38 t=502.00 hive=9/23 civs=1002 units=222 supply=5694
+cmd 10050 ability 21 178.8731585595744 647.518135583088 => "Bastion recharging 11s"
+cmd 10050 ability 22 188.71416307215483 648.1513674452684 => -
+cmd 10050 ability 23 171.1603873980714 647.4999999999823 => -
+hash 10059 83e5ca80 t=503.00 hive=9/22 civs=1002 units=222 supply=5694
+hash 10079 a105429a t=504.00 hive=8/21 civs=1002 units=228 supply=5694
+hash 10099 6ad48ebe t=505.00 hive=8/21 civs=1002 units=228 supply=5694
+hash 10119 fbfedb1c t=506.00 hive=8/22 civs=1002 units=228 supply=5714
+hash 10139 2207337f t=507.00 hive=8/22 civs=1002 units=228 supply=5714
+hash 10159 78e9291b t=508.00 hive=8/22 civs=1002 units=228 supply=5714
+hash 10179 283ed968 t=509.00 hive=8/22 civs=1002 units=228 supply=5714
+hash 10199 3255c54e t=510.00 hive=8/21 civs=1002 units=228 supply=5714
+hash 10219 c5d3ab1e t=511.00 hive=8/19 civs=1002 units=228 supply=5734
+hash 10239 f24648d9 t=512.00 hive=8/20 civs=1002 units=228 supply=5734
+cmd 10250 ability 21 152.87324787058787 647.5000000000001 => "Bastion recharging 1s"
+cmd 10250 ability 22 191.71416307215483 648.1513674452684 => -
+cmd 10250 ability 23 135.88038739807007 647.4999999999999 => "Howl recharging 8s"
+cmd 10250 attack 21,22,23 3596 => -
+hash 10259 1b6962fc t=513.00 hive=8/20 civs=1002 units=228 supply=5734
+hash 10279 bba6da03 t=514.00 hive=8/19 civs=1002 units=228 supply=5734
+hash 10299 b8ab9c9b t=515.00 hive=8/19 civs=1002 units=228 supply=5734
+cmd 10300 train 1048 rifle => -
+hash 10319 91450a33 t=516.00 hive=8/19 civs=1002 units=228 supply=5664
+hash 10339 169b83e8 t=517.00 hive=8/19 civs=1002 units=228 supply=5664
+hash 10359 0f0032f3 t=518.00 hive=9/21 civs=1002 units=228 supply=5664
+hash 10379 45c2fa2d t=519.00 hive=9/21 civs=1002 units=234 supply=5664
+hash 10399 f6bdb516 t=520.00 hive=9/20 civs=1002 units=234 supply=5664
+hash 10419 e3b13293 t=521.00 hive=9/20 civs=1002 units=234 supply=5684
+hash 10439 52dfcfe4 t=522.00 hive=7/18 civs=1002 units=234 supply=5684
+cmd 10450 ability 21 126.87324787058878 647.5000000000001 => -
+cmd 10450 ability 22 158.83535002071426 647.5000000000001 => -
+cmd 10450 ability 23 99.76038739807082 647.4999999999999 => -
+hash 10459 a9555f27 t=523.00 hive=6/16 civs=1002 units=234 supply=5684
+hash 10479 25d9dd93 t=524.00 hive=6/16 civs=1002 units=234 supply=5684
+hash 10499 f66b6286 t=525.00 hive=6/16 civs=1002 units=234 supply=5684
+hash 10519 09c7d4b7 t=526.00 hive=5/14 civs=1002 units=234 supply=5704
+hash 10539 888e5cda t=527.00 hive=5/14 civs=1002 units=234 supply=5704
+hash 10559 42fc0de7 t=528.00 hive=5/14 civs=1002 units=234 supply=5704
+hash 10579 4f543342 t=529.00 hive=4/12 civs=1002 units=234 supply=5704
+hash 10599 21cfab36 t=530.00 hive=5/14 civs=1002 units=234 supply=5704
+cmd 10600 train 1048 rifle => -
+hash 10619 026f9dce t=531.00 hive=5/13 civs=1002 units=234 supply=5634
+hash 10639 4c12698b t=532.00 hive=5/12 civs=1002 units=234 supply=5634
+cmd 10650 ability 21 100.8732478705897 647.5000000000001 => "Bastion recharging 11s"
+cmd 10650 ability 22 161.83535002071426 647.5000000000001 => -
+cmd 10650 ability 23 72.25038739807164 647.4999999999999 => "Howl recharging 8s"
+hash 10659 0774fa89 t=533.00 hive=5/11 civs=1002 units=234 supply=5634
+hash 10679 1d37215a t=534.00 hive=4/10 civs=1002 units=240 supply=5634
+hash 10699 38facf9c t=535.00 hive=4/8 civs=1002 units=240 supply=5634
+hash 10719 3f2d17b6 t=536.00 hive=5/10 civs=1002 units=240 supply=5654
+hash 10739 52af2416 t=537.00 hive=5/10 civs=1002 units=240 supply=5654
+cmd 10750 attack 21,22 3612 => -
+hash 10759 b6d2ef9c t=538.00 hive=3/6 civs=1002 units=240 supply=5654
+hash 10779 5e71a652 t=539.00 hive=1/2 civs=1002 units=240 supply=5655
+hash 10799 21a69b85 t=540.00 hive=1/2 civs=1002 units=240 supply=5655
+hash 10819 64e598aa t=541.00 hive=1/2 civs=1002 units=240 supply=5675
+hash 10839 93d0e4fb t=542.00 hive=1/2 civs=1002 units=240 supply=5675
+cmd 10850 ability 21 80.6114323536537 647.6630409204098 => "Bastion recharging 1s"
+cmd 10850 ability 22 146.83535002071358 647.5000000000001 => -
+hash 10859 17338e05 t=543.00 hive=1/2 civs=1002 units=240 supply=5675
+hash 10879 6a246c59 t=544.00 hive=1/1 civs=1002 units=240 supply=5676
+hash 10899 7c764aef t=545.00 hive=1/1 civs=1002 units=240 supply=5676
+cmd 10900 train 1048 rifle => -
+hash 10919 e4035bbd t=546.00 hive=1/1 civs=1002 units=240 supply=5606
+cmd 10937 build turret 225 680 => -
+cmd 10937 build turret 216 680 => -
+cmd 10937 build flamer 210 673 => -
+cmd 10937 build turret 215 668 => -
+cmd 10937 build turret 223 667 => -
+cmd 10937 build flamer 229 674 => -
+cmd 10937 build mortar 211 668 => -
+cmd 10937 build light 225 666 => -
+cmd 10937 build roof 225 663 => -
+cmd 10937 line barricade 208 686 216 688 => 0
+cmd 10937 move 3497,3498,3499,3500,3501,3502,3524,3525,3526,3527,3528,3529,3533,3534,3535,3536,3537,3538,3543,3544,3545,3546,3547,3548,3556,3557,3558,3559,3560,3561,3566,3567,3568,3569,3570,3571,3578,3579,3580,3581,3582,3583,3589,3590,3591,3592,3593,3594,3598,3599,3600,3601,3602,3603,3606,3607,3608,3609,3610,3611 220 668 0 => 60
+cmd 10937 start  => -
+hash 10939 55de544c t=547.00 hive=42/1979 civs=1092 units=240 supply=6249
+hash 10959 ec9d1a35 t=548.00 hive=42/1979 civs=1092 units=240 supply=6249
+cmd 10967 move 3497,3498,3499,3500,3501,3502,3524,3525,3526,3527,3528,3529,3533,3534,3535,3536,3537,3538,3543,3544,3545,3546,3547,3548,3556,3557,3558,3559,3560,3561,3566,3567,3568 75.5 317.5 1 => 33
+hash 10979 c2ef0bde t=549.00 hive=48/2287 civs=1092 units=246 supply=6249
+cmd 10980 power bomber 323.5 797.5 => -
+hash 10999 844111ea t=550.00 hive=48/2287 civs=1092 units=246 supply=6159
+cmd 11007 move 3497,3498,3499,3500,3501,3502,3524,3525,3526,3527,3528,3529,3533,3534,3535,3536,3537,3538,3543,3544,3545,3546,3547,3548,3556,3557,3558,3559,3560,3561,3566,3567,3568 323.5 797.5 1 => 33
+hash 11019 cdcd1110 t=551.00 hive=48/2287 civs=1092 units=246 supply=6179
+hash 11039 9673157e t=552.00 hive=54/2582 civs=1092 units=246 supply=6179
+cmd 11047 move 3497,3498,3499,3500,3501,3502,3524,3525,3526,3527,3528,3529,3533,3534,3535,3536,3537,3538,3543,3544,3545,3546,3547,3548,3556,3557,3558,3559,3560,3561,3566,3567,3568 264.5 394.5 1 => 33
+cmd 11050 ability 21 323.5 797.5 => -
+cmd 11050 ability 22 323.5 797.5 => -
+hash 11059 42be8255 t=553.00 hive=48/2257 civs=1092 units=246 supply=6204
+hash 11079 719a041e t=554.00 hive=48/2224 civs=1092 units=246 supply=6206
+cmd 11087 move 3497,3498,3499,3500,3501,3502,3524,3525,3526,3527,3528,3529,3533,3534,3535,3536,3537,3538,3543,3544,3545,3546,3547,3548,3556,3557,3558,3559,3560,3561,3566,3567,3568 75.5 317.5 1 => 33
+hash 11099 bdb56cdc t=555.00 hive=48/2181 civs=1092 units=246 supply=6208
+cmd 11100 power gunship 323.5 797.5 => -
+hash 11119 1d32ced7 t=556.00 hive=57/2579 civs=1092 units=246 supply=6170
+cmd 11127 move 3497,3498,3499,3500,3501,3502,3524,3525,3526,3527,3528,3529,3533,3534,3535,3536,3537,3538,3543,3544,3545,3546,3547,3548,3556,3557,3558,3559,3560,3561,3566,3567,3568 323.5 797.5 1 => 33
+hash 11139 ce98f464 t=557.00 hive=53/2359 civs=1092 units=246 supply=6182
+hash 11159 39b18f99 t=558.00 hive=51/2306 civs=1092 units=246 supply=6185
+cmd 11167 move 3497,3498,3499,3500,3501,3502,3524,3525,3526,3527,3528,3529,3533,3534,3535,3536,3537,3538,3543,3544,3545,3546,3547,3548,3556,3557,3558,3559,3560,3561,3566,3567,3568 264.5 394.5 1 => 33
+hash 11179 3dca875e t=559.00 hive=56/2538 civs=1092 units=246 supply=6189
+hash 11199 6992b9ef t=560.00 hive=59/2602 civs=1092 units=246 supply=6193
+cmd 11200 train 1048 rifle => -
+cmd 11207 move 3497,3498,3499,3500,3501,3502,3524,3525,3526,3527,3528,3529,3533,3534,3535,3536,3537,3538,3543,3544,3545,3546,3547,3548,3556,3557,3558,3559,3560,3561,3566,3567,3568 75.5 317.5 1 => 33
+hash 11219 0e1db8af t=561.00 hive=58/2582 civs=1092 units=246 supply=6125
+cmd 11220 power bomber 323.5 797.5 => "Bomber run rearming 24s"
+hash 11239 50c39017 t=562.00 hive=57/2574 civs=1092 units=246 supply=6127
+cmd 11247 move 3497,3498,3499,3500,3501,3502,3524,3525,3526,3527,3528,3529,3533,3534,3535,3536,3537,3538,3543,3544,3545,3546,3547,3548,3556,3557,3558,3559,3560,3561,3566,3567,3568 323.5 797.5 1 => 33
+cmd 11250 ability 21 323.5 797.5 => "Bastion recharging 11s"
+cmd 11250 ability 22 323.5 797.5 => -
+cmd 11250 attack 21,22 4800 => -
+hash 11259 3120d983 t=563.00 hive=66/2929 civs=1092 units=246 supply=6135
+hash 11279 fd2ff714 t=564.00 hive=66/2883 civs=1092 units=252 supply=6138
+cmd 11287 move 3497,3498,3499,3500,3501,3502,3524,3525,3526,3527,3528,3529,3533,3534,3535,3536,3537,3538,3543,3544,3545,3546,3547,3548,3556,3557,3558,3559,3560,3561,3566,3567,3568,3569,3570,3571 264.5 394.5 1 => 36
+hash 11299 dfc0b768 t=565.00 hive=65/2893 civs=1092 units=252 supply=6139
+hash 11319 c919e6ac t=566.00 hive=71/3138 civs=1092 units=252 supply=6163
+cmd 11327 move 3497,3498,3499,3500,3501,3502,3524,3525,3526,3527,3528,3529,3533,3534,3535,3536,3537,3538,3543,3544,3545,3546,3547,3548,3556,3557,3558,3559,3560,3561,3566,3567,3568,3569,3570,3571 75.5 317.5 1 => 36
+hash 11339 029a065d t=567.00 hive=74/3189 civs=1092 units=252 supply=6169
+cmd 11340 power gunship 323.5 797.5 => "Gunship orbit rearming 34s"
+hash 11359 637d2c40 t=568.00 hive=72/3204 civs=1092 units=252 supply=6171
+cmd 11367 move 3497,3498,3499,3500,3501,3502,3524,3525,3526,3527,3528,3529,3533,3534,3535,3536,3537,3538,3543,3544,3545,3546,3547,3548,3556,3557,3558,3559,3560,3561,3566,3567,3568,3569,3570,3571 323.5 797.5 1 => 36
+hash 11379 156654c3 t=569.00 hive=72/3223 civs=1092 units=252 supply=6171
+hash 11399 92cf814f t=570.00 hive=81/3588 civs=1092 units=252 supply=6173
+cmd 11407 move 3497,3498,3499,3500,3501,3502,3524,3525,3526,3527,3528,3529,3533,3534,3535,3536,3537,3538,3543,3544,3545,3546,3547,3548,3556,3557,3558,3559,3560,3561,3566,3567,3568,3569,3570,3571 264.5 394.5 1 => 36
+hash 11419 910603eb t=571.00 hive=81/3603 civs=1092 units=252 supply=6193
+hash 11439 15578872 t=572.00 hive=81/3612 civs=1092 units=252 supply=6196
+cmd 11447 move 3497,3498,3499,3500,3501,3502,3524,3525,3526,3527,3528,3529,3533,3534,3535,3536,3537,3538,3543,3544,3545,3546,3547,3548,3556,3557,3558,3559,3560,3561,3566,3567,3568,3569,3570,3571 75.5 317.5 1 => 36
+cmd 11450 ability 21 323.5 797.5 => "Bastion recharging 1s"
+cmd 11450 ability 22 323.5 797.5 => -
+hash 11459 1058c84c t=573.00 hive=87/3925 civs=1092 units=252 supply=6198
+cmd 11460 power bomber 323.5 797.5 => "Bomber run rearming 12s"
+hash 11479 f10df215 t=574.00 hive=92/4042 civs=1092 units=252 supply=6201
+cmd 11487 move 3497,3498,3499,3500,3501,3502,3524,3525,3526,3527,3528,3529,3533,3534,3535,3536,3537,3538,3543,3544,3545,3546,3547,3548,3556,3557,3558,3559,3560,3561,3566,3567,3568,3569,3570,3571 323.5 797.5 1 => 36
+hash 11499 6b08af98 t=575.00 hive=92/4032 civs=1092 units=252 supply=6203
+cmd 11500 train 1048 rifle => -
+hash 11519 6edfc936 t=576.00 hive=93/4053 civs=1092 units=252 supply=6136
+cmd 11527 move 3497,3498,3499,3500,3501,3502,3524,3525,3526,3527,3528,3529,3533,3534,3535,3536,3537,3538,3543,3544,3545,3546,3547,3548,3556,3557,3558,3559,3560,3561,3566,3567,3568,3569,3570,3571 264.5 394.5 1 => 36
+hash 11539 651d1960 t=577.00 hive=102/4453 civs=1092 units=252 supply=6137
+hash 11559 3330c61e t=578.00 hive=102/4487 civs=1092 units=252 supply=6137
+cmd 11567 move 3497,3498,3499,3500,3501,3502,3524,3525,3526,3527,3528,3529,3533,3534,3535,3536,3537,3538,3543,3544,3545,3546,3547,3548,3556,3557,3558,3559,3560,3561,3566,3567,3568,3569,3570,3571,3578,3579,3580 75.5 317.5 1 => 39
+hash 11579 4becce3c t=579.00 hive=103/4538 civs=1092 units=258 supply=6138
+cmd 11580 power gunship 323.5 797.5 => "Gunship orbit rearming 22s"
+hash 11599 50a730c7 t=580.00 hive=109/4860 civs=1092 units=258 supply=6140
+cmd 11607 move 3497,3498,3499,3500,3501,3502,3524,3525,3526,3527,3528,3529,3533,3534,3535,3536,3537,3538,3543,3544,3545,3546,3547,3548,3556,3557,3558,3559,3560,3561,3566,3567,3568,3569,3570,3571,3578,3579,3580 323.5 797.5 1 => 39
+hash 11619 4024465e t=581.00 hive=113/5072 civs=1092 units=258 supply=6161
+hash 11639 ea8890c1 t=582.00 hive=113/5150 civs=1092 units=258 supply=6161
+cmd 11647 move 3497,3498,3499,3500,3501,3502,3524,3525,3526,3527,3528,3529,3533,3534,3535,3536,3537,3538,3543,3544,3545,3546,3547,3548,3556,3557,3558,3559,3560,3561,3566,3567,3568,3569,3570,3571,3578,3579,3580 264.5 394.5 1 => 39
+cmd 11650 ability 21 323.5 797.5 => -
+cmd 11650 ability 22 323.5 797.5 => -
+cmd 11650 ability 23 323.5 797.5 => -
+hash 11659 20fa126a t=583.00 hive=113/5174 civs=1092 units=258 supply=6162
+hash 11679 b9777549 t=584.00 hive=125/5639 civs=1092 units=258 supply=6164
+cmd 11687 move 3497,3498,3499,3500,3501,3502,3524,3525,3526,3527,3528,3529,3533,3534,3535,3536,3537,3538,3543,3544,3545,3546,3547,3548,3556,3557,3558,3559,3560,3561,3566,3567,3568,3569,3570,3571,3578,3579,3580 75.5 317.5 1 => 39
+hash 11699 7cf443c8 t=585.00 hive=125/5676 civs=1092 units=258 supply=6165
+cmd 11700 power bomber 323.5 797.5 => -
+hash 11719 072be16a t=586.00 hive=125/5714 civs=1092 units=258 supply=6099
+cmd 11727 move 3497,3498,3499,3500,3501,3502,3524,3525,3526,3527,3528,3529,3533,3534,3535,3536,3537,3538,3543,3544,3545,3546,3547,3548,3556,3557,3558,3559,3560,3561,3566,3567,3568,3569,3570,3571,3578,3579,3580 323.5 797.5 1 => 39
+hash 11739 50a5f075 t=587.00 hive=133/6030 civs=1092 units=258 supply=6100
+cmd 11750 attack 21,22,23 4891 => -
+hash 11759 e7207afe t=588.00 hive=138/6263 civs=1092 units=258 supply=6105
+cmd 11767 move 3497,3498,3499,3500,3501,3502,3524,3525,3526,3527,3528,3529,3533,3534,3535,3536,3537,3538,3543,3544,3545,3546,3547,3548,3556,3557,3558,3559,3560,3561,3566,3567,3568,3569,3570,3571,3578,3579,3580 264.5 394.5 1 => 39
+hash 11779 657efcc4 t=589.00 hive=135/6073 civs=1092 units=258 supply=6126
+hash 11799 8e013572 t=590.00 hive=135/6081 civs=1092 units=258 supply=6129
+cmd 11800 train 1048 rifle => -
+cmd 11807 move 3497,3498,3499,3500,3501,3502,3524,3525,3526,3527,3528,3529,3533,3534,3535,3536,3537,3538,3543,3544,3545,3546,3547,3548,3556,3557,3558,3559,3560,3561,3566,3567,3568,3569,3570,3571,3578,3579,3580 75.5 317.5 1 => 39
+hash 11819 68a46536 t=591.00 hive=144/6543 civs=1092 units=258 supply=6062
+cmd 11820 power gunship 323.5 797.5 => "Gunship orbit rearming 10s"
+hash 11839 a123664a t=592.00 hive=145/6565 civs=1092 units=258 supply=6065
+cmd 11847 move 3497,3498,3499,3500,3501,3502,3524,3525,3526,3527,3528,3529,3533,3534,3535,3536,3537,3538,3543,3544,3545,3546,3547,3548,3556,3557,3558,3559,3560,3561,3566,3567,3568,3569,3570,3571,3578,3579,3580 323.5 797.5 1 => 39
+cmd 11850 ability 21 323.5 797.5 => "Bastion recharging 11s"
+cmd 11850 ability 22 323.5 797.5 => -
+cmd 11850 ability 23 323.5 797.5 => "Howl recharging 8s"
+hash 11859 12d6ce1d t=593.00 hive=145/6592 civs=1092 units=258 supply=6065
+hash 11879 11100a84 t=594.00 hive=153/6925 civs=1092 units=264 supply=6068
+cmd 11887 move 3497,3498,3499,3500,3501,3502,3524,3525,3526,3527,3528,3529,3533,3534,3535,3536,3537,3538,3543,3544,3545,3546,3547,3548,3556,3557,3558,3559,3560,3561,3566,3567,3568,3569,3570,3571,3578,3579,3580,3581,3582,3583 264.5 394.5 1 => 42
+hash 11899 6b16b85d t=595.00 hive=160/7099 civs=1092 units=264 supply=6071
+hash 11919 a2926629 t=596.00 hive=161/7143 civs=1092 units=264 supply=6095
+cmd 11927 move 3497,3498,3499,3500,3501,3502,3524,3525,3526,3527,3528,3529,3533,3534,3535,3536,3537,3538,3543,3544,3545,3546,3547,3548,3556,3557,3558,3559,3560,3561,3566,3567,3568,3569,3570,3571,3578,3579,3580,3581,3582,3583 75.5 317.5 1 => 42
+hash 11939 5bc59c02 t=597.00 hive=161/7163 civs=1092 units=264 supply=6097
+cmd 11940 power bomber 323.5 797.5 => "Bomber run rearming 24s"
+hash 11959 32b8bdcd t=598.00 hive=172/7688 civs=1092 units=264 supply=6101
+cmd 11967 move 3497,3498,3499,3500,3501,3502,3524,3525,3526,3527,3528,3529,3533,3534,3535,3536,3537,3538,3543,3544,3545,3546,3547,3548,3556,3557,3558,3559,3560,3561,3566,3567,3568,3569,3570,3571,3578,3579,3580,3581,3582,3583 323.5 797.5 1 => 42
+hash 11979 82f0aaa0 t=599.00 hive=175/7752 civs=1092 units=264 supply=6102
+hash 11999 e8389d02 t=600.00 hive=176/7796 civs=1092 units=264 supply=6104
+cmd 12007 move 3497,3498,3499,3500,3501,3502,3524,3525,3526,3527,3528,3529,3533,3534,3535,3536,3537,3538,3543,3544,3545,3546,3547,3548,3556,3557,3558,3559,3560,3561,3566,3567,3568,3569,3570,3571,3578,3579,3580,3581,3582,3583 264.5 394.5 1 => 42
+hash 12019 8a61d1ce t=601.00 hive=182/8129 civs=1092 units=264 supply=6127
+hash 12039 e0d60d97 t=602.00 hive=183/8159 civs=1092 units=264 supply=6137
+cmd 12047 move 3497,3498,3499,3500,3501,3502,3524,3525,3526,3527,3528,3529,3533,3534,3535,3536,3537,3538,3543,3544,3545,3546,3547,3548,3556,3557,3558,3559,3560,3561,3566,3567,3568,3569,3570,3571,3578,3579,3580,3581,3582,3583 75.5 317.5 1 => 42
+cmd 12050 ability 21 323.5 797.5 => "Bastion recharging 1s"
+cmd 12050 ability 22 323.5 797.5 => -
+cmd 12050 ability 23 323.5 797.5 => -
+hash 12059 205a9016 t=603.00 hive=183/8195 civs=1092 units=264 supply=6138
+cmd 12060 power gunship 323.5 797.5 => -
+hash 12079 abb0a105 t=604.00 hive=187/8368 civs=1092 units=264 supply=6081
+cmd 12087 move 3497,3498,3499,3500,3501,3502,3524,3525,3526,3527,3528,3529,3533,3534,3535,3536,3537,3538,3543,3544,3545,3546,3547,3548,3556,3557,3558,3559,3560,3561,3566,3567,3568,3569,3570,3571,3578,3579,3580,3581,3582,3583 323.5 797.5 1 => 42
+hash 12099 ef6048c8 t=605.00 hive=194/8507 civs=1092 units=264 supply=6095
+cmd 12100 train 1048 rifle => -
+hash 12119 29251692 t=606.00 hive=194/8515 civs=1092 units=264 supply=6030
+cmd 12127 move 3497,3498,3499,3500,3501,3502,3524,3525,3526,3527,3528,3529,3533,3534,3535,3536,3537,3538,3543,3544,3545,3546,3547,3548,3556,3557,3558,3559,3560,3561,3566,3567,3568,3569,3570,3571,3578,3579,3580,3581,3582,3583 264.5 394.5 1 => 42
+hash 12139 2313ef93 t=607.00 hive=192/8516 civs=1092 units=264 supply=6034
+hash 12159 38ce5aa4 t=608.00 hive=199/8772 civs=1092 units=264 supply=6039
+cmd 12167 move 3497,3498,3499,3500,3501,3502,3524,3525,3526,3527,3528,3529,3533,3534,3535,3536,3537,3538,3543,3544,3545,3546,3547,3548,3556,3557,3558,3559,3560,3561,3566,3567,3568,3569,3570,3571,3578,3579,3580,3581,3582,3583,3589,3590,3591 75.5 317.5 1 => 45
+hash 12179 cffd5246 t=609.00 hive=203/8925 civs=1092 units=270 supply=6045
+cmd 12180 power bomber 323.5 797.5 => "Bomber run rearming 12s"
+hash 12199 3c4546fc t=610.00 hive=204/8968 civs=1092 units=270 supply=6047
+cmd 12207 move 3497,3498,3499,3500,3501,3502,3524,3525,3526,3527,3528,3529,3533,3534,3535,3536,3537,3538,3543,3544,3545,3546,3547,3548,3556,3557,3558,3559,3560,3561,3566,3567,3568,3569,3570,3571,3578,3579,3580,3581,3582,3583,3589,3590,3591 323.5 797.5 1 => 45
+hash 12219 f4be0189 t=611.00 hive=211/9360 civs=1092 units=270 supply=6070
+hash 12239 5549972c t=612.00 hive=215/9464 civs=1092 units=270 supply=6075
+cmd 12247 move 3497,3498,3499,3500,3501,3502,3524,3525,3526,3527,3528,3529,3533,3534,3535,3536,3537,3538,3543,3544,3545,3546,3547,3548,3556,3557,3558,3559,3560,3561,3566,3567,3568,3569,3570,3571,3578,3579,3580,3581,3582,3583,3589,3590,3591 264.5 394.5 1 => 45
+cmd 12250 ability 21 323.5 797.5 => -
+cmd 12250 ability 22 323.5 797.5 => -
+cmd 12250 ability 23 323.5 797.5 => "Howl recharging 8s"
+cmd 12250 attack 21,22,23 4997 => -
+hash 12259 8a085a07 t=613.00 hive=215/9474 civs=1092 units=270 supply=6078
+hash 12279 08cc3931 t=614.00 hive=216/9480 civs=1092 units=270 supply=6084
+cmd 12287 move 3497,3498,3499,3500,3501,3502,3524,3525,3526,3527,3528,3529,3533,3534,3535,3536,3537,3538,3543,3544,3545,3546,3547,3548,3556,3557,3558,3559,3560,3561,3566,3567,3568,3569,3570,3571,3578,3579,3580,3581,3582,3583,3589,3590,3591 75.5 317.5 1 => 45
+hash 12299 cce1b333 t=615.00 hive=227/9810 civs=1092 units=270 supply=6094
+cmd 12300 power gunship 323.5 797.5 => "Gunship orbit rearming 34s"
+hash 12319 699320ce t=616.00 hive=227/9802 civs=1092 units=270 supply=6119
+cmd 12327 move 3497,3498,3499,3500,3501,3502,3524,3525,3526,3527,3528,3529,3533,3534,3535,3536,3537,3538,3543,3544,3545,3546,3547,3548,3556,3557,3558,3559,3560,3561,3566,3567,3568,3569,3570,3571,3578,3579,3580,3581,3582,3583,3589,3590,3591 323.5 797.5 1 => 45
+hash 12339 5e613297 t=617.00 hive=228/9822 civs=1092 units=270 supply=6125
+hash 12359 357a9b25 t=618.00 hive=233/10119 civs=1092 units=270 supply=6128
+cmd 12367 move 3497,3498,3499,3500,3501,3502,3524,3525,3526,3527,3528,3529,3533,3534,3535,3536,3537,3538,3543,3544,3545,3546,3547,3548,3556,3557,3558,3559,3560,3561,3566,3567,3568,3569,3570,3571,3578,3579,3580,3581,3582,3583,3589,3590,3591 264.5 394.5 1 => 45
+hash 12379 4586633e t=619.00 hive=238/10286 civs=1092 units=270 supply=6134
+hash 12399 d3e93226 t=620.00 hive=240/10353 civs=1092 units=270 supply=6138
+cmd 12400 train 1048 rifle => -
+cmd 12407 move 3497,3498,3499,3500,3501,3502,3524,3525,3526,3527,3528,3529,3533,3534,3535,3536,3537,3538,3543,3544,3545,3546,3547,3548,3556,3557,3558,3559,3560,3561,3566,3567,3568,3569,3570,3571,3578,3579,3580,3581,3582,3583,3589,3590,3591 75.5 317.5 1 => 45
+hash 12419 b1eeb9fc t=621.00 hive=241/10392 civs=1092 units=270 supply=6074
+cmd 12420 power bomber 323.5 797.5 => -
+hash 12439 fb774338 t=622.00 hive=251/10825 civs=1092 units=270 supply=5993
+cmd 12447 move 3497,3498,3499,3500,3501,3502,3524,3525,3526,3527,3528,3529,3533,3534,3535,3536,3537,3538,3543,3544,3545,3546,3547,3548,3556,3557,3558,3559,3560,3561,3566,3567,3568,3569,3570,3571,3578,3579,3580,3581,3582,3583,3589,3590,3591 323.5 797.5 1 => 45
+cmd 12450 ability 21 323.5 797.5 => "Bastion recharging 11s"
+cmd 12450 ability 22 323.5 797.5 => -
+cmd 12450 ability 23 323.5 797.5 => -
+hash 12459 0adff7dc t=623.00 hive=252/10869 civs=1092 units=270 supply=5994
+hash 12479 795ddcd4 t=624.00 hive=254/10920 civs=1092 units=276 supply=6002
+cmd 12487 move 3497,3498,3499,3500,3501,3502,3524,3525,3526,3527,3528,3529,3533,3534,3535,3536,3537,3538,3543,3544,3545,3546,3547,3548,3556,3557,3558,3559,3560,3561,3566,3567,3568,3569,3570,3571,3578,3579,3580,3581,3582,3583,3589,3590,3591,3592,3593,3594 264.5 394.5 1 => 48
+hash 12499 1908fefb t=625.00 hive=254/10909 civs=1092 units=276 supply=6025
+hash 12519 bb2f9e2f t=626.00 hive=258/11090 civs=1092 units=276 supply=6048
+cmd 12527 move 3497,3498,3499,3500,3501,3502,3524,3525,3526,3527,3528,3529,3533,3534,3535,3536,3537,3538,3543,3544,3545,3546,3547,3548,3556,3557,3558,3559,3560,3561,3566,3567,3568,3569,3570,3571,3578,3579,3580,3581,3582,3583,3589,3590,3591,3592,3593,3594 75.5 317.5 1 => 48
+hash 12539 67e530ee t=627.00 hive=259/11123 civs=1092 units=276 supply=6051
+cmd 12540 power gunship 323.5 797.5 => "Gunship orbit rearming 22s"
+hash 12559 501feee8 t=628.00 hive=264/11356 civs=1092 units=276 supply=6060
+cmd 12567 move 3497,3498,3499,3500,3501,3502,3524,3525,3526,3527,3528,3529,3533,3534,3535,3536,3537,3538,3543,3544,3545,3546,3547,3548,3556,3557,3558,3559,3560,3561,3566,3567,3568,3569,3570,3571,3578,3579,3580,3581,3582,3583,3589,3590,3591,3592,3593,3594 323.5 797.5 1 => 48
+hash 12579 3d58f9e8 t=629.00 hive=266/11436 civs=1092 units=276 supply=6069
+hash 12599 81b6f3bd t=630.00 hive=268/11472 civs=1092 units=276 supply=6074
+cmd 12607 move 3497,3498,3499,3500,3501,3502,3524,3525,3526,3527,3528,3529,3533,3534,3535,3536,3537,3538,3543,3544,3545,3546,3547,3548,3556,3557,3558,3559,3560,3561,3566,3567,3568,3569,3570,3571,3578,3579,3580,3581,3582,3583,3589,3590,3591,3592,3593,3594 264.5 394.5 1 => 48
+hash 12619 a778ffbf t=631.00 hive=264/11376 civs=1092 units=276 supply=6103
+hash 12639 5e478b55 t=632.00 hive=274/11768 civs=1092 units=276 supply=6104
+cmd 12647 move 3497,3498,3499,3500,3501,3502,3524,3525,3526,3527,3528,3529,3533,3534,3535,3536,3537,3538,3543,3544,3545,3546,3547,3548,3556,3557,3558,3559,3560,3561,3566,3567,3568,3569,3570,3571,3578,3579,3580,3581,3582,3583,3589,3590,3591,3592,3593,3594 75.5 317.5 1 => 48
+cmd 12650 ability 21 323.5 797.5 => "Bastion recharging 1s"
+cmd 12650 ability 22 323.5 797.5 => -
+cmd 12650 ability 23 323.5 797.5 => "Howl recharging 8s"
+hash 12659 a12f6f33 t=633.00 hive=274/11785 civs=1092 units=276 supply=6110
+cmd 12660 power bomber 323.5 797.5 => "Bomber run rearming 24s"
+hash 12679 ec7d39ab t=634.00 hive=277/11841 civs=1092 units=276 supply=6118
+cmd 12687 move 3497,3498,3499,3500,3501,3502,3524,3525,3526,3527,3528,3529,3533,3534,3535,3536,3537,3538,3543,3544,3545,3546,3547,3548,3556,3557,3558,3559,3560,3561,3566,3567,3568,3569,3570,3571,3578,3579,3580,3581,3582,3583,3589,3590,3591,3592,3593,3594 323.5 797.5 1 => 48
+hash 12699 d6f1c919 t=635.00 hive=285/12104 civs=1092 units=276 supply=6119
+cmd 12700 train 1048 rifle => -
+hash 12719 b5eef50f t=636.00 hive=291/12294 civs=1092 units=276 supply=6053
+cmd 12727 move 3497,3498,3499,3500,3501,3502,3524,3525,3526,3527,3528,3529,3533,3534,3535,3536,3537,3538,3543,3544,3545,3546,3547,3548,3556,3557,3558,3559,3560,3561,3566,3567,3568,3569,3570,3571,3578,3579,3580,3581,3582,3583,3589,3590,3591,3592,3593,3594 264.5 394.5 1 => 48
+hash 12739 ec433462 t=637.00 hive=290/12311 civs=1092 units=276 supply=6055
+cmd 12750 attack 21,22,23 5100 => -
+hash 12759 17746e81 t=638.00 hive=293/12382 civs=1092 units=276 supply=6064
+cmd 12767 move 3497,3498,3499,3500,3501,3502,3524,3525,3526,3527,3528,3529,3533,3534,3535,3536,3537,3538,3543,3544,3545,3546,3547,3548,3556,3557,3558,3559,3560,3561,3566,3567,3568,3569,3570,3571,3578,3579,3580,3581,3582,3583,3589,3590,3591,3592,3593,3594,3598,3599,3600 75.5 317.5 1 => 51
+hash 12779 30aab5a6 t=639.00 hive=303/12856 civs=1092 units=282 supply=6070
+cmd 12780 power gunship 323.5 797.5 => "Gunship orbit rearming 10s"
+hash 12799 6cd074cb t=640.00 hive=306/12905 civs=1092 units=282 supply=6080
+cmd 12807 move 3497,3498,3499,3500,3501,3502,3524,3525,3526,3527,3528,3529,3533,3534,3535,3536,3537,3538,3543,3544,3545,3546,3547,3548,3556,3557,3558,3559,3560,3561,3566,3567,3568,3569,3570,3571,3578,3579,3580,3581,3582,3583,3589,3590,3591,3592,3593,3594,3598,3599,3600 323.5 797.5 1 => 51
+hash 12819 4de7019a t=641.00 hive=306/12966 civs=1092 units=282 supply=6102
+hash 12839 ba116188 t=642.00 hive=314/13295 civs=1092 units=282 supply=6105
+cmd 12847 move 3497,3498,3499,3500,3501,3502,3524,3525,3526,3527,3528,3529,3533,3534,3535,3536,3537,3538,3543,3544,3545,3546,3547,3548,3556,3557,3558,3559,3560,3561,3566,3567,3568,3569,3570,3571,3578,3579,3580,3581,3582,3583,3589,3590,3591,3592,3593,3594,3598,3599,3600 264.5 394.5 1 => 51
+cmd 12850 ability 21 323.5 797.5 => -
+cmd 12850 ability 22 323.5 797.5 => -
+cmd 12850 ability 23 323.5 797.5 => -
+hash 12859 09d48f4b t=643.00 hive=318/13433 civs=1092 units=282 supply=6111
+hash 12879 3b0d1c6c t=644.00 hive=322/13504 civs=1092 units=282 supply=6118
+cmd 12887 move 3497,3498,3499,3500,3501,3502,3524,3525,3526,3527,3528,3529,3533,3534,3535,3536,3537,3538,3543,3544,3545,3546,3547,3548,3556,3557,3558,3559,3560,3561,3566,3567,3568,3569,3570,3571,3578,3579,3580,3581,3582,3583,3589,3590,3591,3592,3593,3594,3598,3599,3600 75.5 317.5 1 => 51
+hash 12899 b8938687 t=645.00 hive=328/13812 civs=1092 units=282 supply=6120
+cmd 12900 power bomber 323.5 797.5 => "Bomber run rearming 12s"
+hash 12919 765afbf2 t=646.00 hive=336/14053 civs=1092 units=282 supply=6146
+cmd 12927 move 3497,3498,3499,3500,3501,3502,3524,3525,3526,3527,3528,3529,3533,3534,3535,3536,3537,3538,3543,3544,3545,3546,3547,3548,3556,3557,3558,3559,3560,3561,3566,3567,3568,3569,3570,3571,3578,3579,3580,3581,3582,3583,3589,3590,3591,3592,3593,3594,3598,3599,3600 323.5 797.5 1 => 51
+hash 12939 683f10db t=647.00 hive=334/14033 civs=1092 units=282 supply=6153
+hash 12959 68927ac3 t=648.00 hive=336/13985 civs=1092 units=282 supply=6160
+cmd 12967 move 3497,3498,3499,3500,3501,3502,3524,3525,3526,3527,3528,3529,3533,3534,3535,3536,3537,3538,3543,3544,3545,3546,3547,3548,3556,3557,3558,3559,3560,3561,3566,3567,3568,3569,3570,3571,3578,3579,3580,3581,3582,3583,3589,3590,3591,3592,3593,3594,3598,3599,3600 264.5 394.5 1 => 51
+hash 12979 4bc999d0 t=649.00 hive=347/14427 civs=1092 units=282 supply=6164
+hash 12999 4240e589 t=650.00 hive=348/14413 civs=1092 units=282 supply=6170
+cmd 13000 train 1048 rifle => -
+cmd 13007 move 3497,3498,3499,3500,3501,3502,3524,3525,3526,3527,3528,3529,3533,3534,3535,3536,3537,3538,3543,3544,3545,3546,3547,3548,3556,3557,3558,3559,3560,3561,3566,3567,3568,3569,3570,3571,3578,3579,3580,3581,3582,3583,3589,3590,3591,3592,3593,3594,3598,3599,3600 75.5 317.5 1 => 51
+hash 13019 55a1dd05 t=651.00 hive=349/14464 civs=1092 units=282 supply=6106
+cmd 13020 power gunship 323.5 797.5 => -
+hash 13039 1bb52c06 t=652.00 hive=357/14769 civs=1092 units=282 supply=6054
+cmd 13047 move 3497,3498,3499,3500,3501,3502,3524,3525,3526,3527,3528,3529,3533,3534,3535,3536,3537,3538,3543,3544,3545,3546,3547,3548,3556,3557,3558,3559,3560,3561,3566,3567,3568,3569,3570,3571,3578,3579,3580,3581,3582,3583,3589,3590,3591,3592,3593,3594,3598,3599,3600 323.5 797.5 1 => 51
+cmd 13050 ability 21 323.5 797.5 => "Bastion recharging 11s"
+cmd 13050 ability 22 323.5 797.5 => -
+cmd 13050 ability 23 323.5 797.5 => "Howl recharging 8s"
+hash 13059 9bd5cea3 t=653.00 hive=362/14908 civs=1092 units=282 supply=6064
+hash 13079 4d941239 t=654.00 hive=368/14989 civs=1092 units=288 supply=6073
+cmd 13087 move 3497,3498,3499,3500,3501,3502,3524,3525,3526,3527,3528,3529,3533,3534,3535,3536,3537,3538,3543,3544,3545,3546,3547,3548,3556,3557,3558,3559,3560,3561,3566,3567,3568,3569,3570,3571,3578,3579,3580,3581,3582,3583,3589,3590,3591,3592,3593,3594,3598,3599,3600,3601,3602,3603 264.5 394.5 1 => 54
+hash 13099 4b30cecb t=655.00 hive=376/15292 civs=1092 units=288 supply=6083
+hash 13119 f16149c1 t=656.00 hive=379/15372 civs=1092 units=288 supply=6114
+cmd 13127 move 3497,3498,3499,3500,3501,3502,3524,3525,3526,3527,3528,3529,3533,3534,3535,3536,3537,3538,3543,3544,3545,3546,3547,3548,3556,3557,3558,3559,3560,3561,3566,3567,3568,3569,3570,3571,3578,3579,3580,3581,3582,3583,3589,3590,3591,3592,3593,3594,3598,3599,3600,3601,3602,3603 75.5 317.5 1 => 54
+hash 13139 52572012 t=657.00 hive=378/15384 civs=1092 units=288 supply=6128
+cmd 13140 power bomber 323.5 797.5 => -
+hash 13159 1607c1b3 t=658.00 hive=384/15449 civs=1092 units=288 supply=6045
+cmd 13167 move 3497,3498,3499,3500,3501,3502,3524,3525,3526,3527,3528,3529,3533,3534,3535,3536,3537,3538,3543,3544,3545,3546,3547,3548,3556,3557,3558,3559,3560,3561,3566,3567,3568,3569,3570,3571,3578,3579,3580,3581,3582,3583,3589,3590,3591,3592,3593,3594,3598,3599,3600,3601,3602,3603 323.5 797.5 1 => 54
+hash 13179 479b3b4a t=659.00 hive=393/15570 civs=1092 units=288 supply=6062
+hash 13199 a5e2ca5e t=660.00 hive=393/15526 civs=1092 units=288 supply=6071
+cmd 13207 move 3497,3498,3499,3500,3501,3502,3524,3525,3526,3527,3528,3529,3533,3534,3535,3536,3537,3538,3543,3544,3545,3546,3547,3548,3556,3557,3558,3559,3560,3561,3566,3567,3568,3569,3570,3571,3578,3579,3580,3581,3582,3583,3589,3590,3591,3592,3593,3594,3598,3599,3600,3601,3602,3603 264.5 394.5 1 => 54
+hash 13219 da9e69b5 t=661.00 hive=391/15518 civs=1092 units=288 supply=6105
+hash 13239 a3a18497 t=662.00 hive=397/15802 civs=1092 units=288 supply=6112
+cmd 13247 move 3497,3498,3499,3500,3501,3502,3524,3525,3526,3527,3528,3529,3533,3534,3535,3536,3537,3538,3543,3544,3545,3546,3547,3548,3556,3557,3558,3559,3560,3561,3566,3567,3568,3569,3570,3571,3578,3579,3580,3581,3582,3583,3589,3590,3591,3592,3593,3594,3598,3599,3600,3601,3602,3603 75.5 317.5 1 => 54
+cmd 13250 ability 21 323.5 797.5 => "Bastion recharging 1s"
+cmd 13250 ability 22 323.5 797.5 => -
+cmd 13250 attack 21,22 5258 => -
+hash 13259 ddd88662 t=663.00 hive=399/15756 civs=1092 units=288 supply=6129
+cmd 13260 power gunship 323.5 797.5 => "Gunship orbit rearming 34s"
+hash 13279 dbc701c7 t=664.00 hive=404/15832 civs=1092 units=288 supply=6133
+cmd 13287 move 3497,3498,3499,3500,3501,3502,3524,3525,3526,3527,3528,3529,3533,3534,3535,3536,3537,3538,3543,3544,3545,3546,3547,3548,3556,3557,3558,3559,3560,3561,3566,3567,3568,3569,3570,3571,3578,3579,3580,3581,3582,3583,3589,3590,3591,3592,3593,3594,3598,3599,3600,3601,3602,3603 323.5 797.5 1 => 54
+hash 13299 bbea7d15 t=665.00 hive=407/15969 civs=1092 units=288 supply=6139
+cmd 13300 train 1048 rifle => -
+hash 13319 b0a471cd t=666.00 hive=416/16250 civs=1092 units=288 supply=6075
+cmd 13327 move 3497,3498,3499,3500,3501,3502,3524,3525,3526,3527,3528,3529,3533,3534,3535,3536,3537,3538,3543,3544,3545,3546,3547,3548,3556,3557,3558,3559,3560,3561,3566,3567,3568,3569,3570,3571,3578,3579,3580,3581,3582,3583,3589,3590,3591,3592,3593,3594,3598,3599,3600,3601,3602,3603 264.5 394.5 1 => 54
+hash 13339 ad2ed8de t=667.00 hive=418/16290 civs=1092 units=288 supply=6079
+hash 13359 1c1ff8d6 t=668.00 hive=420/16304 civs=1092 units=288 supply=6084
+cmd 13367 move 3497,3498,3499,3500,3501,3502,3524,3525,3526,3527,3528,3529,3533,3534,3535,3536,3537,3538,3543,3544,3545,3546,3547,3548,3556,3557,3558,3559,3560,3561,3566,3567,3568,3569,3570,3571,3578,3579,3580,3581,3582,3583,3589,3590,3591,3592,3593,3594,3598,3599,3600,3601,3602,3603,3606,3607,3608 75.5 317.5 1 => 57
+hash 13379 cd677de1 t=669.00 hive=432/16785 civs=1092 units=294 supply=6090
+cmd 13380 power bomber 323.5 797.5 => "Bomber run rearming 24s"
+hash 13399 63397949 t=670.00 hive=436/16855 civs=1092 units=294 supply=6093
+cmd 13407 move 3497,3498,3499,3500,3501,3502,3524,3525,3526,3527,3528,3529,3533,3534,3535,3536,3537,3538,3543,3544,3545,3546,3547,3548,3556,3557,3558,3559,3560,3561,3566,3567,3568,3569,3570,3571,3578,3579,3580,3581,3582,3583,3589,3590,3591,3592,3593,3594,3598,3599,3600,3601,3602,3603,3606,3607,3608 323.5 797.5 1 => 57
+hash 13419 f682c291 t=671.00 hive=439/16904 civs=1092 units=294 supply=6114
+hash 13439 c945ff42 t=672.00 hive=447/17214 civs=1092 units=294 supply=6116
+cmd 13447 move 3497,3498,3499,3500,3501,3502,3524,3525,3526,3527,3528,3529,3533,3534,3535,3536,3537,3538,3543,3544,3545,3546,3547,3548,3556,3557,3558,3559,3560,3561,3566,3567,3568,3569,3570,3571,3578,3579,3580,3581,3582,3583,3589,3590,3591,3592,3593,3594,3598,3599,3600,3601,3602,3603,3606,3607,3608 264.5 394.5 1 => 57
+cmd 13450 ability 21 323.5 797.5 => -
+cmd 13450 ability 22 323.5 797.5 => -
+hash 13459 3a6a85b2 t=673.00 hive=453/17461 civs=1092 units=294 supply=6121
+hash 13479 76b23d07 t=674.00 hive=451/17397 civs=1092 units=294 supply=6128
+cmd 13487 move 3497,3498,3499,3500,3501,3502,3524,3525,3526,3527,3528,3529,3533,3534,3535,3536,3537,3538,3543,3544,3545,3546,3547,3548,3556,3557,3558,3559,3560,3561,3566,3567,3568,3569,3570,3571,3578,3579,3580,3581,3582,3583,3589,3590,3591,3592,3593,3594,3598,3599,3600,3601,3602,3603,3606,3607,3608 75.5 317.5 1 => 57
+hash 13499 bb488c0b t=675.00 hive=457/17602 civs=1092 units=294 supply=6138
+cmd 13500 power gunship 323.5 797.5 => "Gunship orbit rearming 22s"
+hash 13519 421a0fdc t=676.00 hive=463/17742 civs=1092 units=294 supply=6165
+cmd 13527 move 3497,3498,3499,3500,3501,3502,3524,3525,3526,3527,3528,3529,3533,3534,3535,3536,3537,3538,3543,3544,3545,3546,3547,3548,3556,3557,3558,3559,3560,3561,3566,3567,3568,3569,3570,3571,3578,3579,3580,3581,3582,3583,3589,3590,3591,3592,3593,3594,3598,3599,3600,3601,3602,3603,3606,3607,3608 323.5 797.5 1 => 57
+hash 13539 1d5bf25f t=677.00 hive=464/17772 civs=1092 units=294 supply=6170
+hash 13559 f6937ef5 t=678.00 hive=463/17717 civs=1092 units=294 supply=6177
+cmd 13567 move 3497,3498,3499,3500,3501,3502,3524,3525,3526,3527,3528,3529,3533,3534,3535,3536,3537,3538,3543,3544,3545,3546,3547,3548,3556,3557,3558,3559,3560,3561,3566,3567,3568,3569,3570,3571,3578,3579,3580,3581,3582,3583,3589,3590,3591,3592,3593,3594,3598,3599,3600,3601,3602,3603,3606,3607 264.5 394.5 1 => 56
+hash 13579 8d8b4a0d t=679.00 hive=476/18078 civs=1092 units=294 supply=6187
+hash 13599 d052cd21 t=680.00 hive=475/18094 civs=1092 units=294 supply=6189
+cmd 13600 train 1048 rifle => -
+cmd 13607 move 3497,3498,3499,3500,3501,3502,3524,3525,3526,3527,3528,3529,3533,3534,3535,3536,3537,3538,3543,3544,3545,3546,3547,3548,3556,3557,3558,3559,3560,3561,3566,3567,3568,3569,3570,3571,3578,3579,3580,3581,3582,3583,3589,3590,3591,3592,3593,3594,3598,3599,3600,3601,3602,3603,3606,3607 75.5 317.5 1 => 56
+hash 13619 0f891ef1 t=681.00 hive=477/18156 civs=1092 units=294 supply=6121
+cmd 13620 power bomber 323.5 797.5 => "Bomber run rearming 12s"
+hash 13639 2e2305ad t=682.00 hive=488/18572 civs=1092 units=294 supply=6123
+cmd 13647 move 3497,3498,3499,3500,3501,3502,3524,3525,3526,3527,3528,3529,3533,3534,3535,3536,3537,3538,3543,3544,3545,3546,3547,3548,3556,3557,3558,3559,3560,3561,3566,3567,3568,3569,3570,3571,3578,3579,3580,3581,3582,3583,3589,3590,3591,3592,3593,3594,3598,3599,3600,3601,3602,3603,3606,3607 323.5 797.5 1 => 56
+cmd 13650 ability 21 323.5 797.5 => "Bastion recharging 11s"
+cmd 13650 ability 22 323.5 797.5 => -
+hash 13659 d3ce0a27 t=683.00 hive=495/18787 civs=1092 units=294 supply=6128
+hash 13679 86430f73 t=684.00 hive=498/18722 civs=1092 units=300 supply=6137
+cmd 13687 move 3497,3498,3499,3500,3501,3502,3524,3525,3526,3527,3528,3529,3533,3534,3535,3536,3537,3538,3543,3544,3545,3546,3547,3548,3556,3557,3558,3559,3560,3561,3566,3567,3568,3569,3570,3571,3578,3579,3580,3581,3582,3583,3589,3590,3591,3592,3593,3594,3598,3599,3600,3601,3602,3603,3606,3607,3608,3609,3610 264.5 394.5 1 => 59
+hash 13699 25a1a475 t=685.00 hive=509/19101 civs=1092 units=300 supply=6141
+hash 13719 64c0ab03 t=686.00 hive=515/19266 civs=1092 units=300 supply=6162
+cmd 13727 move 3497,3498,3499,3500,3501,3502,3524,3525,3526,3527,3528,3529,3533,3534,3535,3536,3537,3538,3543,3544,3545,3546,3547,3548,3556,3557,3558,3559,3560,3561,3566,3567,3568,3569,3570,3571,3578,3579,3580,3581,3582,3583,3589,3590,3591,3592,3593,3594,3598,3599,3600,3601,3602,3603,3606,3607,3608,3609,3610 75.5 317.5 1 => 59
+hash 13739 a0004a3c t=687.00 hive=514/19219 civs=1092 units=300 supply=6170
+cmd 13740 power gunship 323.5 797.5 => "Gunship orbit rearming 10s"
+cmd 13750 attack 21,22 5438 => -
+hash 13759 fbd179b2 t=688.00 hive=519/19293 civs=1092 units=300 supply=6174
+cmd 13767 move 3497,3498,3499,3500,3501,3502,3524,3525,3526,3527,3528,3529,3533,3534,3535,3536,3537,3538,3543,3544,3545,3546,3547,3548,3556,3557,3558,3559,3560,3561,3566,3567,3568,3569,3570,3571,3578,3579,3580,3581,3582,3583,3589,3590,3591,3592,3593,3594,3598,3599,3600,3601,3602,3603,3606,3607,3608,3609,3610 323.5 797.5 1 => 59
+hash 13779 6bbfb8b5 t=689.00 hive=533/19717 civs=1092 units=300 supply=6179
+hash 13799 f8744794 t=690.00 hive=532/19692 civs=1092 units=300 supply=6183
+cmd 13807 move 3497,3498,3499,3500,3501,3502,3524,3525,3526,3527,3528,3529,3533,3534,3535,3536,3537,3538,3543,3544,3545,3546,3547,3548,3556,3557,3558,3559,3560,3561,3566,3567,3568,3569,3570,3571,3578,3579,3580,3581,3582,3583,3589,3590,3591,3592,3593,3594,3598,3599,3600,3601,3602,3603,3606,3607,3608,3609,3610 264.5 394.5 1 => 59
+hash 13819 d1d7a8c3 t=691.00 hive=537/19740 civs=1092 units=300 supply=6210
+hash 13839 65b1dcf7 t=692.00 hive=547/20115 civs=1092 units=300 supply=6215
+cmd 13847 move 3497,3498,3499,3500,3501,3502,3524,3525,3526,3527,3528,3529,3533,3534,3535,3536,3537,3538,3543,3544,3545,3546,3547,3548,3556,3557,3558,3559,3560,3561,3566,3567,3568,3569,3570,3571,3578,3579,3580,3581,3582,3583,3589,3590,3591,3592,3593,3594,3598,3599,3600,3601,3602,3603,3606,3607,3608,3609,3610 75.5 317.5 1 => 59
+cmd 13850 ability 21 323.5 797.5 => "Bastion recharging 1s"
+cmd 13850 ability 22 323.5 797.5 => -
+hash 13859 075b5b10 t=693.00 hive=547/20086 civs=1092 units=300 supply=6219
+cmd 13860 power bomber 323.5 797.5 => -
+hash 13879 cd74f10c t=694.00 hive=552/20184 civs=1092 units=300 supply=6131
+cmd 13887 move 3497,3498,3499,3500,3501,3502,3524,3525,3526,3527,3528,3529,3533,3534,3535,3536,3537,3538,3543,3544,3545,3546,3547,3548,3556,3557,3558,3559,3560,3561,3566,3567,3568,3569,3570,3571,3578,3579,3580,3581,3582,3583,3589,3590,3591,3592,3593,3594,3598,3599,3600,3601,3602,3603,3606,3607,3608,3609,3610 323.5 797.5 1 => 59
+hash 13899 66509f09 t=695.00 hive=559/20472 civs=1092 units=300 supply=6134
+cmd 13900 train 1048 rifle => -
+hash 13919 fc7268a5 t=696.00 hive=563/20627 civs=1092 units=300 supply=6066
+cmd 13927 move 3497,3498,3499,3500,3501,3502,3524,3525,3526,3527,3528,3529,3533,3534,3535,3536,3537,3538,3543,3544,3545,3546,3547,3548,3556,3557,3558,3559,3560,3561,3566,3567,3568,3569,3570,3571,3578,3579,3580,3581,3582,3583,3589,3590,3591,3592,3593,3594,3598,3599,3600,3601,3602,3603,3606,3607,3608,3609,3610 264.5 394.5 1 => 59
+hash 13939 b9190b25 t=697.00 hive=566/20635 civs=1092 units=300 supply=6086
+hash 13959 8090b1ef t=698.00 hive=567/20676 civs=1092 units=300 supply=6494
+cmd 13967 move 3497,3498,3499,3500,3501,3502,3524,3525,3526,3527,3528,3529,3533,3534,3535,3536,3537,3538,3543,3544,3545,3546,3547,3548,3556,3557,3558,3559,3560,3561,3566,3567,3568,3569,3570,3571,3578,3579,3580,3581,3582,3583,3589,3590,3591,3592,3593,3594,3598,3599,3600,3601,3602,3603,3606,3607,3608,3609,3610,3611,4757,4758 75.5 317.5 1 => 62
+hash 13979 9a8527d0 t=699.00 hive=574/20984 civs=1092 units=306 supply=6496
+cmd 13980 power gunship 323.5 797.5 => -
+hash 13999 5175fdf4 t=700.00 hive=578/21047 civs=1092 units=306 supply=6439
+cmd 14007 move 3497,3498,3499,3500,3501,3502,3524,3525,3526,3527,3528,3529,3533,3534,3535,3536,3537,3538,3543,3544,3545,3546,3547,3548,3556,3557,3558,3559,3560,3561,3566,3567,3568,3569,3570,3571,3578,3579,3580,3581,3582,3583,3589,3590,3591,3592,3593,3594,3598,3599,3600,3601,3602,3603,3606,3607,3608,3609,3610,3611,4757,4758 323.5 797.5 1 => 62
+hash 14019 5efc981d t=701.00 hive=582/21037 civs=1092 units=306 supply=6467
+hash 14039 dcf158f3 t=702.00 hive=594/21371 civs=1092 units=306 supply=6475
+cmd 14047 move 3497,3498,3499,3500,3501,3502,3524,3525,3526,3527,3528,3529,3533,3534,3535,3536,3537,3538,3543,3544,3545,3546,3547,3548,3556,3557,3558,3559,3560,3561,3566,3567,3568,3569,3570,3571,3578,3579,3580,3581,3582,3583,3589,3590,3591,3592,3593,3594,3598,3599,3600,3601,3602,3603,3606,3607,3608,3609,3610,3611,4757,4758 264.5 394.5 1 => 62
+cmd 14050 ability 21 323.5 797.5 => -
+cmd 14050 ability 22 323.5 797.5 => -
+cmd 14050 ability 23 323.5 797.5 => -
+hash 14059 314016ab t=703.00 hive=599/21368 civs=1092 units=306 supply=6483
+hash 14079 7072284b t=704.00 hive=603/21381 civs=1092 units=306 supply=6489
+cmd 14087 move 3497,3498,3499,3500,3501,3502,3524,3525,3526,3527,3528,3529,3533,3534,3535,3536,3537,3538,3543,3544,3545,3546,3547,3548,3556,3557,3558,3559,3560,3561,3566,3567,3568,3569,3570,3571,3578,3579,3580,3581,3582,3583,3589,3590,3591,3592,3593,3594,3598,3599,3600,3601,3602,3603,3606,3607,3608,3609,3610,3611,4757,4758 75.5 317.5 1 => 62
+hash 14099 5d2943cc t=705.00 hive=607/21650 civs=1092 units=306 supply=6491
+cmd 14100 power bomber 323.5 797.5 => "Bomber run rearming 24s"
+hash 14119 182d1a03 t=706.00 hive=612/21777 civs=1092 units=306 supply=6520
+cmd 14127 move 3497,3498,3499,3500,3501,3502,3524,3525,3526,3527,3528,3529,3533,3534,3535,3536,3537,3538,3543,3544,3545,3546,3547,3548,3556,3557,3558,3559,3560,3561,3566,3567,3568,3569,3570,3571,3578,3579,3580,3581,3582,3583,3589,3590,3591,3592,3593,3594,3598,3599,3600,3601,3602,3603,3606,3607,3608,3609,3610,3611,4757,4758 323.5 797.5 1 => 62
+hash 14139 e4e2b509 t=707.00 hive=617/21761 civs=1092 units=306 supply=6530
+hash 14159 cc10ec4d t=708.00 hive=627/22017 civs=1092 units=306 supply=6533
+cmd 14167 move 3497,3498,3499,3500,3501,3502,3524,3525,3526,3527,3528,3529,3533,3534,3535,3536,3537,3538,3543,3544,3545,3546,3547,3548,3556,3557,3558,3559,3560,3561,3566,3567,3568,3569,3570,3571,3578,3579,3580,3581,3582,3583,3589,3590,3591,3592,3593,3594,3598,3599,3600,3601,3602,3603,3606,3607,3608,3609,3610,3611,4757 264.5 394.5 1 => 61
+hash 14179 ea3fd80b t=709.00 hive=639/22240 civs=1092 units=306 supply=6536
+hash 14199 78962e91 t=710.00 hive=638/22240 civs=1092 units=306 supply=6539
+cmd 14200 train 1048 rifle => -
+cmd 14207 move 3497,3498,3499,3500,3501,3502,3524,3525,3526,3527,3528,3529,3533,3534,3535,3536,3537,3538,3543,3544,3545,3546,3547,3548,3556,3557,3558,3559,3560,3561,3566,3567,3568,3569,3570,3571,3578,3579,3580,3581,3582,3583,3589,3590,3591,3592,3593,3594,3598,3599,3600,3601,3602,3603,3606,3607,3608,3609,3610,3611,4757 75.5 317.5 1 => 61
+hash 14219 c346b528 t=711.00 hive=640/22330 civs=1092 units=306 supply=6474
+cmd 14220 power gunship 323.5 797.5 => "Gunship orbit rearming 34s"
+hash 14239 83f5ccc5 t=712.00 hive=652/22661 civs=1092 units=306 supply=6481
+cmd 14247 move 3497,3498,3499,3500,3501,3502,3524,3525,3526,3527,3528,3529,3533,3534,3535,3536,3537,3538,3543,3544,3545,3546,3547,3548,3556,3557,3558,3559,3560,3561,3566,3567,3568,3569,3570,3571,3578,3579,3580,3581,3582,3583,3589,3590,3591,3592,3593,3594,3598,3599,3600,3601,3602,3603,3606,3607,3608,3609,3610,3611,4757 323.5 797.5 1 => 61
+cmd 14250 ability 22 323.5 797.5 => -
+cmd 14250 ability 23 323.5 797.5 => "Howl recharging 8s"
+cmd 14250 attack 22,23 5648 => -
+hash 14259 2b1d1835 t=713.00 hive=656/22691 civs=1092 units=306 supply=6491
+hash 14279 cd4ffd2d t=714.00 hive=660/22723 civs=1092 units=312 supply=6503
+cmd 14287 move 3497,3498,3499,3500,3501,3502,3524,3525,3526,3527,3528,3529,3533,3534,3535,3536,3537,3538,3543,3544,3545,3546,3547,3548,3556,3557,3558,3559,3560,3561,3566,3567,3568,3569,3570,3571,3578,3579,3580,3581,3582,3583,3589,3590,3591,3592,3593,3594,3598,3599,3600,3601,3602,3603,3606,3607,3608,3609,3610,3611,4757,4759,4760 264.5 394.5 1 => 63
+hash 14299 7a0292e2 t=715.00 hive=672/23199 civs=1092 units=312 supply=6522
+hash 14319 af001dd6 t=716.00 hive=673/23127 civs=1092 units=312 supply=6551
+cmd 14327 move 3497,3498,3499,3500,3501,3502,3524,3525,3526,3527,3528,3529,3533,3534,3535,3536,3537,3538,3543,3544,3545,3546,3547,3548,3556,3557,3558,3559,3560,3561,3566,3567,3568,3569,3570,3571,3578,3579,3580,3581,3582,3583,3589,3590,3591,3592,3593,3594,3598,3599,3600,3601,3602,3603,3606,3607,3608,3609,3610,3611,4757,4759,4760 75.5 317.5 1 => 63
+hash 14339 035f45c6 t=717.00 hive=673/23163 civs=1092 units=312 supply=6555
+cmd 14340 power bomber 323.5 797.5 => "Bomber run rearming 12s"
+hash 14359 3a87f7d2 t=718.00 hive=686/23607 civs=1092 units=312 supply=6560
+cmd 14367 move 3497,3498,3499,3500,3501,3502,3524,3525,3526,3527,3528,3529,3533,3534,3535,3536,3537,3538,3543,3544,3545,3546,3547,3548,3556,3557,3558,3559,3560,3561,3566,3567,3568,3569,3570,3571,3578,3579,3580,3581,3582,3583,3589,3590,3591,3592,3593,3594,3598,3599,3600,3601,3602,3603,3606,3607,3608,3609,3610,3611,4757,4759 323.5 797.5 1 => 62
+hash 14379 55d1e3a1 t=719.00 hive=696/23818 civs=1092 units=312 supply=6567
+hash 14399 9f874072 t=720.00 hive=698/23720 civs=1092 units=312 supply=6578
+cmd 14407 move 3497,3498,3499,3500,3501,3502,3524,3525,3526,3527,3528,3529,3533,3534,3535,3536,3537,3538,3543,3544,3545,3546,3547,3548,3556,3557,3558,3559,3560,3561,3566,3567,3568,3569,3570,3571,3578,3579,3580,3581,3582,3583,3589,3590,3591,3592,3593,3594,3598,3599,3600,3601,3602,3603,3606,3607,3608,3609,3610,3611 264.5 394.5 1 => 60
+hash 14419 78476ab0 t=721.00 hive=710/23976 civs=1092 units=312 supply=6603
+hash 14439 99a77b94 t=722.00 hive=716/24182 civs=1092 units=312 supply=6614
+cmd 14447 move 3497,3498,3499,3500,3501,3502,3524,3525,3526,3527,3528,3529,3533,3534,3535,3536,3537,3538,3543,3544,3545,3546,3547,3548,3556,3557,3558,3559,3560,3561,3566,3567,3568,3569,3570,3571,3578,3579,3580,3581,3582,3583,3589,3590,3591,3592,3593,3594,3598,3599,3600,3601,3602,3603,3606,3607,3608,3609,3610 75.5 317.5 1 => 59
+cmd 14450 ability 22 323.5 797.5 => -
+cmd 14450 ability 23 323.5 797.5 => -
+hash 14459 587c8f6f t=723.00 hive=717/24210 civs=1092 units=312 supply=6621
+cmd 14460 power gunship 323.5 797.5 => "Gunship orbit rearming 22s"
+hash 14479 6981f490 t=724.00 hive=726/24528 civs=1092 units=312 supply=6628
+cmd 14487 move 3497,3498,3499,3500,3501,3502,3524,3525,3526,3527,3528,3529,3533,3534,3535,3536,3537,3538,3543,3544,3545,3546,3547,3548,3556,3557,3558,3559,3560,3561,3566,3567,3568,3569,3570,3571,3578,3579,3580,3581,3582,3583,3589,3590,3591,3592,3593,3594,3598,3599,3600,3601,3602,3603,3606,3607,3608,3609 323.5 797.5 1 => 58
+hash 14499 84335c24 t=725.00 hive=738/24868 civs=1092 units=312 supply=6633
+cmd 14500 train 1048 rifle => -
+hash 14519 58a95741 t=726.00 hive=741/24774 civs=1092 units=312 supply=6579
+cmd 14527 move 3497,3498,3499,3500,3501,3502,3524,3525,3526,3527,3528,3529,3533,3534,3535,3536,3537,3538,3543,3544,3545,3546,3547,3548,3556,3557,3558,3559,3560,3561,3566,3567,3568,3569,3570,3571,3578,3579,3580,3581,3582,3583,3589,3590,3591,3592,3593,3594,3598,3599,3600,3601,3602,3603,3606 264.5 394.5 1 => 55
+hash 14539 fceb3aa5 t=727.00 hive=747/24814 civs=1092 units=312 supply=6587
+hash 14559 128bda76 t=728.00 hive=759/25140 civs=1092 units=312 supply=6598
+cmd 14567 move 3497,3498,3499,3500,3501,3502,3524,3525,3526,3527,3528,3529,3533,3534,3535,3536,3537,3538,3543,3544,3545,3546,3547,3548,3556,3557,3558,3559,3560,3561,3566,3567,3568,3569,3570,3571,3578,3579,3580,3581,3582,3583,3589,3590,3591,3592,3593,3594,3598,3599,3600,3601,3602,3603,3606 75.5 317.5 1 => 55
+hash 14579 4555dfd7 t=729.00 hive=761/25196 civs=1092 units=318 supply=6607
+cmd 14580 power bomber 323.5 797.5 => -
+hash 14599 69c56cc0 t=730.00 hive=768/25320 civs=1092 units=318 supply=6522
+cmd 14607 move 3497,3498,3499,3500,3501,3502,3524,3525,3526,3527,3528,3529,3533,3534,3535,3536,3537,3538,3543,3544,3545,3546,3547,3548,3556,3557,3558,3559,3560,3561,3566,3567,3568,3569,3570,3571,3578,3579,3580,3581,3582,3583,3589,3590,3591,3592,3593,3594,3598,3599,3600,3601,3602 323.5 797.5 1 => 53
+hash 14619 a968e1c2 t=731.00 hive=786/25890 civs=1092 units=318 supply=6547
+hash 14639 f39f40b6 t=732.00 hive=791/25959 civs=1092 units=318 supply=6554
+cmd 14647 move 3497,3498,3499,3500,3501,3502,3524,3525,3526,3527,3528,3529,3533,3534,3535,3536,3537,3538,3543,3544,3545,3546,3547,3548,3556,3557,3558,3559,3560,3561,3566,3567,3568,3569,3570,3571,3578,3579,3580,3581,3582,3583,3589,3590,3591,3592,3593,3594,3598,3599,3600 264.5 394.5 1 => 51
+cmd 14650 ability 22 323.5 797.5 => -
+cmd 14650 ability 23 323.5 797.5 => "Howl recharging 8s"
+hash 14659 0d17a323 t=733.00 hive=788/25631 civs=1092 units=318 supply=6587
+hash 14679 aaad73b8 t=734.00 hive=799/26068 civs=1092 units=318 supply=6592
+cmd 14687 move 3497,3498,3499,3500,3501,3502,3524,3525,3526,3527,3528,3529,3533,3534,3535,3536,3537,3538,3543,3544,3545,3546,3547,3548,3556,3557,3558,3559,3560,3561,3566,3567,3568,3569,3570,3571,3578,3579,3580,3581,3582,3583,3589,3590,3591,3592,3593,3594,3598 75.5 317.5 1 => 49
+hash 14699 87f9c42f t=735.00 hive=808/26336 civs=1092 units=318 supply=6603
+cmd 14700 power gunship 323.5 797.5 => "Gunship orbit rearming 10s"
+hash 14719 cc3df0b2 t=736.00 hive=818/26559 civs=1092 units=318 supply=6635
+cmd 14727 move 3497,3498,3499,3500,3501,3502,3524,3525,3526,3527,3528,3529,3533,3534,3535,3536,3537,3538,3543,3544,3545,3546,3547,3548,3556,3557,3558,3559,3560,3561,3566,3567,3568,3569,3570,3571,3578,3579,3580,3581,3582,3583,3589,3590,3591,3592 323.5 797.5 1 => 46
+hash 14739 aa604d04 t=737.00 hive=832/26854 civs=1092 units=318 supply=6639
+cmd 14750 attack 22,23 5916 => -
+hash 14759 85bb855e t=738.00 hive=842/27139 civs=1092 units=318 supply=6643
+cmd 14767 move 3497,3498,3499,3500,3501,3502,3524,3525,3526,3527,3528,3529,3533,3534,3535,3536,3537,3538,3543,3544,3545,3546,3547,3548,3556,3557,3558,3559,3560,3561,3566,3567,3568,3569,3570,3571,3578,3579,3580,3581,3582,3583,3589,3590 264.5 394.5 1 => 44
+hash 14779 e2502170 t=739.00 hive=846/27224 civs=1092 units=318 supply=6646
+hash 14799 bd829177 t=740.00 hive=859/27650 civs=1092 units=318 supply=6650
+cmd 14800 train 1048 rifle => -
+cmd 14807 move 3497,3498,3499,3500,3501,3502,3524,3525,3526,3527,3528,3529,3533,3534,3535,3536,3537,3538,3543,3544,3545,3546,3547,3548,3556,3557,3558,3559,3560,3561,3566,3567,3568,3569,3570,3571,3578,3579,3580,3581,3582,3583 75.5 317.5 1 => 42
+hash 14819 ab47caa7 t=741.00 hive=865/27792 civs=1092 units=318 supply=6585
+cmd 14820 power bomber 323.5 797.5 => "Bomber run rearming 24s"
+hash 14839 06836e0a t=742.00 hive=877/28153 civs=1092 units=318 supply=6589
+cmd 14847 move 3497,3498,3499,3500,3501,3502,3524,3525,3526,3527,3528,3529,3533,3534,3535,3536,3537,3538,3543,3544,3545,3546,3547,3548,3556,3557,3558,3559,3560,3561,3566,3567,3568,3569,3570,3571,3578,3579,3580,3581 323.5 797.5 1 => 40
+cmd 14850 ability 22 323.5 797.5 => -
+cmd 14850 ability 23 323.5 797.5 => -
+hash 14859 5686da53 t=743.00 hive=883/28245 civs=1092 units=318 supply=6595
+hash 14879 da5390ad t=744.00 hive=897/28640 civs=1092 units=324 supply=6600
+cmd 14887 move 3497,3498,3499,3500,3501,3502,3524,3525,3526,3527,3528,3529,3533,3534,3535,3536,3537,3538,3543,3544,3545,3546,3547,3548,3556,3557,3558,3559,3560,3561,3566,3567,3568,3569,3570,3571,3578,3579,3580,3581,3582 264.5 394.5 1 => 41
+hash 14899 770d1c01 t=745.00 hive=904/28769 civs=1092 units=324 supply=6604
+hash 14919 4b57ea25 t=746.00 hive=913/29058 civs=1092 units=324 supply=6627
+cmd 14927 move 3497,3498,3499,3500,3501,3502,3524,3525,3526,3527,3528,3529,3533,3534,3535,3536,3537,3538,3543,3544,3545,3546,3547,3548,3556,3557,3558,3559,3560,3561,3566,3567,3568,3569,3570,3571,3578,3579 75.5 317.5 1 => 38
+hash 14939 74550d7a t=747.00 hive=926/29520 civs=1092 units=324 supply=6630
+cmd 14940 power gunship 323.5 797.5 => -
+hash 14959 4299973c t=748.00 hive=936/29764 civs=1092 units=324 supply=6572
+cmd 14967 move 3497,3498,3499,3500,3501,3502,3524,3525,3526,3527,3528,3529,3533,3534,3535,3536,3537,3538,3543,3544,3545,3546,3547,3548,3556,3557,3558,3559,3560,3561,3566,3567,3568,3569,3570 323.5 797.5 1 => 35
+hash 14979 efe92429 t=749.00 hive=948/29790 civs=1092 units=324 supply=6582
+hash 14999 a2236de5 t=750.00 hive=958/29950 civs=1092 units=324 supply=6596
+cmd 15007 move 3497,3498,3499,3500,3501,3502,3524,3525,3526,3527,3528,3529,3533,3534,3535,3536,3537,3538,3543,3544,3545,3546,3547,3548,3556,3557,3558,3559,3560,3561,3566,3567 264.5 394.5 1 => 32
+hash 15019 428a25fc t=751.00 hive=967/30284 civs=1092 units=324 supply=6623
+hash 15039 923f9a73 t=752.00 hive=975/30367 civs=1092 units=324 supply=6629
+cmd 15047 move 3497,3499,3500,3501,3502,3524,3525,3527,3528,3529,3533,3534,3535,3536,3537,3538,3543,3544,3545,3546,3547,3548,3556,3557,3558,3559,3560,3561,3566,3567 75.5 317.5 1 => 30
+cmd 15050 ability 21 323.5 797.5 => "Bastion recharging 12s"
+cmd 15050 ability 22 323.5 797.5 => -
+cmd 15050 ability 23 323.5 797.5 => "Howl recharging 8s"
+hash 15059 3f292dbf t=753.00 hive=987/30778 civs=1092 units=324 supply=6635
+cmd 15060 power bomber 323.5 797.5 => "Bomber run rearming 12s"
+hash 15079 1b69c812 t=754.00 hive=996/30960 civs=1092 units=324 supply=6643
+cmd 15087 move 3497,3499,3500,3501,3502,3524,3525,3527,3528,3529,3533,3534,3535,3536,3537,3538,3543,3544,3545,3546,3547,3548,3556,3557,3558,3559,3560,3561,3566 323.5 797.5 1 => 29
+hash 15099 a3a5805d t=755.00 hive=1012/31188 civs=1092 units=324 supply=6648
+cmd 15100 train 1048 rifle => -
+hash 15119 41557792 t=756.00 hive=1018/31259 civs=1092 units=324 supply=6581
+cmd 15127 move 3497,3499,3500,3501,3502,3524,3525,3527,3528,3529,3533,3534,3535,3536,3537,3538,3543,3544,3545,3546,3547,3548,3556,3557,3558,3559,3560 264.5 394.5 1 => 27
+hash 15139 e1543296 t=757.00 hive=1032/31550 civs=1092 units=324 supply=6589
+hash 15159 0dffeeee t=758.00 hive=1042/31652 civs=1092 units=324 supply=6595
+cmd 15167 move 3497,3499,3500,3501,3502,3524,3525,3527,3528,3529,3533,3534,3535,3536,3537,3538,3543,3544,3545,3546,3547,3548,3556,3557,3558,3559,3560,3561,3566,3567 75.5 317.5 1 => 30
+hash 15179 8bcf9125 t=759.00 hive=1055/31897 civs=1092 units=330 supply=6601
+cmd 15180 power gunship 323.5 797.5 => "Gunship orbit rearming 34s"
+hash 15199 8861b448 t=760.00 hive=1069/32328 civs=1092 units=330 supply=6603
+cmd 15207 move 3497,3499,3500,3501,3502,3524,3525,3527,3528,3529,3533,3534,3535,3536,3537,3538,3543,3544,3545,3546,3547,3548,3556,3557,3558,3559,3560,3561,3566,3567 323.5 797.5 1 => 30
+hash 15219 ddaacb08 t=761.00 hive=1083/32543 civs=1092 units=330 supply=6626
+hash 15239 e7168803 t=762.00 hive=1087/32589 civs=1092 units=330 supply=6628
+cmd 15247 move 3497,3499,3500,3501,3502,3524,3525,3527,3528,3529,3533,3534,3535,3536,3537,3538,3543,3544,3545,3546,3547,3548,3556,3557,3558,3559,3560,3561 264.5 394.5 1 => 28
+cmd 15250 ability 22 323.5 797.5 => -
+cmd 15250 ability 23 323.5 797.5 => -
+cmd 15250 attack 22,23 6264 => -
+hash 15259 73c89755 t=763.00 hive=1105/33119 civs=1092 units=330 supply=6630
+hash 15279 eb331d4b t=764.00 hive=1116/33265 civs=1092 units=330 supply=6633
+cmd 15287 move 3497,3499,3500,3501,3502,3524,3525,3527,3528,3529,3533,3534,3535,3536,3537,3538,3543,3544,3545,3546,3547,3548,3556,3557,3558,3559,3560 75.5 317.5 1 => 27
+hash 15299 0df79cfc t=765.00 hive=1127/33453 civs=1092 units=330 supply=6642
+cmd 15300 power bomber 323.5 797.5 => -
+hash 15319 a00f64bb t=766.00 hive=1140/33808 civs=1092 units=330 supply=6574
+cmd 15327 move 3497,3499,3500,3501,3502,3524,3525,3527,3528,3529,3533,3534,3535,3536,3537,3538,3543,3544,3545,3546,3547,3548,3556,3557,3558,3559,3560 323.5 797.5 1 => 27
+hash 15339 cd92c829 t=767.00 hive=1152/34026 civs=1092 units=330 supply=6578
+hash 15359 afc239e7 t=768.00 hive=1157/34113 civs=1092 units=330 supply=6580
+cmd 15367 move 3497,3499,3500,3501,3502,3524,3525,3527,3528,3529,3533,3534,3535,3536,3537,3538,3543,3544,3545,3546,3547,3548,3556,3557,3558,3559,3560 264.5 394.5 1 => 27
+hash 15379 3d609b23 t=769.00 hive=1167/34305 civs=1092 units=330 supply=6607
+hash 15399 87d89b86 t=770.00 hive=1184/34850 civs=1092 units=330 supply=6608
+cmd 15400 train 1048 rifle => -
+cmd 15407 move 3497,3499,3500,3501,3502,3524,3525,3527,3528,3529,3533,3534,3535,3536,3537,3538,3543,3544,3545,3546,3547,3548,3556,3557,3558,3559,3560 75.5 317.5 1 => 27
+hash 15419 80a310ed t=771.00 hive=1188/34972 civs=1092 units=330 supply=6539
+cmd 15420 power gunship 323.5 797.5 => "Gunship orbit rearming 22s"
+hash 15439 c4f19760 t=772.00 hive=1206/35451 civs=1092 units=330 supply=6539
+cmd 15447 move 3497,3499,3500,3501,3502,3524,3525,3527,3528,3529,3533,3534,3535,3536,3537,3538,3543,3544,3545,3546,3547,3548,3556,3557,3558,3559,3560 323.5 797.5 1 => 27
+cmd 15450 ability 22 323.5 797.5 => -
+cmd 15450 ability 23 323.5 797.5 => "Howl recharging 8s"
+hash 15459 a99d48f4 t=773.00 hive=1221/35750 civs=1092 units=330 supply=6540
+hash 15479 e8284d0e t=774.00 hive=1228/35898 civs=1092 units=336 supply=6545
+cmd 15487 move 3497,3499,3500,3501,3502,3524,3525,3527,3528,3529,3533,3534,3535,3536,3537,3538,3543,3544,3545,3546,3547,3548,3556,3557,3558,3559,3560,3561,3566 264.5 394.5 1 => 29
+hash 15499 a6a9b763 t=775.00 hive=1241/36135 civs=1092 units=336 supply=6546
+hash 15519 b7b0f4c6 t=776.00 hive=1255/36503 civs=1092 units=336 supply=6570
+cmd 15527 move 3497,3499,3500,3501,3502,3524,3525,3527,3528,3529,3533,3534,3535,3536,3537,3538,3543,3544,3545,3546,3547,3548,3556,3557,3558,3559,3560 75.5 317.5 1 => 27
+hash 15539 deaf532f t=777.00 hive=1266/36676 civs=1092 units=336 supply=6572
+cmd 15540 power bomber 323.5 797.5 => "Bomber run rearming 24s"
+hash 15559 37fa2505 t=778.00 hive=1282/37137 civs=1092 units=336 supply=6572
+cmd 15567 move 3497,3499,3500,3501,3502,3524,3525,3527,3528,3529,3533,3534,3535,3536,3537,3538,3543,3544,3545,3546,3547,3548,3556,3557,3558,3559,3560 323.5 797.5 1 => 27
+hash 15579 aa34a62c t=779.00 hive=1297/37342 civs=1092 units=336 supply=6578
+hash 15599 468b8548 t=780.00 hive=1306/37628 civs=1092 units=336 supply=6579
+cmd 15607 move 3497,3499,3500,3501,3502,3524,3525,3527,3528,3529,3533,3534,3535,3536,3537,3538,3543,3544,3545,3546,3547,3548,3556,3557,3558,3559,3560 264.5 394.5 1 => 27
+hash 15619 4b65e76f t=781.00 hive=1313/37727 civs=1092 units=336 supply=6599
+hash 15639 b4bfaca1 t=782.00 hive=1329/38338 civs=1092 units=336 supply=6601
+cmd 15647 move 3497,3499,3500,3501,3502,3524,3525,3527,3528,3529,3533,3534,3535,3536,3537,3538,3543,3544,3545,3546,3547,3548,3556,3557,3558,3559,3560 75.5 317.5 1 => 27
+cmd 15650 ability 22 323.5 797.5 => -
+cmd 15650 ability 23 323.5 797.5 => -
+hash 15659 caaa20bb t=783.00 hive=1343/38580 civs=1092 units=336 supply=6603
+cmd 15660 power gunship 323.5 797.5 => "Gunship orbit rearming 10s"
+hash 15679 3d218bd7 t=784.00 hive=1356/38889 civs=1092 units=336 supply=6604
+cmd 15687 move 3497,3499,3500,3501,3502,3524,3525,3527,3528,3529,3533,3534,3535,3536,3537,3538,3543,3544,3545,3546,3547,3548,3556,3557,3558,3559 323.5 797.5 1 => 26
+hash 15699 fb56e00e t=785.00 hive=1374/39375 civs=1092 units=336 supply=6605
+cmd 15700 train 1048 rifle => -
+hash 15719 7dbe4701 t=786.00 hive=1384/39639 civs=1092 units=336 supply=6536
+cmd 15727 move 3497,3499,3500,3501,3502,3524,3525,3527,3528,3529,3533,3534,3535,3536,3537,3538,3543,3544,3545,3546,3547,3548,3556,3557,3558,3559 264.5 394.5 1 => 26
+hash 15739 0c259e04 t=787.00 hive=1393/39733 civs=1092 units=336 supply=6537
+cmd 15750 attack 22,23 6679 => -
+hash 15759 4b599302 t=788.00 hive=1419/40434 civs=1092 units=336 supply=6539
+cmd 15767 move 3497,3499,3500,3501,3502,3524,3525,3527,3528,3529,3533,3534,3535,3536,3537,3538,3543,3544,3545,3546,3547,3548,3556,3557,3558,3559,3560,3561,3566 75.5 317.5 1 => 29
+hash 15779 5b402792 t=789.00 hive=1434/40810 civs=1092 units=342 supply=6541
+cmd 15780 power bomber 323.5 797.5 => "Bomber run rearming 12s"
+hash 15799 a02746e6 t=790.00 hive=1446/40999 civs=1092 units=342 supply=6541
+cmd 15807 move 3497,3499,3500,3501,3502,3524,3525,3527,3528,3529,3533,3534,3535,3536,3537,3538,3543,3544,3545,3546,3547,3548,3556,3557,3558,3559,3560,3561,3566 323.5 797.5 1 => 29
+hash 15819 f60457f6 t=791.00 hive=1460/41466 civs=1092 units=342 supply=6568
+hash 15839 f377d940 t=792.00 hive=1467/41542 civs=1092 units=342 supply=6572
+cmd 15847 move 3497,3499,3500,3501,3502,3524,3525,3527,3528,3529,3533,3534,3535,3536,3537,3538,3543,3544,3545,3546,3547,3548,3556,3557,3558,3559 264.5 394.5 1 => 26
+cmd 15850 ability 22 323.5 797.5 => -
+cmd 15850 ability 23 323.5 797.5 => "Howl recharging 8s"
+hash 15859 84593f66 t=793.00 hive=1480/41732 civs=1092 units=342 supply=6577
+hash 15879 7e9983f7 t=794.00 hive=1497/42134 civs=1092 units=342 supply=6578
+cmd 15887 move 3497,3499,3500,3501,3502,3524,3525,3527,3528,3529,3533,3534,3535,3536,3537,3538,3543,3544,3545,3546,3547,3548,3556,3557,3558 75.5 317.5 1 => 25
+hash 15899 b111ca4c t=795.00 hive=1524/42840 civs=1092 units=342 supply=6579
+cmd 15900 power gunship 323.5 797.5 => -
+hash 15919 96ec9949 t=796.00 hive=1528/42971 civs=1092 units=342 supply=6539
+cmd 15927 move 3497,3499,3500,3501,3502,3524,3525,3527,3528,3529,3533,3534,3535,3536,3537,3538,3543,3544,3545,3546,3547,3548,3556,3557 339.5 829.5 1 => 24
+hash 15939 75888259 t=797.00 hive=1548/43361 civs=1092 units=342 supply=6551
+hash 15959 7d0427b1 t=798.00 hive=1564/43591 civs=1092 units=342 supply=6556
+cmd 15967 move 3497,3499,3500,3501,3502,3524,3525,3527,3528,3529,3533,3534,3535,3536,3537,3538,3543,3544,3545,3546,3547,3548,3556 339.5 829.5 1 => 23
+hash 15979 321f725e t=799.00 hive=1572/43647 civs=1092 units=342 supply=6566
+hash 15999 98ce3947 t=800.00 hive=1600/44305 civs=1092 units=342 supply=6571
+cmd 16000 train 1048 rifle => -
+cmd 16007 move 3497,3499,3500,3501,3502,3524,3525,3527,3528,3529,3533,3534,3535,3536,3537,3538,3543,3544,3545,3546,3547,3548,3556 339.5 829.5 1 => 23
+hash 16019 659d9c84 t=801.00 hive=1609/44485 civs=1092 units=342 supply=6511
+cmd 16020 power bomber 323.5 797.5 => -
+hash 16039 6c377153 t=802.00 hive=1624/44651 civs=1092 units=342 supply=6424
+cmd 16047 move 3497,3499,3500,3501,3502,3524,3525,3527,3528,3529,3533,3534,3535,3536,3537,3538,3543,3544,3545,3546,3547,3548,3556 339.5 829.5 1 => 23
+cmd 16050 ability 22 323.5 797.5 => -
+cmd 16050 ability 23 323.5 797.5 => -
+hash 16059 cae4be1e t=803.00 hive=1639/45129 civs=1092 units=342 supply=6428
+hash 16079 fc9883b5 t=804.00 hive=1655/45429 civs=1092 units=348 supply=6435
+cmd 16087 move 3497,3499,3500,3501,3502,3524,3525,3527,3528,3529,3533,3534,3535,3536,3537,3538,3543,3544,3545,3546,3547,3548,3556,3557 339.5 829.5 1 => 24
+hash 16099 7f5920a2 t=805.00 hive=1645/45284 civs=1092 units=348 supply=6464
+hash 16119 2e03121b t=806.00 hive=1665/45865 civs=1092 units=348 supply=6496
+cmd 16127 move 3497,3499,3500,3501,3502,3524,3525,3527,3528,3529,3533,3534,3535,3536,3537,3538,3543,3544,3545,3546,3547,3548 339.5 829.5 1 => 22
+hash 16139 43ec44b0 t=807.00 hive=1680/46135 civs=1092 units=348 supply=6506
+cmd 16140 power gunship 323.5 797.5 => "Gunship orbit rearming 34s"
+hash 16159 3d2acf09 t=808.00 hive=1697/46322 civs=1092 units=348 supply=6524
+cmd 16167 move 3497,3499,3500,3501,3502,3524,3525,3527,3528,3529,3533,3534,3535,3536,3537,3538,3543,3544,3545,3546,3547,3548 339.5 829.5 1 => 22
+hash 16179 13f2f38a t=809.00 hive=1714/46861 civs=1092 units=348 supply=6532
+hash 16199 f617b7d2 t=810.00 hive=1737/47425 civs=1092 units=348 supply=6537
+cmd 16207 move 3497,3499,3500,3501,3502,3524,3525,3527,3528,3529,3533,3534,3535,3536,3537,3538,3543,3544,3545,3546,3547,3548 339.5 829.5 1 => 22
+hash 16219 baa87093 t=811.00 hive=1740/47476 civs=1092 units=348 supply=6565
+hash 16239 2f5b5ec2 t=812.00 hive=1763/48128 civs=1092 units=348 supply=6567
+cmd 16247 move 3497,3499,3500,3501,3502,3524,3525,3527,3528,3529,3533,3534,3535,3536,3537,3538,3543,3544,3545,3546,3547 339.5 829.5 1 => 21
+cmd 16250 ability 22 323.5 797.5 => -
+cmd 16250 attack 22 7195 => -
+hash 16259 c445121a t=813.00 hive=1783/48633 civs=1092 units=348 supply=6573
+cmd 16260 power bomber 323.5 797.5 => "Bomber run rearming 24s"
+hash 16279 0946dc7c t=814.00 hive=1795/48750 civs=1092 units=348 supply=6578
+cmd 16287 move 3497,3499,3500,3501,3502,3524,3525,3527,3528,3529,3533,3534,3535,3536,3537,3538,3543,3544,3545,3546,3547 339.5 829.5 1 => 21
+hash 16299 56f7d1ba t=815.00 hive=1820/49246 civs=1092 units=348 supply=6581
+cmd 16300 train 1048 rifle => -
+hash 16319 b98603ef t=816.00 hive=1830/49577 civs=1092 units=348 supply=6519
+cmd 16327 move 3497,3499,3500,3501,3502,3524,3525,3527,3528,3529,3533,3534,3535,3536,3537,3538,3543,3544,3545,3546 339.5 829.5 1 => 20
+hash 16339 0ad77166 t=817.00 hive=1839/49818 civs=1092 units=348 supply=6523
+hash 16359 9c39c3a6 t=818.00 hive=1863/50291 civs=1092 units=348 supply=6524
+cmd 16367 move 3497,3499,3500,3501,3502,3524,3525,3527,3528,3529,3533,3534,3535,3536,3537,3538,3543,3544,3545,3546,3547,3548,3556 339.5 829.5 1 => 23
+hash 16379 47a6bd8a t=819.00 hive=1876/50864 civs=1092 units=354 supply=6528
+cmd 16380 power gunship 323.5 797.5 => "Gunship orbit rearming 22s"
+hash 16399 03cac8e5 t=820.00 hive=1893/51044 civs=1092 units=354 supply=6534
+cmd 16407 move 3497,3499,3500,3501,3502,3524,3525,3527,3528,3529,3533,3534,3535,3536,3537,3538,3543,3544,3545,3546,3547,3548,3556 339.5 829.5 1 => 23
+hash 16419 4344a88e t=821.00 hive=1913/51366 civs=1092 units=354 supply=6555
+hash 16439 7a55ce4d t=822.00 hive=1931/51957 civs=1092 units=354 supply=6555
+cmd 16447 move 3497,3499,3500,3501,3502,3524,3525,3527,3528,3529,3533,3534,3535,3536,3537,3538,3543,3544,3545,3546,3547 339.5 829.5 1 => 21
+cmd 16450 ability 22 323.5 797.5 => -
+hash 16459 e91f88fa t=823.00 hive=1949/52346 civs=1092 units=354 supply=6555
+hash 16479 fc11fd11 t=824.00 hive=1966/52653 civs=1092 units=354 supply=6556
+cmd 16487 move 3497,3499,3500,3501,3502,3524,3525,3527,3528,3529,3533,3534,3535,3536,3537,3538,3543,3544,3545,3546 339.5 829.5 1 => 20
+hash 16499 fa514ef7 t=825.00 hive=1993/53625 civs=1092 units=354 supply=6556
+cmd 16500 power bomber 323.5 797.5 => "Bomber run rearming 12s"
+hash 16519 82704c9d t=826.00 hive=2006/54001 civs=1092 units=354 supply=6578
+cmd 16527 move 3497,3499,3500,3501,3502,3524,3525,3527,3528,3529,3533,3534,3535,3536,3537,3538,3543,3544,3545,3546 339.5 829.5 1 => 20
+hash 16539 dfddf598 t=827.00 hive=2019/54130 civs=1092 units=354 supply=6583
+hash 16559 be774947 t=828.00 hive=2051/54818 civs=1092 units=354 supply=6588
+cmd 16567 move 3497,3499,3500,3501,3502,3524,3525,3527,3528,3529,3533,3534,3535,3536,3537,3538,3543,3544,3545,3546 339.5 829.5 1 => 20
+hash 16579 dee035a8 t=829.00 hive=2054/54856 civs=1092 units=354 supply=6595
+hash 16599 9dba346f t=830.00 hive=2078/55304 civs=1092 units=354 supply=6597
+cmd 16600 train 1048 rifle => -
+cmd 16607 move 3497,3499,3500,3501,3502,3524,3525,3527,3528,3529,3533,3534,3535,3536,3537,3538,3543,3544,3545 339.5 829.5 1 => 19
+hash 16619 ae8e63c6 t=831.00 hive=2106/56002 civs=1092 units=354 supply=6528
+cmd 16620 power gunship 323.5 797.5 => "Gunship orbit rearming 10s"
+hash 16639 55bc8251 t=832.00 hive=2122/56287 civs=1092 units=354 supply=6528
+cmd 16647 move 3497,3499,3500,3501,3502,3524,3525,3527,3528,3529,3533,3534,3535,3536,3537,3538,3543,3544,3545 339.5 829.5 1 => 19
+cmd 16650 ability 22 323.5 797.5 => -
+hash 16659 65ce7d7f t=833.00 hive=2133/56458 civs=1092 units=354 supply=6535
+hash 16679 5d9cb79c t=834.00 hive=2165/57378 civs=1092 units=360 supply=6536
+cmd 16687 move 3497,3499,3500,3501,3502,3524,3525,3527,3528,3529,3533,3534,3535,3536,3537,3538,3543,3544,3545,3546,3547 339.5 829.5 1 => 21
+hash 16699 82942993 t=835.00 hive=2177/57569 civs=1092 units=360 supply=6536
+hash 16719 b741b9bc t=836.00 hive=2191/57990 civs=1092 units=360 supply=6558
+cmd 16727 move 3497,3499,3500,3501,3502,3524,3525,3527,3528,3529,3533,3534,3535,3536,3537,3538,3543,3544,3545 339.5 829.5 1 => 19
+hash 16739 a8aeab18 t=837.00 hive=2220/58740 civs=1092 units=360 supply=6559
+cmd 16740 power bomber 323.5 797.5 => -
+cmd 16750 attack 22 7817 => -
+hash 16759 7d43e456 t=838.00 hive=2237/59030 civs=1092 units=360 supply=6470
+cmd 16767 move 3497,3499,3500,3501,3502,3524,3525,3527,3528,3529,3533,3534,3535,3536,3537,3538,3543,3544,3545 339.5 829.5 1 => 19
+hash 16779 facc94ec t=839.00 hive=2259/59488 civs=1092 units=360 supply=6471
+hash 16799 ec5e76dc t=840.00 hive=2290/60069 civs=1092 units=360 supply=6472
+cmd 16807 move 3497,3499,3500,3501,3502,3524,3525,3527,3528,3529,3533,3534,3535,3536,3537,3538,3543,3544 339.5 829.5 1 => 18
+hash 16819 4bc4ea07 t=841.00 hive=2286/59812 civs=1092 units=360 supply=6529
+hash 16839 612bfcc7 t=842.00 hive=2301/59969 civs=1092 units=360 supply=6529
+cmd 16847 move 3497,3499,3500,3501,3502,3524,3525,3527,3528,3529,3533,3534,3535,3536,3537,3538,3543,3544 339.5 829.5 1 => 18
+cmd 16850 ability 21 323.5 797.5 => "Bastion recharging 2s"
+cmd 16850 ability 22 323.5 797.5 => -
+hash 16859 9ecf2893 t=843.00 hive=2335/60836 civs=1092 units=360 supply=6529
+cmd 16860 power gunship 323.5 797.5 => -
+hash 16879 cd953a1c t=844.00 hive=2354/61130 civs=1092 units=360 supply=6470
+cmd 16887 move 3497,3499,3500,3501,3502,3524,3525,3527,3528,3529,3533,3534,3535,3536,3537,3538,3543 339.5 829.5 1 => 17
+hash 16899 44aaa62f t=845.00 hive=2382/61423 civs=1092 units=360 supply=6482
+cmd 16900 train 1048 rifle => -
+hash 16919 b6a57b58 t=846.00 hive=2416/62145 civs=1092 units=360 supply=6419
+cmd 16927 move 3497,3499,3500,3501,3502,3524,3525,3527,3528,3529,3533,3534,3535,3536,3537,3538,3543 339.5 829.5 1 => 17
+hash 16939 0b2f8298 t=847.00 hive=2421/62010 civs=1092 units=360 supply=6433
+hash 16959 8ea15f4e t=848.00 hive=2439/62213 civs=1092 units=360 supply=6443
+cmd 16967 move 3497,3499,3500,3501,3502,3524,3525,3527,3528,3529,3533,3534,3535,3536,3537,3538,3543,3544,3545 339.5 829.5 1 => 19
+hash 16979 c99db0fe t=849.00 hive=2466/62905 civs=1092 units=366 supply=6453
+cmd 16980 power bomber 323.5 797.5 => "Bomber run rearming 24s"
+hash 16999 598fb4b4 t=850.00 hive=2497/63273 civs=1092 units=366 supply=6463
+cmd 17007 move 3497,3499,3500,3501,3502,3524,3525,3527,3528,3529,3533,3534,3535,3536,3537,3538,3543,3544 339.5 829.5 1 => 18
+hash 17019 fb2d78eb t=851.00 hive=2506/63445 civs=1092 units=366 supply=6489
+hash 17039 28ea2102 t=852.00 hive=2537/64065 civs=1092 units=366 supply=6500
+cmd 17047 move 3497,3499,3500,3501,3502,3524,3525,3527,3528,3529,3533,3534,3535,3536,3537,3538 339.5 829.5 1 => 16
+cmd 17050 ability 22 323.5 797.5 => -
+cmd 17050 ability 23 323.5 797.5 => "Howl recharging 8s"
+hash 17059 c4ab0c19 t=853.00 hive=2546/64064 civs=1092 units=366 supply=6511
+hash 17079 ac696f7e t=854.00 hive=2562/64263 civs=1092 units=366 supply=6523
+cmd 17087 move 3497,3499,3500,3501,3502,3524,3525,3527,3528,3529,3533,3534,3535,3536,3537 339.5 829.5 1 => 15
+hash 17099 1477f090 t=855.00 hive=2594/65073 civs=1092 units=366 supply=6530
+cmd 17100 power gunship 323.5 797.5 => "Gunship orbit rearming 34s"
+hash 17119 f4827f31 t=856.00 hive=2618/65304 civs=1092 units=366 supply=6557
+cmd 17127 move 3497,3499,3500,3501,3502,3524,3525,3527,3528,3529,3533,3534,3535,3536 339.5 829.5 1 => 14
+hash 17139 d532030b t=857.00 hive=2638/65649 civs=1092 units=366 supply=6562
+hash 17159 96beffae t=858.00 hive=2672/66291 civs=1092 units=366 supply=6568
+cmd 17167 move 3497,3499,3500,3501,3502,3524,3525,3527,3528,3529,3533,3534,3535,3536 339.5 829.5 1 => 14
+hash 17179 6a75ae71 t=859.00 hive=2684/66604 civs=1092 units=366 supply=6571
+hash 17199 f8c58704 t=860.00 hive=2707/66968 civs=1092 units=366 supply=6571
+cmd 17200 train 1048 rifle => -
+cmd 17207 move 3497,3499,3500,3501,3502,3524,3525,3527,3528,3529,3533,3534,3535,3536 339.5 829.5 1 => 14
+hash 17219 bcc80c73 t=861.00 hive=2738/67891 civs=1092 units=366 supply=6508
+cmd 17220 power bomber 323.5 797.5 => "Bomber run rearming 12s"
+hash 17239 2b6cabed t=862.00 hive=2765/68215 civs=1092 units=366 supply=6512
+cmd 17247 move 3497,3499,3500,3501,3502,3524,3525,3527,3528,3529,3533,3534,3535,3536 339.5 829.5 1 => 14
+cmd 17250 ability 22 323.5 797.5 => -
+cmd 17250 attack 22 8588 => -
+hash 17259 97d140ae t=863.00 hive=2781/68563 civs=1092 units=366 supply=6515
+hash 17279 78dddc2c t=864.00 hive=2820/69449 civs=1092 units=372 supply=6520
+cmd 17287 move 3497,3499,3500,3501,3502,3524,3525,3527,3528,3529,3533,3534,3535,3536,3537,3538,3543 339.5 829.5 1 => 17
+hash 17299 afa43baf t=865.00 hive=2837/69723 civs=1092 units=372 supply=6522
+hash 17319 3bb3757e t=866.00 hive=2855/70126 civs=1092 units=372 supply=6548
+cmd 17327 move 3497,3499,3500,3501,3502,3524,3525,3527,3528,3529,3533,3534,3535,3536,3537,3538,3543 339.5 829.5 1 => 17
+hash 17339 21a9002a t=867.00 hive=2883/70838 civs=1092 units=372 supply=6550
+cmd 17340 power gunship 323.5 797.5 => "Gunship orbit rearming 22s"
+hash 17359 839e95c9 t=868.00 hive=2917/71371 civs=1092 units=372 supply=6553
+cmd 17367 move 3497,3499,3500,3501,3502,3524,3525,3527,3528,3529,3533,3534,3535,3536,3537,3538,3543 339.5 829.5 1 => 17
+hash 17379 bec5e29b t=869.00 hive=2941/71589 civs=1092 units=372 supply=6560
+hash 17399 5e0cfdce t=870.00 hive=2984/72412 civs=1092 units=372 supply=6564
+cmd 17407 move 3499,3500,3501,3502,3524,3525,3527,3528,3529,3533,3534,3535,3536,3537,3538,3543 339.5 829.5 1 => 16
+hash 17419 9913fac4 t=871.00 hive=2997/72630 civs=1092 units=372 supply=6585
+hash 17439 b865eacd t=872.00 hive=3025/73057 civs=1092 units=372 supply=6589
+cmd 17447 move 3499,3500,3501,3502,3524,3525,3527,3528,3529,3533,3534,3535,3536,3537,3538 339.5 829.5 1 => 15
+cmd 17450 ability 22 323.5 797.5 => -
+hash 17459 3c8aed0f t=873.00 hive=3055/73846 civs=1092 units=372 supply=6593
+cmd 17460 power bomber 323.5 797.5 => -
+hash 17479 2309b350 t=874.00 hive=3081/74042 civs=1092 units=372 supply=6514
+cmd 17487 move 3499,3500,3501,3502,3524,3525,3527,3528,3529,3533,3534,3535,3536 339.5 829.5 1 => 13
+hash 17499 c9730143 t=875.00 hive=3111/74498 civs=1092 units=372 supply=6519
+cmd 17500 train 1048 rifle => -
+hash 17519 69e80685 t=876.00 hive=3139/75349 civs=1092 units=372 supply=6451
+cmd 17527 move 3499,3500,3501,3502,3524,3525,3527,3528,3529,3533,3534,3535,3536 339.5 829.5 1 => 13
+hash 17539 870ce61a t=877.00 hive=3143/75191 civs=1092 units=372 supply=6480
+hash 17559 ac4bf4f3 t=878.00 hive=3164/75460 civs=1092 units=372 supply=6484
+cmd 17567 move 3499,3500,3501,3502,3524,3525,3527,3528,3529,3533,3534,3535,3536,3537,3538,3543 339.5 829.5 1 => 16
+hash 17579 4f8d7417 t=879.00 hive=3192/76201 civs=1092 units=378 supply=6500
+cmd 17580 power gunship 323.5 797.5 => "Gunship orbit rearming 10s"
+hash 17599 0dc61ac7 t=880.00 hive=3223/76616 civs=1092 units=378 supply=6504
+cmd 17607 move 3499,3500,3501,3502,3524,3525,3527,3528,3529,3533,3534,3535,3536,3537,3538 339.5 829.5 1 => 15
+hash 17619 ba2f00a9 t=881.00 hive=3240/77056 civs=1092 units=378 supply=6533
+hash 17639 8afd757c t=882.00 hive=3281/77793 civs=1092 units=378 supply=6535
+cmd 17647 move 3499,3500,3501,3502,3524,3525,3527,3528,3529,3533,3534,3535,3536 339.5 829.5 1 => 13
+cmd 17650 ability 22 323.5 797.5 => -
+hash 17659 aa3cff6b t=883.00 hive=3283/77903 civs=1092 units=378 supply=6540
+hash 17679 f60f38f8 t=884.00 hive=3311/78682 civs=1092 units=378 supply=6545
+cmd 17687 move 3499,3501,3502,3524,3527,3528,3529,3533,3534,3535,3537 339.5 829.5 1 => 11
+hash 17699 0f39d237 t=885.00 hive=3342/79288 civs=1092 units=378 supply=6548
+cmd 17700 power bomber 323.5 797.5 => "Bomber run rearming 24s"
+hash 17719 7a851644 t=886.00 hive=3365/79659 civs=1092 units=378 supply=6577
+cmd 17727 move 3501,3502,3524,3527,3528,3529,3533,3534,3535 339.5 829.5 1 => 9
+hash 17739 f3c28950 t=887.00 hive=3393/80253 civs=1092 units=378 supply=6580
+cmd 17750 attack 22 9534 => -
+hash 17759 8cc8c482 t=888.00 hive=3429/80925 civs=1092 units=378 supply=6582
+cmd 17767 move 3501,3502,3524,3528,3529,3533,3534,3535 339.5 829.5 1 => 8
+hash 17779 3450ba95 t=889.00 hive=3450/81334 civs=1092 units=378 supply=6585
+hash 17799 e2ad65ca t=890.00 hive=3474/82053 civs=1092 units=378 supply=6590
+cmd 17800 train 1048 rifle => -
+cmd 17807 move 3502,3524,3528,3533,3535,3537 339.5 829.5 1 => 6
+hash 17819 ca3ab64a t=891.00 hive=3502/82696 civs=1092 units=378 supply=6529
+cmd 17820 power gunship 323.5 797.5 => -
+hash 17839 a2ada0dd t=892.00 hive=3533/83106 civs=1092 units=378 supply=6473
+cmd 17847 move 3502,3533,3535,3544,3545 339.5 829.5 1 => 5
+cmd 17850 ability 21 323.5 797.5 => -
+cmd 17850 ability 22 323.5 797.5 => -
+hash 17859 6ff48fa6 t=893.00 hive=3569/83372 civs=1092 units=378 supply=6497
+hash 17879 53487e31 t=894.00 hive=3603/83813 civs=1092 units=384 supply=6508
+cmd 17887 move 3544,3547,3548,3561,9752 339.5 829.5 1 => 5
+hash 17899 0b24c669 t=895.00 hive=3620/84094 civs=1092 units=384 supply=6519
+hash 17919 23a07d87 t=896.00 hive=3659/84813 civs=1092 units=384 supply=6549
+cmd 17927 move 3544,3547,9752,9754 339.5 829.5 1 => 4
+hash 17939 69dc3082 t=897.00 hive=3691/85117 civs=1092 units=384 supply=6563
+cmd 17940 power bomber 323.5 797.5 => "Bomber run rearming 12s"
+hash 17959 dade71f5 t=898.00 hive=3718/85626 civs=1092 units=384 supply=6570
+hash 17979 affdb38a t=899.00 hive=3749/86157 civs=1092 units=384 supply=6578
+hash 17999 2e6ae99c t=900.00 hive=3790/86819 civs=1092 units=384 supply=6586
+hash 18019 599d10fd t=901.00 hive=3813/86994 civs=1092 units=384 supply=6618
+hash 18039 40dc568b t=902.00 hive=3834/87470 civs=1092 units=384 supply=6646
+cmd 18050 ability 22 323.5 797.5 => -
+cmd 18050 ability 23 323.5 797.5 => -
+hash 18059 1faab83d t=903.00 hive=3860/87917 civs=1092 units=384 supply=6652
+cmd 18060 power gunship 323.5 797.5 => "Gunship orbit rearming 34s"
+hash 18079 35526824 t=904.00 hive=3894/88252 civs=1092 units=384 supply=6662
+hash 18099 33c3acf1 t=905.00 hive=3937/89158 civs=1092 units=384 supply=6663
+cmd 18100 train 1048 rifle => -
+hash 18119 d1085bf2 t=906.00 hive=3977/89704 civs=1092 units=384 supply=6596
+hash 18139 b741c7a9 t=907.00 hive=3999/90022 civs=1092 units=384 supply=6601
+hash 18159 90a83363 t=908.00 hive=4000/90151 civs=1092 units=384 supply=6602
+cmd 18167 move 10407,10408,10409 339.5 829.5 1 => 3
+hash 18179 201f90b8 t=909.00 hive=3999/90147 civs=1092 units=390 supply=6604
+cmd 18180 power bomber 323.5 797.5 => -
+hash 18199 16081109 t=910.00 hive=3999/90247 civs=1092 units=390 supply=6518
+cmd 18207 move 10408 339.5 829.5 1 => 1
+hash 18219 6b15ae28 t=911.00 hive=4000/90272 civs=1092 units=390 supply=6545
+hash 18239 fb5513ec t=912.00 hive=4000/90255 civs=1092 units=390 supply=6549
+cmd 18250 ability 22 264.5 394.5 => -
+cmd 18250 attack 22 10454 => -
+hash 18259 5273c703 t=913.00 hive=3999/90166 civs=1092 units=390 supply=6718
+hash 18279 cc6d305f t=914.00 hive=4000/90199 civs=1092 units=390 supply=6719
+hash 18299 0ad47d6b t=915.00 hive=4000/90252 civs=1092 units=390 supply=6721
+cmd 18300 power gunship 264.5 394.5 => "Gunship orbit rearming 22s"
+hash 18319 e53a7e2b t=916.00 hive=4000/90219 civs=1092 units=390 supply=6745
+hash 18339 3a486437 t=917.00 hive=4000/90174 civs=1092 units=390 supply=6754
+hash 18359 4fd43a95 t=918.00 hive=4000/90153 civs=1092 units=390 supply=6757
+hash 18379 2ae630ef t=919.00 hive=4000/90167 civs=1092 units=390 supply=6758
+hash 18399 f6cf83b2 t=920.00 hive=4000/90195 civs=1092 units=390 supply=6760
+cmd 18400 train 1048 rifle => -
+hash 18419 6bd85a96 t=921.00 hive=4000/90242 civs=1092 units=390 supply=6693
+cmd 18420 power bomber 264.5 394.5 => "Bomber run rearming 24s"
+hash 18439 e3f6f3c8 t=922.00 hive=4000/90182 civs=1092 units=390 supply=6700
+cmd 18450 ability 22 264.5 394.5 => -
+hash 18459 68ff6ffb t=923.00 hive=4000/90268 civs=1092 units=390 supply=6705
+hash 18479 c9875802 t=924.00 hive=3999/90338 civs=1092 units=396 supply=6708
+cmd 18487 move 10525,10526,10527 75.5 317.5 1 => 3
+hash 18499 47c33777 t=925.00 hive=4000/90347 civs=1092 units=396 supply=6709
+hash 18519 b27b597a t=926.00 hive=4000/90350 civs=1092 units=396 supply=6731
+cmd 18527 move 10526,10528 339.5 829.5 1 => 2
+hash 18539 9a79d591 t=927.00 hive=4000/90356 civs=1092 units=396 supply=6734
+cmd 18540 power gunship 264.5 394.5 => "Gunship orbit rearming 10s"
+hash 18559 4b66dddb t=928.00 hive=4000/90393 civs=1092 units=396 supply=6738
+hash 18579 6e470168 t=929.00 hive=4000/90421 civs=1092 units=396 supply=6744
+hash 18599 699f5fb9 t=930.00 hive=4000/90387 civs=1092 units=396 supply=6750
+hash 18619 27b97a22 t=931.00 hive=4000/90401 civs=1092 units=396 supply=6774
+hash 18639 18ade18c t=932.00 hive=4000/90368 civs=1092 units=396 supply=6785
+cmd 18650 ability 22 264.5 394.5 => -
+hash 18659 4a5a257b t=933.00 hive=4000/90283 civs=1092 units=396 supply=6797
+cmd 18660 power bomber 264.5 394.5 => "Bomber run rearming 12s"
+hash 18679 e3f063cc t=934.00 hive=4000/90300 civs=1092 units=396 supply=6797
+hash 18699 b80526fa t=935.00 hive=3999/90291 civs=1092 units=396 supply=6802
+cmd 18700 train 1048 rifle => -
+hash 18719 f02b12aa t=936.00 hive=4000/90372 civs=1092 units=396 supply=6732
+hash 18739 af7f0cdc t=937.00 hive=3998/88247 civs=1092 units=396 supply=6875
+cmd 18750 attack 22 10607 => -
+hash 18759 d6705291 t=938.00 hive=3999/66470 civs=1092 units=396 supply=7918
+hash 18779 30a8a393 t=939.00 hive=3984/54666 civs=1092 units=402 supply=8434
+hash 18799 e558a2ad t=940.00 hive=3988/47772 civs=1092 units=402 supply=8730
+hash 18819 6a5f9b2f t=941.00 hive=3962/42109 civs=1092 units=402 supply=8985
+hash 18839 e7a2e4dc t=942.00 hive=3923/38057 civs=1092 units=402 supply=9158
+cmd 18850 ability 21 223 670.5 => "Bastion recharging 12s"
+cmd 18850 ability 22 243.1188282617155 578.9619562570977 => -
+hash 18859 15cf94aa t=943.00 hive=3878/34792 civs=1092 units=402 supply=9291
+hash 18879 b124c6a4 t=944.00 hive=3844/32134 civs=1092 units=402 supply=9396
+hash 18899 fc4374ef t=945.00 hive=3814/29999 civs=1092 units=402 supply=9487
+hash 18919 9ab50b6b t=946.00 hive=3839/28279 civs=1092 units=402 supply=9578
+hash 18939 879887eb t=947.00 hive=3821/26698 civs=1092 units=402 supply=9640
+hash 18959 a4875dbb t=948.00 hive=3837/25560 civs=1092 units=402 supply=9707
+hash 18979 01bca774 t=949.00 hive=3831/24306 civs=1092 units=402 supply=9755
+hash 18999 1231ecc6 t=950.00 hive=3829/23240 civs=1092 units=402 supply=9796
+cmd 19000 train 1048 rifle => -
+hash 19019 970ceb2a t=951.00 hive=3843/22264 civs=1092 units=402 supply=9772
+hash 19039 74f2c206 t=952.00 hive=3865/21416 civs=1092 units=402 supply=9812
+cmd 19050 ability 21 224.61933709805342 672.5458620640918 => "Bastion recharging 2s"
+cmd 19050 ability 22 246.1188282617155 578.9619562570977 => -
+cmd 19050 ability 23 224.2948570893399 671.8036944792801 => "Howl recharging 8s"
+hash 19059 a8ed9ff0 t=953.00 hive=3861/20673 civs=1092 units=402 supply=9842
+hash 19079 2a0b5bd8 t=954.00 hive=3884/19851 civs=1092 units=408 supply=9881
+hash 19099 817cca06 t=955.00 hive=3898/19147 civs=1092 units=408 supply=9909
+hash 19119 88a6ab9c t=956.00 hive=3901/18469 civs=1092 units=408 supply=10354
+hash 19139 bf904860 t=957.00 hive=3920/17824 civs=1092 units=408 supply=10379
+hash 19159 8ca88056 t=958.00 hive=3930/17208 civs=1092 units=408 supply=10426
+hash 19179 11f3742d t=959.00 hive=3933/16673 civs=1092 units=408 supply=10848
+hash 19199 b0737c1d t=960.00 hive=3949/16303 civs=1092 units=408 supply=11262
+hash 19219 7d935cb1 t=961.00 hive=3963/15854 civs=1092 units=408 supply=11302
+hash 19239 e1f2ba34 t=962.00 hive=3918/15256 civs=1092 units=408 supply=11317
+cmd 19250 ability 22 249.1188282617155 578.9619562570977 => -
+cmd 19250 attack 22 11848 => -
+hash 19259 dff1fffa t=963.00 hive=3927/14809 civs=1092 units=408 supply=11340
+hash 19279 2fcc19f0 t=964.00 hive=3955/14278 civs=1092 units=408 supply=11367
+hash 19299 688a65db t=965.00 hive=3971/14008 civs=1092 units=408 supply=11381
+cmd 19300 train 1048 rifle => -
+hash 19319 b6de3834 t=966.00 hive=3999/13805 civs=1092 units=408 supply=11335
+hash 19339 5d184dd0 t=967.00 hive=3997/13573 civs=1092 units=408 supply=11345
+hash 19359 d0c96886 t=968.00 hive=3983/13261 civs=1092 units=408 supply=11358
+hash 19379 6a0f7304 t=969.00 hive=3999/12933 civs=1092 units=414 supply=11375
+hash 19399 77a4bcc3 t=970.00 hive=3998/12449 civs=1092 units=414 supply=11394
+hash 19419 bcd6852e t=971.00 hive=3997/12116 civs=1092 units=414 supply=11831
+hash 19439 119b1585 t=972.00 hive=3915/11678 civs=1092 units=414 supply=11853
+cmd 19450 ability 22 242.60195576617454 547.9530875618954 => -
+hash 19459 74264538 t=973.00 hive=3921/11492 civs=1092 units=414 supply=11863
+hash 19479 f371489f t=974.00 hive=3918/11337 civs=1092 units=414 supply=11867
+hash 19499 f4e3ffce t=975.00 hive=3880/11144 civs=1092 units=414 supply=11872
+hash 19519 f7a66694 t=976.00 hive=3905/11080 civs=1092 units=414 supply=11896
+hash 19539 001897b9 t=977.00 hive=3904/10950 civs=1092 units=414 supply=11903
+hash 19559 66137640 t=978.00 hive=3866/10797 civs=1092 units=414 supply=11911
+hash 19579 6702332f t=979.00 hive=3806/10682 civs=1092 units=414 supply=11916
+hash 19599 b519807e t=980.00 hive=3778/10506 civs=1092 units=414 supply=11923
+cmd 19600 train 1048 rifle => -
+hash 19619 c8fb93f4 t=981.00 hive=3737/10388 civs=1092 units=414 supply=11858
+hash 19639 a5f035df t=982.00 hive=3680/10249 civs=1092 units=414 supply=11867
+cmd 19650 ability 22 245.60195576617454 547.9530875618954 => -
+hash 19659 69926ebc t=983.00 hive=3594/10077 civs=1092 units=414 supply=11888
+hash 19679 d77ecd8a t=984.00 hive=3494/9859 civs=1092 units=420 supply=11895
+hash 19699 23719599 t=985.00 hive=3395/9647 civs=1092 units=420 supply=11908
+hash 19719 7e3f3f91 t=986.00 hive=3201/9347 civs=1092 units=420 supply=11942
+hash 19739 a9b89f76 t=987.00 hive=2925/8960 civs=1092 units=420 supply=11952
+cmd 19750 attack 22 13002 => -
+hash 19759 cecba54c t=988.00 hive=2770/8757 civs=1092 units=420 supply=11967
+hash 19779 49c29ce2 t=989.00 hive=2545/8431 civs=1092 units=420 supply=11983
+hash 19799 a3621e33 t=990.00 hive=2519/8285 civs=1092 units=420 supply=11986
+hash 19819 ee598e7f t=991.00 hive=2495/8180 civs=1092 units=420 supply=12011
+hash 19839 3dd322ab t=992.00 hive=2464/8058 civs=1092 units=420 supply=12013
+cmd 19850 ability 22 253.49990854591394 532.2705087312718 => -
+hash 19859 82e0214a t=993.00 hive=2423/7881 civs=1092 units=420 supply=12017
+hash 19879 b8b52ea3 t=994.00 hive=2399/7782 civs=1092 units=420 supply=12020
+hash 19899 abfd8475 t=995.00 hive=2378/7672 civs=1092 units=420 supply=12021
+cmd 19900 train 1048 rifle => -
+hash 19919 ff14205a t=996.00 hive=2358/7571 civs=1092 units=420 supply=11954
+hash 19939 711e139f t=997.00 hive=2340/7440 civs=1092 units=420 supply=11958
+hash 19959 1c1e13dc t=998.00 hive=2315/7346 civs=1092 units=420 supply=11959
+hash 19979 d9525390 t=999.00 hive=2284/7232 civs=1092 units=426 supply=11961
+hash 19999 13d49db9 t=1000.00 hive=2276/7153 civs=1092 units=426 supply=11964
+end 20000 - stage=1 kills=184079 evacuated=64521 fractured=17203 log=60
