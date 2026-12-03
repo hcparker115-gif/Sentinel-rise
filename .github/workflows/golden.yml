@@ -1,0 +1,14 @@
+name: Golden tests
+# Every push: the C++ port must still match recordings of the original game.
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+jobs:
+  golden:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Maps, mission sim and endless-world regions
+        run: native/tests/run_golden.sh
