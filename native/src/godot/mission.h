@@ -33,6 +33,8 @@ public:
 	static int unit_level(const godot::String &type);
 
 	void setup(int mission, const godot::PackedStringArray &squads, int level, double supply, const godot::Dictionary &upgrades);
+	bool setup_custom(const godot::Dictionary &def, const godot::PackedStringArray &squads, int level, double supply,
+		const godot::Dictionary &upgrades);
 	void setup_world(int64_t seed, int i, int j, const godot::PackedStringArray &squads, int level, double supply,
 		const godot::Dictionary &upgrades);
 	void advance(double dt);  // one frame of the original's loop (`hn.loop`): substeps of <= 0.06 s

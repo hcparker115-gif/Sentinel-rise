@@ -12,6 +12,9 @@ const SCREENS := {
 	"research": preload("res://scripts/screens/research.gd"),
 	"results": preload("res://scripts/screens/results.gd"),
 	"mission": preload("res://scripts/screens/mission.gd"),
+	"modes": preload("res://scripts/screens/modes.gd"),
+	"settings": preload("res://scripts/screens/settings.gd"),
+	"credits": preload("res://scripts/screens/credits.gd"),
 }
 
 var current: Control

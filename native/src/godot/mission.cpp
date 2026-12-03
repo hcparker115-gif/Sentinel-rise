@@ -260,6 +260,65 @@ void SentinelMission::setup_world(int64_t seed, int i, int j, const PackedString
 	setup_def(g_content->world_region(double(seed), i, j), squads, level, supply, upgrades);
 }
 
+// A mission built by the game (endless and chaos modes), in the same shape as
+// a "maps" entry of content.json. Every field is checked; returns false (with
+// an error) and leaves the current mission alone if anything is out of range.
+bool SentinelMission::setup_custom(const Dictionary &d, const PackedStringArray &squads, int level, double supply,
+	const Dictionary &upgrades) {
+	ERR_FAIL_COND_V_MSG(!g_content, false, "SentinelMission: call load_content() first");
+	MissionDef m;
+	auto str = [&](const char *k) { return S_(String(d.get(k, ""))); };
+	auto num = [&](const char *k, double fb) {
+		const Variant v = d.get(k, fb);
+		return (v.get_type() == Variant::INT || v.get_type() == Variant::FLOAT) ? double(v) : fb;
+	};
+	m.id = str("id");
+	m.name = str("name");
+	m.place = str("place");
+	m.layout = str("layout");
+	m.who = str("who");
+	m.line = str("line");
+	m.brief = str("brief");
+	m.seed = std::floor(num("seed", 1));
+	m.emit = num("emit", 4);
+	m.burst = num("burst", 3);
+	const bool has_diff = d.has("diff") && d["diff"].get_type() != Variant::NIL;
+	m.diff = has_diff ? num("diff", 1) : UNDEF;
+	m.w = int(num("w", 0));
+	m.h = int(num("h", 0));
+	m.slots = int(num("slots", 4));
+	const auto &L = g_content->layouts;
+	ERR_FAIL_COND_V_MSG(std::find(L.begin(), L.end(), m.layout) == L.end(), false,
+		vformat("SentinelMission.setup_custom: unknown layout \"%s\"", String(m.layout.c_str())));
+	ERR_FAIL_COND_V_MSG(!(m.w >= 120 && m.w <= 3200 && m.h >= 120 && m.h <= 3200), false, "SentinelMission.setup_custom: w and h must be 120 to 3200");
+	ERR_FAIL_COND_V_MSG(!(m.seed >= 0 && m.seed < 4e9), false, "SentinelMission.setup_custom: seed must be 0 to 4e9");
+	ERR_FAIL_COND_V_MSG(!(m.emit > 0 && m.emit <= 60 && m.burst >= 1 && m.burst <= 40), false, "SentinelMission.setup_custom: emit 0-60, burst 1-40");
+	ERR_FAIL_COND_V_MSG(has_diff && !(m.diff > 0 && m.diff <= 50), false, "SentinelMission.setup_custom: diff must be above 0, at most 50");
+	ERR_FAIL_COND_V_MSG(m.slots < 1 || m.slots > 32, false, "SentinelMission.setup_custom: slots must be 1 to 32");
+	const Dictionary mix = d.get("mix", Dictionary());
+	const Array mk = mix.keys();
+	for (int64_t i = 0; i < mk.size(); i++) {
+		const std::string k = S_(String(mk[i]));
+		const double w = double(mix[mk[i]]);
+		ERR_FAIL_COND_V_MSG(!g_content->hive.count(k), false, vformat("SentinelMission.setup_custom: unknown hive type \"%s\"", String(mk[i])));
+		ERR_FAIL_COND_V_MSG(!(w >= 0 && w <= 100), false, "SentinelMission.setup_custom: mix weights must be 0 to 100");
+		m.mix.push_back({k, w});
+	}
+	ERR_FAIL_COND_V_MSG(m.mix.empty(), false, "SentinelMission.setup_custom: mix is empty");
+	const Array st = d.get("stages", Array());
+	// Each stage is a district carved out of the map; the original never goes above 14.
+	ERR_FAIL_COND_V_MSG(st.is_empty() || st.size() > 16, false, "SentinelMission.setup_custom: 1 to 16 stages");
+	for (int64_t i = 0; i < st.size(); i++) {
+		const Dictionary s = st[i];
+		const double c = double(s.get("civs", 0)), f = double(s.get("fractures", 0)), b = double(s.get("budget", 0));
+		ERR_FAIL_COND_V_MSG(!(c >= 0 && c <= 200000 && f >= 0 && f <= 200 && b >= 0 && b <= 1e6), false,
+			vformat("SentinelMission.setup_custom: stage %d out of range", i));
+		m.stages.push_back({int(c), int(f), int(b)});
+	}
+	setup_def(m, squads, level, supply, upgrades);
+	return true;
+}
+
 void SentinelMission::setup_def(const MissionDef &def, const PackedStringArray &squads, int level, double supply,
 	const Dictionary &upgrades) {
 	std::vector<std::string> sq;
@@ -672,6 +731,7 @@ void SentinelMission::_bind_methods() {
 	ClassDB::bind_method(D_METHOD("pick", "screen"), &SentinelMission::pick);
 	ClassDB::bind_method(D_METHOD("line_tiles", "type", "x0", "y0", "x1", "y1"), &SentinelMission::line_tiles);
 	ClassDB::bind_method(D_METHOD("setup", "mission", "squads", "level", "supply", "upgrades"), &SentinelMission::setup);
+	ClassDB::bind_method(D_METHOD("setup_custom", "definition", "squads", "level", "supply", "upgrades"), &SentinelMission::setup_custom);
 	ClassDB::bind_method(D_METHOD("advance", "delta"), &SentinelMission::advance);
 
 	ClassDB::bind_method(D_METHOD("can_build", "type", "x", "y"), &SentinelMission::can_build);

@@ -36,7 +36,10 @@ func build(_args: Dictionary) -> void:
 	nb.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	nb.add_theme_font_size_override("font_size", 17)
 	menu.add_child(nb)
+	menu.add_child(_menu_button("Modes: endless siege, chaos", func(): Game.go("modes")))
 	menu.add_child(_menu_button("How to play", func(): Game.go("howto", {"back": "title"})))
+	menu.add_child(_menu_button("Settings", func(): Game.go("settings", {"back": "title"})))
+	menu.add_child(_menu_button("Credits", func(): Game.go("credits", {"back": "title"})))
 	if not OS.has_feature("web"):
 		menu.add_child(_menu_button("Quit", func(): Game.quit()))
 	box.add_child(menu)

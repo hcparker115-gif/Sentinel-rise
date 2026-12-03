@@ -46,9 +46,20 @@ func build(args: Dictionary) -> void:
 	var supply := Game.supply_for(lv) + Game.supply_bonus(ctx)
 	if ctx.kind == "world":
 		m.setup_world(int(Game.R.world.seed), ctx.i, ctx.j, Game.deploy_squads(), lv, supply, Game.R.research)
+	elif ctx.kind == "mode":
+		if not m.setup_custom(Game.mission_def(ctx), Game.deploy_squads(), lv, supply, Game.R.research):
+			m.free()
+			m = null
+			set_process(false)
+			set_process_input(false)
+			set_process_unhandled_input(false)
+			Game.toast("That run could not be built. Try another seed.")
+			Game.go.call_deferred(Game.home_of(ctx))
+			return
 	else:
 		m.setup(ctx.idx, Game.deploy_squads(), lv, supply, Game.R.research)
 	add_child(m)
+	m.speed = clampi(int(Game.settings.get("speed", 1)), 1, 8)
 	input_layer = Control.new()
 	input_layer.set_anchors_preset(Control.PRESET_FULL_RECT)
 	input_layer.mouse_default_cursor_shape = Control.CURSOR_CROSS
@@ -963,7 +974,7 @@ func _menu() -> void:
 	row.add_child(UI.button("Withdraw (bank what you cleared)", func(): _results(true)))
 	row.add_child(UI.confirm_button("Abandon mission", "Press again to abandon", func():
 		ended = true
-		Game.go("world" if ctx.kind == "world" else "hub")))
+		Game.go(Game.home_of(ctx))))
 	box.add_child(row)
 	box.add_child(help)
 	c.add_child(UI.panel(box, "Card"))

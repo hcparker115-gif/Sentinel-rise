@@ -24,11 +24,15 @@ func build(args: Dictionary) -> void:
 	R.xp += xp
 	R.rp += xp
 	var lv1 := Game.level()
-	var b: Dictionary = R.done.get(s.id, {})
-	R.done[s.id] = {
-		"rescued": max(int(b.get("rescued", 0)), saved), "lost": int(e.fractured),
-		"won": win or b.get("won", false), "waves": max(int(b.get("waves", 0)), cleared),
-	}
+	var best_run := false
+	if ctx.kind == "mode":
+		best_run = Game.record_mode(ctx.mode, int(ctx.seed), cleared, saved, win)
+	else:
+		var b: Dictionary = R.done.get(s.id, {})
+		R.done[s.id] = {
+			"rescued": max(int(b.get("rescued", 0)), saved), "lost": int(e.fractured),
+			"won": win or b.get("won", false), "waves": max(int(b.get("waves", 0)), cleared),
+		}
 	var secured := false
 	if ctx.kind == "world" and (win or cleared >= min(3, s.stages.size())):
 		var k := Game.held_key(ctx.i, ctx.j)
@@ -56,6 +60,8 @@ func build(args: Dictionary) -> void:
 		p = e.get("lose_reason", "")
 	if secured:
 		p += " [b]Region secured[/b]: its neighbours are open."
+	if ctx.kind == "mode":
+		p += " [b]New best for %s[/b]." % ("the endless siege" if ctx.mode == "endless" else "chaos") if best_run else ""
 	box.add_child(UI.rich(p, 17))
 	box.add_child(UI.dl(["Saved (sheltered + evacuated)", "%s of %s" % [Game.fmt(saved), Game.fmt(total)],
 		"Fractured by the Hive", Game.fmt(e.fractured), "Hive destroyed", Game.fmt(e.kills),
@@ -76,8 +82,11 @@ func build(args: Dictionary) -> void:
 	if lv1 > lv0:
 		box.add_child(UI.label("Account level %d! Unlocked: %s. Convoy supply is now %d." % [lv1, ", ".join(unlocked.slice(0, 12)), Game.supply_for(lv1)], UI.GOLD))
 	var row := UI.hbox(8)
-	row.add_child(UI.button("Back to the world" if ctx.kind == "world" else "Back to command", func(): Game.go("world" if ctx.kind == "world" else "hub"), "Primary"))
+	var back: String = {"world": "Back to the world", "mode": "Back to modes"}.get(ctx.kind, "Back to command")
+	row.add_child(UI.button(back, func(): Game.go(Game.home_of(ctx)), "Primary"))
 	row.add_child(UI.button("Retry", func(): Game.go("mission", {"ctx": ctx})))
+	if ctx.kind == "mode":
+		row.add_child(UI.button("New run", func(): Game.go("mission", {"ctx": {"kind": "mode", "mode": ctx.mode, "seed": randi() % 1000000000}})))
 	row.add_child(UI.button("Research", func(): Game.go("research")))
 	box.add_child(row)
 	c.add_child(UI.panel(box, "Card"))

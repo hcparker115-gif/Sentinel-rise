@@ -14,6 +14,9 @@ development driven through Current AI.
 | Endless world regions | C++: 45/45 regions match |
 | Meta screens: hub, world map, armoury, forge, research, codex | GDScript |
 | Saves | versioned, with migrations and recovery (`SaveFile`); `game/tests/save_test.gd` |
+| Modes (new): Endless siege (16 escalating districts on an enlarged map) and Chaos (three random rules) | seeded missions from campaign maps via `SentinelMission.setup_custom`; bests kept in the save |
+| Settings (new): volume, sound, fullscreen, vsync, interface size, starting speed | `user://settings.json`, apart from the campaign |
+| Credits, licences, app icon | `credits` screen, `game/icon.svg` |
 
 ## Tests
 
@@ -46,6 +49,12 @@ The save format has its own test:
 
 ```bash
 godot --headless --path game -s tests/save_test.gd
+```
+
+Modes, settings and the new screens have a scripted check (headless, exits non-zero on failure):
+
+```bash
+godot --headless --path game -- --dev=modes
 ```
 
 ## Engine code
