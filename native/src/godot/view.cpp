@@ -3,6 +3,7 @@
 #include "../render/raster.h"
 #include "../sim/sim_impl.h"
 
+#include <algorithm>
 #include <godot_cpp/classes/time.hpp>
 
 #include <cmath>

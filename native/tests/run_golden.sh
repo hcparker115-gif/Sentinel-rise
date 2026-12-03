@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Builds and runs every Sentinel Rise golden test against recordings of the original game:
 #   maps     all 20 generated maps, tile for tile
-#   sim      10 recorded missions, 1,000 state checksums each plus every command result
+#   sim      20 recorded missions (every map), 1,000 state checksums each plus every command result
 #   regions  45 endless-world regions (reference recorded from the port after it matched the original)
 set -eu
 cd "$(dirname "$0")/.."

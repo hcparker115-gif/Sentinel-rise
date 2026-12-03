@@ -13,6 +13,7 @@
 #include "../world/mapgen.h"
 #include "json.h"
 
+#include <algorithm>
 #include <map>
 #include <memory>
 #include <string>

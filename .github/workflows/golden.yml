@@ -34,3 +34,23 @@ jobs:
           mkdir -p game/.godot && find game -name '*.gdextension' -printf 'res://%P\n' > game/.godot/extension_list.cfg
           "$G" --headless --import --path game > /dev/null 2>&1 || true
           "$G" --headless --path game -s tests/save_test.gd
+
+  perf:
+    # Plays every map with the C++ sim at this commit and the previous one, on the
+    # same machine, and fails if the total got more than 10% slower.
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - name: Perf table and regression gate
+        run: |
+          base=$(git rev-parse HEAD~1 2>/dev/null || echo "")
+          if [ -n "$base" ]; then
+            python3 native/tests/perf.py --compare "$base" --out perf.md
+          else
+            python3 native/tests/perf.py --out perf.md
+          fi
+      - if: always()
+        run: '[ -f perf.md ] && cat perf.md >> "$GITHUB_STEP_SUMMARY" || true'

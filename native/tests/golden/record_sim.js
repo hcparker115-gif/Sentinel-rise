@@ -37,7 +37,10 @@ function checksum(e, part) {
   return h.toString(16).padStart(8, "0");
 }
 
+const t0 = process.hrtime.bigint();
 const e = fn.hi(m, SQUADS, LEVEL, fn.ca(LEVEL), {});
+const initMs = Number(process.hrtime.bigint() - t0) / 1e6;
+let simNs = 0n;
 const L = [`mission ${mi} ${m.id} level ${LEVEL} squads ${SQUADS.join(",")} dt ${DT}`];
 let tick = 0;
 const res = (r) => (r === undefined ? "-" : typeof r === "string" ? JSON.stringify(r) : String(r));
@@ -128,7 +131,9 @@ for (tick = 0; tick < TICKS && !e.outcome; tick++) {
     if (tick === 1300) C.hold(soldiers().slice(-3));
     if (tick === 1700) { const t = e.structs.find((s) => s.type === "light"); if (t) C.sell(t.tx, t.ty); }
   }
+  const q0 = process.hrtime.bigint();
   fn.qi(e, DT);
+  simNs += process.hrtime.bigint() - q0;
   if (+process.env.DUMP_TICK === tick) {
     const g = (v) => (v === undefined ? "u" : Number.isInteger(v) ? String(v) : v.toPrecision(17));
     const D = [];
@@ -143,3 +148,5 @@ for (tick = 0; tick < TICKS && !e.outcome; tick++) {
 L.push(`end ${tick} ${e.outcome ?? "-"} stage=${e.stage} kills=${e.kills} evacuated=${e.evacuated} fractured=${e.fractured} log=${e.log.length}`);
 fs.writeFileSync(out, L.join("\n") + "\n");
 console.log(L[L.length - 1]);
+// Timing goes to stdout only, so recordings stay byte-identical between runs.
+console.log(`timing init ${initMs.toFixed(0)} ms, ${(Number(simNs) / 1e6 / tick).toFixed(3)} ms/tick`);

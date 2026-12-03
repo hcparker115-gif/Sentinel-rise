@@ -2,6 +2,7 @@
 
 #include "../sim/rules.h"
 
+#include <algorithm>
 #include <godot_cpp/classes/image.hpp>
 
 #include <godot_cpp/classes/file_access.hpp>

@@ -1,5 +1,6 @@
 #include "ctx2d.h"
 
+#include <algorithm>
 #include <godot_cpp/classes/geometry2d.hpp>
 #include <godot_cpp/variant/packed_color_array.hpp>
 #include <godot_cpp/variant/packed_int32_array.hpp>
