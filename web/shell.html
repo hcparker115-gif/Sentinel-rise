@@ -27,6 +27,7 @@ body { background: var(--ink); color: var(--text); font-family: var(--body); ove
     radial-gradient(40rem 26rem at 20% 10%, color-mix(in srgb, var(--hive) 12%, transparent), transparent 70%),
     var(--ink);
 }
+#boot[hidden] { display: none; }
 .card { width: min(34rem, 100%); display: grid; gap: 1rem; }
 .eyebrow { font: 700 0.75rem/1 var(--body); letter-spacing: 0.14em; text-transform: uppercase; color: var(--beacon-soft); }
 h1 { margin: 0; font: 700 clamp(3rem, 11vw, 5.5rem)/0.9 var(--display); letter-spacing: 0.02em; text-wrap: balance; text-shadow: 0 4px 24px color-mix(in srgb, var(--beacon) 40%, transparent); }
@@ -129,6 +130,39 @@ button#play:focus-visible { outline: 2px solid var(--beacon-soft); outline-offse
     fail('This browser is missing: ' + missing.join(', ') + '. Try a current Chrome, Edge, Firefox or Safari.');
     return;
   }
+  // Crash reporting: keep the engine's last error lines and show them over the game
+  // if the engine exits, traps, or the WebGL context is lost.
+  const recent = [];
+  const keep = (s) => { recent.push(String(s)); if (recent.length > 12) recent.shift(); };
+  let crashed = false;
+  const crash = (why) => {
+    if (crashed) return;
+    crashed = true;
+    bootEl.hidden = false;
+    fail('The game stopped: ' + why + (recent.length ? '\n\nLast engine messages:\n' + recent.join('\n') : '') + '\n\nReload the page to continue; campaign progress is saved.');
+    statusEl.style.whiteSpace = 'pre-wrap';
+    console.error('[sentinel] crash:', why, recent);
+  };
+  GODOT_CONFIG.onPrintError = (...a) => { keep(a.join(' ')); console.error(...a); };
+  GODOT_CONFIG.onExit = (code) => { if (code) crash('engine exited with code ' + code); };
+  // The engine prints its banner once the renderer is up; hide the boot card then
+  // (startGame's promise does not always settle in this build).
+  const reveal = () => {
+    if (crashed || bootEl.hidden) return;
+    bootEl.hidden = true;
+    document.getElementById('canvas').focus();
+  };
+  GODOT_CONFIG.onPrint = (...a) => {
+    const line = a.join(' ');
+    console.log(line);
+    if (/^Godot Engine v|OpenGL API/.test(line)) setTimeout(reveal, 300);
+  };
+  window.addEventListener('error', (e) => { if (/RuntimeError|abort|memory|unreachable/i.test(e.message || '')) crash(e.message); });
+  window.addEventListener('unhandledrejection', (e) => {
+    const m = String(e.reason && e.reason.message || e.reason || '');
+    if (/RuntimeError|abort|memory|unreachable/i.test(m)) crash(m);
+  });
+  document.getElementById('canvas').addEventListener('webglcontextlost', () => crash('the browser dropped the WebGL context (GPU reset or memory pressure)'));
   const engine = new Engine(GODOT_CONFIG);
   window.__sideModule.then(() => {
     if (statusEl.classList.contains('err')) return;
@@ -146,10 +180,7 @@ button#play:focus-visible { outline: 2px solid var(--beacon-soft); outline-offse
       onProgress: (cur, total) => {
         if (total > 0) document.getElementById('bar').style.width = (92 + (cur / total) * 8) + '%';
       },
-    }).then(() => {
-      bootEl.hidden = true;
-      document.getElementById('canvas').focus();
-    }).catch((e) => fail('The engine could not start: ' + (e && e.message ? e.message : e)));
+    }).then(reveal).catch((e) => fail('The engine could not start: ' + (e && e.message ? e.message : e)));
   });
 })();
 </script>
