@@ -131,7 +131,7 @@ struct Content {
 
 // `Ct`: a distance field over a window of the map, in tenths of a tile.
 struct Field {
-	static const int32_t INF = 1073741823;
+	static constexpr int32_t INF = 1073741823;  // constexpr: implicitly inline, so it links even when a use isn't optimised away
 	int x0, y0, w, h;
 	std::vector<int32_t> d, spare;
 	Field(int x0_, int y0_, int w_, int h_) : x0(x0_), y0(y0_), w(w_), h(h_), d(size_t(w_) * h_, INF) {}

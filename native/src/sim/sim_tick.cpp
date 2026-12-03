@@ -470,10 +470,10 @@ void Sim::update_hive(double t) {
 		}
 	}
 	for (size_t k = 0; k < enemies.size(); k++) {
-		const std::shared_ptr<Enemy> hp = enemies[k];
-		Enemy &h = *hp;
+		// Enemies are only destroyed at the end of the tick, so a plain reference
+		// stays valid even if spawns grow the vector during this loop.
+		Enemy &h = *enemies[k];
 		if (h.hp <= 0) continue;
-		const HiveDef m = h.def;
 		h.cd -= t;
 		h.flash = std::max(0.0, h.flash - t);
 		if (h.fracture) {
@@ -506,13 +506,20 @@ void Sim::update_hive(double t) {
 			hurt(h, h.maxHp * 0.06 * t * std::max(1.0, h.n / 5), h.n);
 			if (h.hp <= 0) continue;
 		}
+		std::optional<HiveDef> premut;
 		if (h.mut.empty() && this->t - h.born >= 45) {
 			h.mutT -= t;
 			if (h.mutT <= 0) {
 				h.mutT = 6;
-				if (rand() < 0.08) mutate(h);
+				if (rand() < 0.08) {
+					premut = h.def;
+					mutate(h);
+				}
 			}
 		}
+		// The rest of this tick uses the definition from before any mutation,
+		// as the original does (it holds the old object).
+		const HiveDef &m = premut ? *premut : h.def;
 		if (T(m.regen) && h.hp < h.maxHp) h.hp = std::min(h.maxHp, h.hp + h.maxHp * m.regen * t);
 		if (h.burnUntil == h.burnUntil && h.burnUntil > this->t) {
 			hurt(h, OR(h.burnDps, 0) * t, std::min(h.n, 25.0));

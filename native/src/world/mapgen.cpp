@@ -106,14 +106,16 @@ struct Te {
 		buildings.swap(keep);
 	}
 	void clear(int x0, int y0, int x1, int y1, int v) {
-		std::vector<Building> keep;
-		keep.reserve(buildings.size());
-		for (const Building &o : buildings) {
+		// Remove the buildings the rectangle touches, in place and in order
+		// (moving, not copying, the survivors).
+		size_t keep = 0;
+		for (size_t q = 0; q < buildings.size(); q++) {
+			Building &o = buildings[q];
 			const bool hit = o.x < x1 && o.x + o.w > x0 && o.y < y1 && o.y + o.h > y0;
 			if (hit) fill(o.x, o.y, o.x + o.w, o.y + o.h, GROUND);
-			else keep.push_back(o);
+			else if (keep++ != q) buildings[keep - 1] = std::move(o);
 		}
-		buildings.swap(keep);
+		buildings.resize(keep);
 		fill(x0, y0, x1, y1, v);
 	}
 	void border() {
@@ -773,11 +775,13 @@ void districts(const Te &e, IPoint start, int count, Rng &s, std::vector<uint8_t
 	std::vector<uint8_t> rank(count);
 	for (int y = 0; y < count; y++) rank[h[y]] = uint8_t(y);
 	stage_of.assign(size_t(a) * n, 0);
+	std::vector<double> wob(a);  // the column wobble, the same for every row
+	for (int y = 0; y < a; y++) wob[y] = fdlibm::sin(y * 0.05) * 6;
 	for (int f = 0; f < n; f++) {
 		const double sf = fdlibm::sin(f * 0.05) * 6;
 		for (int y = 0; y < a; y++) {
 			const double g = y + sf;
-			const double v = f + fdlibm::sin(y * 0.05) * 6;
+			const double v = f + wob[y];
 			int M = 0;
 			double $ = INF;
 			for (int T = 0; T < count; T++) {
@@ -970,11 +974,30 @@ Map generate(const MapDef &def) {
 		}
 	}
 
+	// Is any relief's centre closer than A to (w, k)? Called for millions of
+	// tiles, so the centres are bucketed in RB-sized cells and only the buckets
+	// that can hold a match are tested. The test itself is the original's, and
+	// the answer is a yes or no, so the result is identical to scanning every relief.
+	constexpr int RB = 64;
+	const int rbw = s / RB + 1, rbh = a / RB + 1;
+	std::vector<std::vector<int32_t>> relief_at(size_t(rbw) * rbh);
+	for (size_t q = 0; q < c.size(); q++) {
+		const double cx = c[q].x + c[q].w / 2.0, cy = c[q].y + c[q].h / 2.0;
+		const int bx = std::clamp(int(std::floor(cx / RB)), 0, rbw - 1), by = std::clamp(int(std::floor(cy / RB)), 0, rbh - 1);
+		relief_at[size_t(by) * rbw + bx].push_back(int32_t(q));
+	}
 	auto near_relief = [&](int w, int k, double A) {
-		for (const Relief &E : c) {
-			const double cx = E.x + E.w / 2.0 - w, cy = E.y + E.h / 2.0 - k;
-			if (std::fabs(cx) < A && std::fabs(cy) < A && js::hypot(cx, cy) < A) return true;
-		}
+		// Centres outside the grid were clamped into the edge buckets, so clamping
+		// the search range the same way still visits them.
+		const int x0 = std::clamp(int(std::floor((w - A) / RB)), 0, rbw - 1), x1 = std::clamp(int(std::floor((w + A) / RB)), 0, rbw - 1);
+		const int y0 = std::clamp(int(std::floor((k - A) / RB)), 0, rbh - 1), y1 = std::clamp(int(std::floor((k + A) / RB)), 0, rbh - 1);
+		for (int by = y0; by <= y1; by++)
+			for (int bx = x0; bx <= x1; bx++)
+				for (int32_t q : relief_at[size_t(by) * rbw + bx]) {
+					const Relief &E = c[q];
+					const double cx = E.x + E.w / 2.0 - w, cy = E.y + E.h / 2.0 - k;
+					if (std::fabs(cx) < A && std::fabs(cy) < A && js::hypot(cx, cy) < A) return true;
+				}
 		return false;
 	};
 	auto open_kind = [](int w) { return w == BRIDGE || w == PIER || w == GATE || w == PLAZA; };
