@@ -1,6 +1,6 @@
 {
  "_source": {
-  "note": "Content tables exported from the original Sentinel Rise web build. Key = original identifier.",
+  "note": "Content tables exported from the original Sentinel Rise web build. Key = original identifier. Tables the native code carries itself (district names, directions) and the upgrade stat list (Game.STATS) are not duplicated here.",
   "keys": {
    "units": "B",
    "hive": "ze",
@@ -8,7 +8,6 @@
    "unit_levels": "st",
    "squad_order": "Fe",
    "variants": "Tt",
-   "upgrade_stats": "rt",
    "powers": "lt",
    "hive_traits": "Ta",
    "layouts": "Aa",
@@ -22,9 +21,6 @@
    "mutations": "Ht",
    "combos": "ct",
    "tiles": "x",
-   "district_prefixes": "Ca",
-   "district_suffixes": "Ia",
-   "dirs": "ps",
    "hive_weights": "Wi"
   }
  },
@@ -92910,13 +92906,6 @@
    "pierce": 1
   }
  ],
- "upgrade_stats": [
-  "dmg",
-  "range",
-  "rate",
-  "hp",
-  "cost"
- ],
  "powers": {
   "gunship": {
    "name": "Gunship orbit",
@@ -95766,76 +95755,6 @@
   "sand": 13,
   "rubble": 14
  },
- "district_prefixes": [
-  "North",
-  "South",
-  "East",
-  "West",
-  "Old",
-  "New",
-  "High",
-  "Low",
-  "Upper",
-  "Lower",
-  "Far",
-  "Inner",
-  "Outer",
-  "Grey",
-  "Bell",
-  "Lantern"
- ],
- "district_suffixes": [
-  "Market",
-  "Quarter",
-  "Wharf",
-  "Row",
-  "Green",
-  "Yards",
-  "Steps",
-  "Commons",
-  "Heights",
-  "Mews",
-  "Cross",
-  "Ward",
-  "Reach",
-  "Hollow",
-  "Gate",
-  "Bank"
- ],
- "dirs": [
-  [
-   1,
-   0
-  ],
-  [
-   -1,
-   0
-  ],
-  [
-   0,
-   1
-  ],
-  [
-   0,
-   -1
-  ],
-  [
-   1,
-   1
-  ],
-  [
-   1,
-   -1
-  ],
-  [
-   -1,
-   1
-  ],
-  [
-   -1,
-   -1
-  ]
- ],
  "hive_weights": {
   "grunt": 0.5,
   "runner": 0.5,

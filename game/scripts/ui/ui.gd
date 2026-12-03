@@ -14,7 +14,6 @@ const BLUE2 := Color("#7fc4ff")
 const AMBER := Color("#f2b347")
 const HIVE := Color("#b36cff")
 const RED := Color("#e0574b")
-const GREEN := Color("#6fd39a")
 const GOLD := Color("#ffcf6b")
 
 static var display_font: Font

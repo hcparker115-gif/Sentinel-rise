@@ -38,7 +38,7 @@ func build(_args: Dictionary) -> void:
 	menu.add_child(nb)
 	menu.add_child(_menu_button("How to play", func(): Game.go("howto", {"back": "title"})))
 	if not OS.has_feature("web"):
-		menu.add_child(_menu_button("Quit", func(): get_tree().quit()))
+		menu.add_child(_menu_button("Quit", func(): Game.quit()))
 	box.add_child(menu)
 	add_child(box)
 

@@ -300,10 +300,6 @@ void SentinelMission::advance(double i) {
 	sim_ms = (Time::get_singleton()->get_ticks_usec() - t0) / 1000.0;
 }
 
-void SentinelMission::tick_fixed(double dt) {
-	if (sim) sim->tick(dt);
-}
-
 String SentinelMission::can_build(const String &type, int x, int y) { return sim ? G_(sim->can_build(S_(type), x, y)) : "no mission"; }
 String SentinelMission::build(const String &type, int x, int y) { return sim ? G_(sim->build(S_(type), x, y)) : "no mission"; }
 int SentinelMission::build_line(const String &type, int x0, int y0, int x1, int y1) {
@@ -484,45 +480,6 @@ Array SentinelMission::log_since(int index) {
 	return a;
 }
 
-PackedInt32Array SentinelMission::units_in_rect(Rect2 r) {
-	PackedInt32Array o;
-	if (!sim) return o;
-	const Rect2 a = r.abs();
-	for (auto &u : sim->units)
-		if (u->hp > 0 && std::isnan(u->air) && a.has_point(Vector2(u->x, u->y))) o.push_back(u->id);
-	return o;
-}
-
-int SentinelMission::unit_at(Vector2 p, double radius) {
-	if (!sim) return -1;
-	int best = -1;
-	double bd = radius;
-	for (auto &u : sim->units) {
-		if (u->hp <= 0) continue;
-		const double d = std::hypot(u->x - p.x, u->y - p.y);
-		if (d < bd) {
-			bd = d;
-			best = u->id;
-		}
-	}
-	return best;
-}
-
-int SentinelMission::enemy_at(Vector2 p, double radius) {
-	if (!sim) return -1;
-	int best = -1;
-	double bd = 1e18;
-	for (auto &e : sim->enemies) {
-		const double r = e->fracture ? 3 : radius + e->def.radius * (1 + std::sqrt(e->n) * 0.22);
-		const double d = std::hypot(e->x - p.x, e->y - p.y);
-		if (d < r && d < bd) {
-			bd = d;
-			best = e->id;
-		}
-	}
-	return best;
-}
-
 int SentinelMission::structure_at(int x, int y) {
 	if (!sim) return -1;
 	for (auto &s : sim->structs)
@@ -565,8 +522,6 @@ Array SentinelMission::line_tiles(const String &type, int x0, int y0, int x1, in
 	return a;
 }
 
-int SentinelMission::roof_at(int x, int y) { return sim ? sim->roof_at(x, y) : -1; }
-
 Dictionary SentinelMission::unit_def(const String &type) {
 	if (!sim) return g_content && g_content->units.count(S_(type)) ? unit_dict(g_content->units.at(S_(type))) : Dictionary();
 	return unit_dict(sim->X(S_(type)));
@@ -592,17 +547,6 @@ Dictionary SentinelMission::struct_def(const String &type) {
 	d["dmg"] = num(s.dmg);
 	d["trains"] = strings(s.trains);
 	return d;
-}
-
-Array SentinelMission::buildable() {
-	Array a;
-	if (!sim) return a;
-	for (auto &id : g_content->struct_order) {
-		const StructDef &s = sim->S(id);
-		if (s.level > sim->level) continue;
-		a.push_back(G_(id));
-	}
-	return a;
 }
 
 Dictionary SentinelMission::map_info() {
@@ -728,9 +672,7 @@ void SentinelMission::_bind_methods() {
 	ClassDB::bind_method(D_METHOD("pick", "screen"), &SentinelMission::pick);
 	ClassDB::bind_method(D_METHOD("line_tiles", "type", "x0", "y0", "x1", "y1"), &SentinelMission::line_tiles);
 	ClassDB::bind_method(D_METHOD("setup", "mission", "squads", "level", "supply", "upgrades"), &SentinelMission::setup);
-	ClassDB::bind_method(D_METHOD("is_ready"), &SentinelMission::is_ready);
 	ClassDB::bind_method(D_METHOD("advance", "delta"), &SentinelMission::advance);
-	ClassDB::bind_method(D_METHOD("tick_fixed", "dt"), &SentinelMission::tick_fixed);
 
 	ClassDB::bind_method(D_METHOD("can_build", "type", "x", "y"), &SentinelMission::can_build);
 	ClassDB::bind_method(D_METHOD("build", "type", "x", "y"), &SentinelMission::build);
@@ -751,14 +693,9 @@ void SentinelMission::_bind_methods() {
 	ClassDB::bind_method(D_METHOD("units"), &SentinelMission::units);
 	ClassDB::bind_method(D_METHOD("structures"), &SentinelMission::structures);
 	ClassDB::bind_method(D_METHOD("log_since", "index"), &SentinelMission::log_since);
-	ClassDB::bind_method(D_METHOD("units_in_rect", "world"), &SentinelMission::units_in_rect);
-	ClassDB::bind_method(D_METHOD("unit_at", "world", "radius"), &SentinelMission::unit_at);
-	ClassDB::bind_method(D_METHOD("enemy_at", "world", "radius"), &SentinelMission::enemy_at);
 	ClassDB::bind_method(D_METHOD("structure_at", "x", "y"), &SentinelMission::structure_at);
-	ClassDB::bind_method(D_METHOD("roof_at", "x", "y"), &SentinelMission::roof_at);
 	ClassDB::bind_method(D_METHOD("unit_def", "type"), &SentinelMission::unit_def);
 	ClassDB::bind_method(D_METHOD("struct_def", "type"), &SentinelMission::struct_def);
-	ClassDB::bind_method(D_METHOD("buildable"), &SentinelMission::buildable);
 	ClassDB::bind_method(D_METHOD("map_info"), &SentinelMission::map_info);
 	ClassDB::bind_method(D_METHOD("rally"), &SentinelMission::rally);
 	ClassDB::bind_method(D_METHOD("checksum"), &SentinelMission::checksum);

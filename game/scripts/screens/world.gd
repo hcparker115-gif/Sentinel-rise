@@ -26,7 +26,6 @@ var thumbs := {}      # "i,j" -> {tex, data}
 var pending := {}     # "i,j" -> task id
 var results := []     # finished previews from workers (guarded by mutex)
 var mutex := Mutex.new()
-var preview_tex: Texture2D
 var seed: int
 
 func build(_args: Dictionary) -> void:

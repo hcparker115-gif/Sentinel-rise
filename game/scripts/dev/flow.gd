@@ -69,4 +69,4 @@ func run(m, args: Dictionary) -> void:
 	Game.go("research")
 	await frames(5)
 	await shot("6_research")
-	main.get_tree().quit()
+	Game.quit()

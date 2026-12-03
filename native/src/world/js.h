@@ -19,7 +19,6 @@ inline double round(double x) {
 	return (x - r >= 0.5) ? r + 1.0 : r;
 }
 inline int iround(double x) { return int(round(x)); }
-inline int ifloor(double x) { return int(std::floor(x)); }
 // `x | 0` for values well inside int32.
 inline int trunc_i(double x) { return int(x); }
 // JS `%` on numbers: sign follows the dividend (same as fmod).

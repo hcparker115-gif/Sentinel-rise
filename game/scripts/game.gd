@@ -6,15 +6,10 @@ extends Node
 const SAVE_PATH := "user://save.json"
 const RANKS := 70            # _e
 const ARMY_CAP := 1500       # Zt
-const APEX_EVERY := 80       # hs
 const GATE_CD := 20          # ya
 const DROP_PER_FIELD := 30   # gs
 const DROP_CD := 20          # vs
 const HIVE_CAP := 200000     # ut
-const CROWD := 50            # fa
-const SWARM := 50            # Rt
-const SPLIT_AFTER := 240     # It
-const MUTATE_AFTER := 45     # ha
 const STATS := ["dmg", "range", "rate", "hp", "cost"]  # rt
 const STAT_NAMES := {"dmg": "Damage", "range": "Range", "rate": "Rate of fire", "hp": "Health", "cost": "Cost"}
 const SLOT_NAMES := {"weapon": "Weapon", "ammo": "Ammo", "mod": "Mods", "gear": "Gear"}
@@ -42,6 +37,14 @@ func _ready() -> void:
 	add_child(synth)
 
 # ---------------------------------------------------------------- save
+
+## Quits cleanly: stops the synth and gives the audio thread a couple of mix
+## buffers to drop its playback first, so nothing outlives the audio server.
+func quit(code := 0) -> void:
+	synth.stop()
+	synth.gen = null
+	await get_tree().create_timer(0.1, true, false, true).timeout
+	get_tree().quit(code)
 
 ## Save format version. Bump it when the shape of `R` changes, and add a step
 ## to `migrate_save` that upgrades the previous version.
@@ -316,6 +319,11 @@ class Synth extends AudioStreamPlayer:
 		volume_db = -4
 		play()
 		gen = get_stream_playback()
+
+	func _exit_tree() -> void:
+		stop()
+		gen = null  # release the playback so nothing outlives the audio server at exit
+		stream = null
 
 	func tone(f: float, dur: float, wave: String, gain: float, delay := 0.0, f2 := 0.0) -> void:
 		voices.append({"f": f, "f2": f2, "dur": dur, "w": wave, "g": gain, "t0": t + delay, "ph": 0.0})

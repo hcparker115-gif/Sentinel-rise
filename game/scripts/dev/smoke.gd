@@ -1,6 +1,6 @@
 # Smoke test for the native mission: plays a scripted plan + battle on one map
 # and saves screenshots at several zoom levels.
-#   godot --path game -- --map=3 --out=/tmp/shots --seconds=60
+#   godot --path game res://scenes/smoke.tscn -- --map=3 --out=/tmp/shots --seconds=60
 extends Node
 
 var mission: SentinelMission
@@ -97,4 +97,5 @@ func _process(_delta: float) -> void:
 			print("saved ", path, " ", mission.stats())
 	if shots.size() and frame > shots[-1][0] + 3:
 		print("done; checksum ", mission.checksum())
-		get_tree().quit()
+		shots.clear()
+		Game.quit()

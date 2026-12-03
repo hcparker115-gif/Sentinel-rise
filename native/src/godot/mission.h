@@ -35,9 +35,7 @@ public:
 	void setup(int mission, const godot::PackedStringArray &squads, int level, double supply, const godot::Dictionary &upgrades);
 	void setup_world(int64_t seed, int i, int j, const godot::PackedStringArray &squads, int level, double supply,
 		const godot::Dictionary &upgrades);
-	bool is_ready() const { return sim != nullptr; }
 	void advance(double dt);  // one frame of the original's loop (`hn.loop`): substeps of <= 0.06 s
-	void tick_fixed(double dt);  // exactly one sim tick (tests, replays)
 
 	// Commands. Strings are the original's refusal messages; "" means it worked.
 	godot::String can_build(const godot::String &type, int x, int y);
@@ -62,14 +60,9 @@ public:
 	godot::Array units();
 	godot::Array structures();
 	godot::Array log_since(int index);
-	godot::PackedInt32Array units_in_rect(godot::Rect2 world);
-	int unit_at(godot::Vector2 world, double radius);
-	int enemy_at(godot::Vector2 world, double radius);
 	int structure_at(int x, int y);
-	int roof_at(int x, int y);
 	godot::Dictionary unit_def(const godot::String &type);
 	godot::Dictionary struct_def(const godot::String &type);
-	godot::Array buildable();
 	godot::Dictionary map_info();
 	godot::Dictionary rally();
 	int64_t checksum();
