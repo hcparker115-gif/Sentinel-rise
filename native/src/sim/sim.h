@@ -167,12 +167,16 @@ struct Grid {
 	double x0 = 0, y0 = 0;
 	int cw = 1, ch = 1;
 	std::vector<int32_t> head, next;
-	std::vector<P> items;
+	// Raw pointers: the grid is rebuilt every tick and the owning vectors keep
+	// every entity alive until then, so no reference counting is needed.
+	std::vector<typename P::element_type *> items;
+	std::vector<int32_t> used;  // cells written by the last build, reset by the next
 	Grid() : head(1, -1) {}
 	Grid(double x, double y, double w, double h) : x0(x), y0(y), cw(int(std::ceil(w / CELL))), ch(int(std::ceil(h / CELL))), head(size_t(cw) * ch, -1) {}
 	template <typename V, typename F>
 	void build(const std::vector<V> &all, F &&keep) {
-		std::fill(head.begin(), head.end(), -1);
+		for (int32_t o : used) head[o] = -1;  // the same as refilling every cell, without touching the empty ones
+		used.clear();
 		items.clear();
 		if (next.size() < all.size()) next.assign(all.size() * 2, 0);
 		for (const V &s : all) {
@@ -180,7 +184,8 @@ struct Grid {
 			const int a = std::min(cw - 1, std::max(0, js::trunc_i((s->x - x0) / CELL)));
 			const int o = std::min(ch - 1, std::max(0, js::trunc_i((s->y - y0) / CELL))) * cw + a;
 			const int d = int(items.size());
-			items.push_back(s);
+			items.push_back(s.get());
+			if (head[o] < 0) used.push_back(o);
 			next[d] = head[o];
 			head[o] = d;
 		}
