@@ -47,51 +47,38 @@ func quit(code := 0) -> void:
 	get_tree().quit(code)
 
 ## Save format version. Bump it when the shape of `R` changes, and add a step
-## to `migrate_save` that upgrades the previous version.
+## to `_save_file` that upgrades the previous version.
 ##   4: the format the remake first shipped with (numbers as JSON floats).
 ##   5: counts stored as ints; every held region is {"saved", "cleared"}.
 const SAVE_VERSION := 5
 
-var save_path := SAVE_PATH   # tests point this somewhere else
+## The save on disk: atomic writes, a backup, corrupt and newer files kept
+## aside, migrations (Current Kit's SaveFile).
+var _file := _save_file(SAVE_PATH)
+
+## Tests point this somewhere else.
+var save_path := SAVE_PATH:
+	set(p):
+		save_path = p
+		_file = _save_file(p)
+
+func _save_file(path: String) -> SaveFile:
+	var f := SaveFile.new(path, SAVE_VERSION)
+	f.unversioned = 4
+	f.defaults = fresh_save
+	f.add_migration(4, _v4_to_v5)
+	return f
 
 func backup_path() -> String:
-	return save_path.get_basename() + ".bak.json"
+	return _file.backup_path()
 
 func has_save() -> bool:
-	return FileAccess.file_exists(save_path) or FileAccess.file_exists(backup_path())
+	return _file.exists()
 
-## Loads the save, upgrading old versions. A corrupt file is kept aside (never
-## overwritten) and the previous good save is used instead.
+## Loads the save, upgrading old versions; {} if there is none.
 func load_save() -> Dictionary:
-	for path in [save_path, backup_path()]:
-		if not FileAccess.file_exists(path):
-			continue
-		var text := FileAccess.get_file_as_string(path)
-		var d = JSON.parse_string(text)
-		if typeof(d) != TYPE_DICTIONARY:
-			_keep_copy(text, "corrupt")
-			push_warning("Save %s is unreadable; kept a copy and tried the backup." % path)
-			continue
-		var v := int(d.get("v", 4))
-		if v > SAVE_VERSION:
-			_keep_copy(text, "from-v%d" % v)
-			push_warning("Save %s is from a newer version (v%d); kept a copy before loading it." % [path, v])
-		var base := fresh_save()
-		base.merge(migrate_save(d), true)
-		base.v = maxi(v, SAVE_VERSION)
-		return base
-	return {}
-
-## Upgrades a save dictionary one version at a time to SAVE_VERSION.
-static func migrate_save(d: Dictionary) -> Dictionary:
-	var v := int(d.get("v", 4))
-	while v < SAVE_VERSION:
-		match v:
-			4:
-				d = _v4_to_v5(d)
-		v += 1
-		d.v = v
-	return d
+	var d := _file.load()
+	return {} if _file.status == SaveFile.Status.NEW else d
 
 static func _v4_to_v5(d: Dictionary) -> Dictionary:
 	for k in ["xp", "rp"]:
@@ -109,29 +96,9 @@ static func _v4_to_v5(d: Dictionary) -> Dictionary:
 		w.held = held
 	return d
 
-## Writes atomically: the new save goes to a temp file first, the previous
-## good save becomes the backup, then the temp file is moved into place.
 func save() -> void:
+	_file.store(R)
 	R.v = maxi(int(R.get("v", SAVE_VERSION)), SAVE_VERSION)
-	var tmp := save_path + ".tmp"
-	var f := FileAccess.open(tmp, FileAccess.WRITE)
-	if f == null:
-		push_error("Could not write the save (%s)." % error_string(FileAccess.get_open_error()))
-		return
-	f.store_string(JSON.stringify(R))
-	f.close()
-	if FileAccess.file_exists(save_path):
-		DirAccess.copy_absolute(save_path, backup_path())
-		DirAccess.remove_absolute(save_path)
-	var err := DirAccess.rename_absolute(tmp, save_path)
-	if err != OK:
-		push_error("Could not replace the save (%s); the previous save is in %s." % [error_string(err), backup_path()])
-
-func _keep_copy(text: String, why: String) -> void:
-	var path := "%s.%s-%d.json" % [save_path.get_basename(), why, int(Time.get_unix_time_from_system())]
-	var f := FileAccess.open(path, FileAccess.WRITE)
-	if f:
-		f.store_string(text)
 
 func fresh_save() -> Dictionary:
 	var builds := []
@@ -310,6 +277,10 @@ class Synth extends AudioStreamPlayer:
 	const CHORD := [659.25, 554.37, 440.0, 329.63]
 
 	func _ready() -> void:
+		# Headless runs (tests, CI, servers) have no one listening, and a playback
+		# started there can outlive the audio server's dummy mixer at exit.
+		if DisplayServer.get_name() == "headless":
+			return
 		var s := AudioStreamGenerator.new()
 		s.mix_rate = RATE
 		s.buffer_length = 0.15
@@ -326,6 +297,8 @@ class Synth extends AudioStreamPlayer:
 		stream = null
 
 	func tone(f: float, dur: float, wave: String, gain: float, delay := 0.0, f2 := 0.0) -> void:
+		if gen == null:
+			return
 		voices.append({"f": f, "f2": f2, "dur": dur, "w": wave, "g": gain, "t0": t + delay, "ph": 0.0})
 
 	func sound(name: String, arg = null) -> void:

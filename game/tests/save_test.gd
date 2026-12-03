@@ -58,4 +58,4 @@ func _initialize() -> void:
 	check(kept.size() == 1, "newer save copied aside")
 
 	print("SAVE TESTS %s (%d failed)" % ["OK" if fails == 0 else "FAILED", fails])
-	quit(1 if fails else 0)
+	G.quit(1 if fails else 0)  # stops the synth first, so nothing leaks at exit
