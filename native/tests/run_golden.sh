@@ -8,9 +8,9 @@ cd "$(dirname "$0")/.."
 CXX=${CXX:-g++}
 mkdir -p build
 SRC="src/sim/content.cpp src/sim/sim_cmd.cpp src/sim/sim_combat.cpp src/sim/sim_tick.cpp src/sim/sim_world.cpp src/world/mapgen.cpp"
-$CXX -O2 -std=c++17 -o build/golden_maps tests/golden_maps.cpp src/world/mapgen.cpp
-$CXX -O2 -std=c++17 -o build/golden_sim tests/golden_sim.cpp $SRC
-$CXX -O2 -std=c++17 -o build/golden_regions tests/golden_regions.cpp $SRC
+$CXX -O2 -std=c++17 -ffp-contract=off -o build/golden_maps tests/golden_maps.cpp src/world/mapgen.cpp
+$CXX -O2 -std=c++17 -ffp-contract=off -o build/golden_sim tests/golden_sim.cpp $SRC
+$CXX -O2 -std=c++17 -ffp-contract=off -o build/golden_regions tests/golden_regions.cpp $SRC
 CONTENT=../game/data/content.json
 fail=0
 echo "== maps"

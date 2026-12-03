@@ -7,6 +7,10 @@ import os
 godot_cpp = os.environ.get("GODOT_CPP", os.path.join("..", "..", "forge", "godot-cpp"))
 env = SConscript(os.path.join(godot_cpp, "SConstruct"))
 env.Append(CPPPATH=["src"])
+# Bit-exact results across compilers and CPUs: never fuse a*b+c into one FMA instruction
+# (newer GCC targets and Apple clang would otherwise round differently).
+if not env.get("is_msvc", False):
+    env.Append(CCFLAGS=["-ffp-contract=off"])
 
 sources = Glob("src/world/*.cpp") + Glob("src/sim/*.cpp") + Glob("src/godot/*.cpp")
 suffix = env["suffix"]
